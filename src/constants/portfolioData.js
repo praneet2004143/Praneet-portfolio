@@ -190,7 +190,7 @@ export const certificates = [
   {
     title: 'Java for Beginners',
     issuer: 'Infosys Springboard (Infosys Limited)',
-    color: 'text-blue-600',
+    color: 'text-orange-500',
     id: 'Issued: September 8, 2024',
     date: 'September 5, 2024',
     file: '/certificates/infosys-java-certificate.pdf',

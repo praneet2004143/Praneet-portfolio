@@ -42,7 +42,7 @@ export default function CertificateModal({ certificate, onClose }) {
         {/* Header */}
         <div className="modal-header">
           <div className="modal-title-wrap">
-            <span className="modal-icon-box">
+            <span className={`modal-icon-box ${certificate.color || ''}`}>
               <Award size={20} />
             </span>
             <div className="modal-titles">

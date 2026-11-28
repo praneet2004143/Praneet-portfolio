@@ -29,7 +29,7 @@ export default function Certifications({ onOpenCert }) {
             className="panel card-hover flex w-full items-center gap-4 p-5 text-left transition-all cursor-pointer"
           >
             <span
-              className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-blue-50 ${cert.color} shadow-sm`}
+              className={`cert-card-icon-box ${cert.color}`}
             >
               <Award size={22} />
             </span>
