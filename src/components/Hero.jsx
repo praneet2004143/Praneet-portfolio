@@ -15,15 +15,6 @@ export default function Hero() {
 
         {/* Left Column: Introduction & Primary CTAs */}
         <div className="relative z-10">
-          {/* Availability Status Badge */}
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/90 px-3.5 py-1.5 text-xs font-bold text-brand shadow-sm">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            {personalInfo.status}
-          </div>
-
           <p className="mb-3 text-xs font-extrabold uppercase tracking-[.28em] text-brand">
             Hello, I'm
           </p>

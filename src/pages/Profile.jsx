@@ -265,13 +265,6 @@ export default function Profile() {
               </span>
             </div>
           </div>
-
-          {/* Right: Hire Me CTA */}
-          <div className="navbar-right">
-            <a className="btn-primary navbar-hire-btn" href="#contact">
-              Hire Me <ArrowUpRight size={14} />
-            </a>
-          </div>
         </div>
       </header>
 
@@ -317,9 +310,8 @@ export default function Profile() {
                     e.preventDefault()
                     handleNavClick(id)
                   }}
-                  className={`drawer-nav-item ${
-                    activeNav === id ? 'drawer-nav-item-active' : ''
-                  }`}
+                  className={`drawer-nav-item ${activeNav === id ? 'drawer-nav-item-active' : ''
+                    }`}
                 >
                   <span>{label}</span>
                   {activeNav === id && (
@@ -338,16 +330,6 @@ export default function Profile() {
               >
                 Download Resume
               </a>
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault()
-                  handleNavClick('contact')
-                }}
-                className="btn-primary drawer-action-btn"
-              >
-                Hire Me <ArrowUpRight size={14} />
-              </a>
             </div>
           </aside>
         </div>
@@ -360,15 +342,6 @@ export default function Profile() {
           <div className="hero-container">
             {/* Left Column: Introduction & Primary CTAs */}
             <div className="hero-content">
-              {/* Availability Status Badge */}
-              <div className="hero-status-badge">
-                <span className="status-ping-wrap">
-                  <span className="status-ping-wave" />
-                  <span className="status-ping-dot" />
-                </span>
-                {personalInfo.status}
-              </div>
-
               <p className="hero-eyebrow">
                 Hello, I'm
               </p>

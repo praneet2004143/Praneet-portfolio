@@ -594,23 +594,23 @@ body {
 
 .hero-title {
   max-width: 672px;
-  font-size: 36px;
-  font-weight: 900;
+  font-size: 50px;
+  font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.025em;
-  color: var(--navy, #0b1730);
+  color: var(--navy, #000000);
   margin: 0;
 }
 
 @media (min-width: 640px) {
   .hero-title {
-    font-size: 48px;
+    font-size: 40px;
   }
 }
 
 @media (min-width: 1024px) {
   .hero-title {
-    font-size: 60px;
+    font-size: 50px;
   }
 }
 
@@ -634,7 +634,8 @@ body {
 .hero-bio {
   margin-top: 20px;
   max-width: 576px;
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 500;
   line-height: 28px;
   color: var(--text-body, #080808);
 }
@@ -922,14 +923,14 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 36px;
+  font-size: 26px;
   line-height: 32px;
   margin: 0;
 }
 
 @media (min-width: 640px) {
   .section-heading-title {
-    font-size: 36px;
+    font-size: 26px;
     line-height: 36px;
   }
 }
@@ -991,6 +992,7 @@ body {
   color: var(--text-body, #080808) !important;
   line-height: 28px;
   font-size: 15px;
+  font-weight: 500;
   margin: 0;
 }
 

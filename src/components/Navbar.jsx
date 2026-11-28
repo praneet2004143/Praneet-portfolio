@@ -72,13 +72,6 @@ export default function Navbar({ activeNav, setActiveNav }) {
               </span>
             </div>
           </div>
-
-          {/* Right: Quick Action Button */}
-          <div className="flex items-center gap-2">
-            <a className="btn-primary !px-4 !py-2 text-xs" href="#contact">
-              Hire Me <ArrowUpRight size={14} />
-            </a>
-          </div>
         </div>
       </header>
 
@@ -146,16 +139,6 @@ export default function Navbar({ activeNav, setActiveNav }) {
                 className="btn-secondary flex w-full items-center justify-center gap-2 !py-2.5 !text-xs font-bold"
               >
                 Download Resume
-              </a>
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault()
-                  handleNavClick('contact')
-                }}
-                className="btn-primary flex w-full items-center justify-center gap-2 !py-2.5 !text-xs font-bold"
-              >
-                Hire Me <ArrowUpRight size={14} />
               </a>
             </div>
           </aside>
