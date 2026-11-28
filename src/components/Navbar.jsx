@@ -69,26 +69,19 @@ export default function Navbar({ activeNav, setActiveNav }) {
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
 
-            <a
-              href="#home"
-              onClick={(e) => {
-                e.preventDefault()
-                handleNavClick('home')
-              }}
-              className="group flex items-center gap-3"
-            >
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-navy text-sm font-black text-white shadow-md shadow-blue-950/15 transition-transform group-hover:scale-105">
+            <div className="flex items-center gap-3 select-none cursor-default">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-navy text-sm font-black text-white shadow-md shadow-blue-950/15">
                 {brandInitial}
               </span>
               <span>
-                <span className="block text-sm font-extrabold text-slate-900 group-hover:text-brand transition-colors">
+                <span className="block text-sm font-extrabold text-slate-900">
                   {personalInfo.name}
                 </span>
                 <span className="block text-[11px] font-medium text-slate-500">
                   {personalInfo.subheadline}
                 </span>
               </span>
-            </a>
+            </div>
           </div>
 
           {/* Right: Quick Action Button */}
