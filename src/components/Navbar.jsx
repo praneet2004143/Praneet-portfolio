@@ -102,10 +102,10 @@ export default function Navbar({ activeNav, setActiveNav }) {
 
       {/* Slide-out Navigation Drawer & Backdrop */}
       {menuOpen && (
-        <div className="fixed inset-0 z-50">
+        <div className="fixed inset-0 z-50 h-screen h-[100dvh]">
           {/* Backdrop Overlay */}
           <div
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-sm transition-opacity duration-300 animate-in fade-in"
+            className="mobile-drawer-overlay"
             onClick={() => setMenuOpen(false)}
             aria-hidden="true"
           />
@@ -115,19 +115,19 @@ export default function Navbar({ activeNav, setActiveNav }) {
             role="dialog"
             aria-modal="true"
             aria-label="Navigation drawer"
-            className="relative z-10 flex h-full w-72 max-w-[82vw] flex-col justify-between border-r border-slate-100 bg-white shadow-2xl transition-transform duration-300 animate-in slide-in-from-left"
+            className="mobile-drawer"
           >
             {/* Drawer Header */}
-            <div className="flex items-center justify-between border-b border-slate-100 p-4">
+            <div className="flex items-center justify-between border-b border-slate-100 p-4 shrink-0">
               <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-navy text-sm font-black text-white shadow-md shadow-blue-950/15">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-navy text-sm font-black text-white shadow-md shadow-blue-950/15">
                   {brandInitial}
                 </span>
-                <div>
-                  <span className="block text-sm font-extrabold text-slate-900">
+                <div className="min-w-0">
+                  <span className="block text-sm font-extrabold text-slate-900 truncate">
                     {personalInfo.name}
                   </span>
-                  <span className="block text-[11px] font-medium text-slate-500">
+                  <span className="block text-[11px] font-medium text-slate-500 truncate">
                     {personalInfo.subheadline}
                   </span>
                 </div>
@@ -136,14 +136,14 @@ export default function Navbar({ activeNav, setActiveNav }) {
                 type="button"
                 aria-label="Close navigation drawer"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-xl border border-slate-200 p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
+                className="shrink-0 rounded-xl border border-slate-200 p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
               >
                 <X size={18} />
               </button>
             </div>
 
             {/* Navigation Links */}
-            <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+            <nav className="mobile-drawer-nav space-y-1">
               {navItems.map(([label, id]) => (
                 <a
                   key={id}
@@ -165,6 +165,27 @@ export default function Navbar({ activeNav, setActiveNav }) {
                 </a>
               ))}
             </nav>
+
+            {/* Drawer Footer Actions */}
+            <div className="mobile-drawer-footer shrink-0 space-y-2">
+              <a
+                href={personalInfo.resumeUrl}
+                download="Praneet_Resume.pdf"
+                className="btn-secondary flex w-full items-center justify-center gap-2 !py-2.5 !text-xs font-bold"
+              >
+                Download Resume
+              </a>
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault()
+                  handleNavClick('contact')
+                }}
+                className="btn-primary flex w-full items-center justify-center gap-2 !py-2.5 !text-xs font-bold"
+              >
+                Hire Me <ArrowUpRight size={14} />
+              </a>
+            </div>
           </aside>
         </div>
       )}
