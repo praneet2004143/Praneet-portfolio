@@ -60,7 +60,7 @@ export default function ProjectCard({ project, index }) {
   const IconComponent = iconMap[project.iconName] || ShieldCheck
 
   return (
-    <article className="panel card-hover group flex flex-col justify-between overflow-hidden shrink-0 w-[290px] sm:w-[330px] md:w-[350px] snap-start">
+    <article className="panel card-hover group flex flex-col justify-between overflow-hidden shrink-0 project-card-panel">
       <div>
         <ProjectVisual project={project} />
 

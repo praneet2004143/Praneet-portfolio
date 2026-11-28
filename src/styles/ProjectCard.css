@@ -1,4 +1,25 @@
 /* ProjectCard.css - Styles for Individual Project Cards */
+.project-card-panel {
+  width: 100%;
+  min-width: 100%;
+  scroll-snap-align: center;
+}
+
+@media (min-width: 640px) {
+  .project-card-panel {
+    width: 330px;
+    min-width: 330px;
+    scroll-snap-align: start;
+  }
+}
+
+@media (min-width: 768px) {
+  .project-card-panel {
+    width: 350px;
+    min-width: 350px;
+  }
+}
+
 .project-card-title {
   color: var(--text-body, #080808) !important;
   font-weight: 800;
