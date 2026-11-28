@@ -1,3 +1,1 @@
-/* master styles.css - re-exports index.css and App.css for full compatibility */
-@import './index.css';
-@import './App.css';
+@import './css/Profile.css';

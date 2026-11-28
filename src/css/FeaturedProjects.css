@@ -1,0 +1,66 @@
+/* ==========================================================
+   FEATURED PROJECTS - CAROUSEL / SLIDER DESIGN
+   Matches exact light-blue responsive portfolio layout:
+   - Centered single card on mobile (100% width)
+   - 350px width on desktop
+   - Full sentence descriptions without line-clamp truncation
+   - Smooth horizontal scroll track
+   ========================================================== */
+
+.projects-slider {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* ==========================================================
+   PROJECT CARD PANEL
+   ========================================================== */
+.project-card-panel {
+  width: 100%;
+  min-width: 100%;
+  scroll-snap-align: center;
+}
+
+@media (min-width: 640px) {
+  .project-card-panel {
+    width: 330px;
+    min-width: 330px;
+    scroll-snap-align: start;
+  }
+}
+
+@media (min-width: 768px) {
+  .project-card-panel {
+    width: 350px;
+    min-width: 350px;
+  }
+}
+
+.project-card-title {
+  color: var(--text-body, #080808) !important;
+  font-weight: 800;
+}
+
+.project-card-desc {
+  color: var(--text-body, #080808) !important;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.project-highlight-badge {
+  color: #7f7f7f;
+  font-size: 10px;
+  font-weight: 600;
+}
