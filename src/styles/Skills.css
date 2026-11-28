@@ -1,0 +1,11 @@
+/* Skills.css - Styles for Technical Skill Categories and Badges */
+.skill-card-title {
+  color: var(--text-body, #080808) !important;
+  font-weight: 800;
+}
+
+.skill-tag-pill {
+  font-size: 10.5px;
+  padding: 4px 8px;
+  font-weight: 700;
+}

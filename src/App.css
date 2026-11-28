@@ -1,0 +1,28 @@
+/* =========================================================
+   APP GLOBAL STYLES & CENTRAL COMPONENT IMPORTS
+   ========================================================= */
+
+/* Central Component Stylesheets matching LMS Frontend Architecture */
+@import './styles/Navbar.css';
+@import './styles/Hero.css';
+@import './styles/About.css';
+@import './styles/PersonalInfo.css';
+@import './styles/Education.css';
+@import './styles/Skills.css';
+@import './styles/TechStack.css';
+@import './styles/Projects.css';
+@import './styles/ProjectCard.css';
+@import './styles/Experience.css';
+@import './styles/Certifications.css';
+@import './styles/Contact.css';
+@import './styles/Footer.css';
+@import './styles/CertificateModal.css';
+@import './styles/SectionHeading.css';
+
+/* Global App Root Layout */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

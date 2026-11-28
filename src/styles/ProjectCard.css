@@ -1,0 +1,17 @@
+/* ProjectCard.css - Styles for Individual Project Cards */
+.project-card-title {
+  color: var(--text-body, #080808) !important;
+  font-weight: 800;
+}
+
+.project-card-desc {
+  color: var(--text-body, #080808) !important;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.project-highlight-badge {
+  color: #7f7f7f;
+  font-size: 10px;
+  font-weight: 600;
+}

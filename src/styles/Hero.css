@@ -1,0 +1,25 @@
+/* Hero.css - Styles for Hero Section, Badges, Typography, and Action CTAs */
+.hero-bg {
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(191, 219, 254, 0.55), transparent 40%),
+    radial-gradient(ellipse at 15% 80%, rgba(224, 231, 255, 0.45), transparent 45%),
+    linear-gradient(180deg, #f8fbff 0%, #f1f6ff 100%);
+}
+
+.hero-title {
+  color: #0b1730;
+  font-weight: 900;
+}
+
+.hero-subtitle {
+  color: var(--text-body, #080808) !important;
+}
+
+.hero-bio {
+  color: var(--text-body, #080808) !important;
+  line-height: 1.75;
+}
+
+.portrait-placeholder {
+  background: radial-gradient(circle at 50% 25%, #ffffff 0%, #eff6ff 40%, #dbeafe 100%);
+}

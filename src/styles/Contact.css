@@ -1,0 +1,34 @@
+/* Contact.css - Styles for Contact Banner, Input Controls, and Submit Feedback */
+.form-input {
+  width: 100%;
+  border: 1px solid #dbe3ef;
+  border-radius: 10px;
+  background: #f8fafc;
+  padding: 8px 12px;
+  color: var(--text-body, #080808);
+  outline: none;
+  font-size: 12px;
+  transition: border 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  background: #ffffff;
+}
+
+.form-input::placeholder {
+  color: #94a3b8;
+}
+
+.contact-form-title {
+  color: var(--text-header, #000000);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.contact-form-subheading {
+  color: var(--text-subheading, #7f7f7f);
+  font-size: 12px;
+  font-weight: 500;
+}

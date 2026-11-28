@@ -1,0 +1,30 @@
+/* Education.css - Styles for Education Milestone, Metadata, and Project Highlight */
+.education-degree-title {
+  color: var(--text-body, #080808) !important;
+  font-weight: 900;
+  font-size: 20px;
+}
+
+.education-institution {
+  color: var(--text-body, #080808) !important;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.education-meta-value {
+  color: var(--text-body, #080808) !important;
+  font-weight: 700;
+}
+
+.education-project-title {
+  color: var(--text-body, #080808) !important;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.education-project-desc {
+  color: var(--text-body, #080808) !important;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+}

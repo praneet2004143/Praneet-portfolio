@@ -1,0 +1,18 @@
+/* About.css - Styles for About Me Narrative and Key Statistics Grid */
+.about-bio-text {
+  color: var(--text-body, #080808) !important;
+  line-height: 1.75;
+}
+
+.about-stat-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about-stat-value {
+  color: var(--primary-blue, #2563eb);
+  font-weight: 900;
+}
+
+.about-stat-label {
+  color: var(--text-body, #080808) !important;
+}

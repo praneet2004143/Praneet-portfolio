@@ -1,0 +1,5 @@
+/* TechStack.css - Styles for Technology and Tool Grid */
+.tech-item-name {
+  color: var(--text-body, #080808) !important;
+  font-weight: 700;
+}

@@ -1,0 +1,12 @@
+/* Certifications.css - Styles for Professional Credentials Grid */
+.cert-card-title {
+  color: var(--text-body, #080808);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.cert-card-issuer {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}

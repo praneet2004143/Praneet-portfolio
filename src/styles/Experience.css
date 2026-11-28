@@ -1,0 +1,21 @@
+/* Experience.css - Styles for Work Experience and Achievements Timeline */
+.experience-role-title {
+  color: var(--text-body, #080808) !important;
+  font-weight: 900;
+}
+
+.experience-desc {
+  color: var(--text-body, #080808) !important;
+  line-height: 1.75;
+}
+
+.milestone-title {
+  color: var(--text-body, #080808) !important;
+  font-weight: 800;
+}
+
+.milestone-desc {
+  color: var(--text-body, #080808) !important;
+  font-size: 12px;
+  line-height: 24px;
+}

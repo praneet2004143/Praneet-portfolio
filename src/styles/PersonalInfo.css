@@ -1,0 +1,18 @@
+/* PersonalInfo.css - Styles for Essential Personal Info Cards */
+.personal-info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.personal-info-label {
+  color: #7f7f7f;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.personal-info-value {
+  color: var(--text-body, #080808) !important;
+  font-weight: 700;
+  font-size: 12px;
+}

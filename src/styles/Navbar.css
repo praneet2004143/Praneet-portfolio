@@ -1,0 +1,35 @@
+/* Navbar.css - Styles for Top Navigation Header and Slide-out Drawer */
+.navbar-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  border-bottom: 1px solid rgba(219, 234, 254, 0.8);
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: all 0.2s ease;
+}
+
+.nav-link {
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 650;
+  color: #64748b;
+  position: relative;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover {
+  color: #2563eb;
+  background-color: rgba(37, 99, 235, 0.05);
+}
+
+.nav-link-active {
+  color: #2563eb;
+  font-weight: 750;
+  background-color: rgba(37, 99, 235, 0.08);
+}
