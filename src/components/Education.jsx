@@ -1,12 +1,18 @@
 import React from 'react'
-import { GraduationCap, Award } from 'lucide-react'
+import { GraduationCap, BookOpen, School, Award } from 'lucide-react'
 import SectionHeading from './SectionHeading'
-import { education, certificates } from '../data/portfolioData'
+import { educationList, certificates } from '../data/portfolioData'
 import '../styles/Education.css'
+
+const EDU_ICON_MAP = {
+  GraduationCap,
+  BookOpen,
+  School,
+}
 
 /**
  * Education Section Component
- * Displays university degree, institution details, final year engineering project,
+ * Displays university degree, school certifications, scores,
  * and quick link to view the official course completion certificate.
  *
  * @param {{ onOpenCert: (certificate: Object) => void }} props
@@ -21,57 +27,63 @@ export default function Education({ onOpenCert }) {
       <SectionHeading
         icon={GraduationCap}
         title="Education"
-        description="Formal computer science engineering foundations and final year engineering milestone."
+        description="Formal computer science engineering foundations and academic milestones."
       />
 
-      <div className="panel overflow-hidden">
-        <div className="flex flex-col gap-6 p-6 sm:p-8 md:flex-row md:items-start">
-          {/* Degree Icon */}
-          <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-blue-50 text-brand shadow-sm">
-            <GraduationCap size={32} />
-          </div>
-
-          <div className="min-w-0 flex-1">
-            {/* Degree Title & Institution */}
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <h3 className="education-degree-title text-xl font-black">
-                  {education.degree}
-                </h3>
-                <p className="education-institution mt-1 text-sm font-semibold">
-                  {education.institution}
-                </p>
+      <div className="education-timeline">
+        {educationList.map((item) => {
+          const IconComp = EDU_ICON_MAP[item.iconName] || GraduationCap
+          return (
+            <div key={item.id} className="education-timeline-item">
+              <div className="education-timeline-marker">
+                <IconComp size={18} />
               </div>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => onOpenCert(courseCompletionCert)}
-                  className="btn-primary !py-1.5 !px-3.5 text-xs inline-flex items-center justify-center gap-2 rounded-full font-bold"
-                >
-                  <Award size={15} className="shrink-0" />
-                  <span>Course Completion Certificate</span>
-                </button>
-                <span className="rounded-full bg-blue-50 px-3.5 py-1 text-xs font-extrabold text-brand border border-blue-100">
-                  {education.period}
-                </span>
+
+              <div className="education-timeline-card panel card-hover">
+                <div className="education-card-main">
+                  <div className="education-card-header-mobile">
+                    <div className="education-card-period">{item.period}</div>
+                    <div className="education-score-box education-score-box-mobile">
+                      <span className="education-score-value">{item.score}</span>
+                      {item.scoreLabel && (
+                        <span className="education-score-label">{item.scoreLabel}</span>
+                      )}
+                    </div>
+                  </div>
+                  <div className="education-card-period education-period-desktop">{item.period}</div>
+                  <h3 className="education-degree-title">{item.degree}</h3>
+                  <p className="education-institution">{item.institution}</p>
+
+                  {item.hasCertificate && (
+                    <div className="education-card-extras">
+                      <button
+                        type="button"
+                        onClick={() => onOpenCert(courseCompletionCert)}
+                        className="btn-primary education-cert-btn"
+                      >
+                        <Award size={14} className="cert-btn-icon" />
+                        <span>Course Completion Certificate</span>
+                      </button>
+                      {item.finalYearProject && (
+                        <span className="education-project-pill">
+                          <span className="project-eyebrow-dot" />
+                          <span className="font-bold">Project:</span> {item.finalYearProject}
+                        </span>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                <div className="education-score-box education-score-box-desktop">
+                  <span className="education-score-value">{item.score}</span>
+                  {item.scoreLabel && (
+                    <span className="education-score-label">{item.scoreLabel}</span>
+                  )}
+                </div>
               </div>
             </div>
-
-            {/* Final Year Project Highlight */}
-            <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50/60 p-4 sm:p-5">
-              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-brand">
-                <span className="h-2 w-2 rounded-full bg-brand" />
-                Final Year Project
-              </div>
-              <p className="education-project-title mt-1.5 text-base font-extrabold">
-                {education.finalYearProject}
-              </p>
-              <p className="education-project-desc mt-1 text-xs leading-5">
-                An intelligent system leveraging modern frontend frameworks and backend NLP APIs to generate contextually relevant, professional email responses.
-              </p>
-            </div>
-          </div>
-        </div>
+          )
+        })}
       </div>
     </section>
   )

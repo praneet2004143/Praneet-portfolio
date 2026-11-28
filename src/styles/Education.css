@@ -1,45 +1,295 @@
-/* Education.css - Styles for Education Milestone, Metadata, and Project Highlight */
+/* Education.css - Styles for Education Vertical Timeline Layout */
+.education-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.education-timeline::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 19px;
+  width: 2px;
+  background-color: #bfdbfe;
+}
+
+.education-timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 20px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+
+.education-timeline-marker {
+  z-index: 10;
+  margin-top: 18px;
+  display: grid;
+  height: 40px;
+  width: 40px;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid #bfdbfe;
+  background-color: #ffffff;
+  color: var(--primary-blue, #2563eb);
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.08);
+  transition: all 0.2s ease;
+}
+
+.education-timeline-item:hover .education-timeline-marker {
+  border-color: #2563eb;
+  background-color: #eff6ff;
+  transform: scale(1.06);
+}
+
+.education-timeline-card {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 28px;
+  box-sizing: border-box;
+}
+
+.education-card-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.education-card-period {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--primary-blue, #2563eb);
+  letter-spacing: 0.02em;
+}
+
 .education-degree-title {
-  color: var(--text-body, #080808) !important;
-  font-weight: 900;
-  font-size: 20px;
+  color: var(--text-body, #000000) !important;
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 26px;
+  margin: 4px 0 0 0;
+  word-break: break-word;
 }
 
 .education-institution {
-  color: var(--text-body, #080808) !important;
+  color: #64748b !important;
   font-weight: 600;
   font-size: 14px;
+  margin-top: 4px;
+  margin-bottom: 0;
+  word-break: break-word;
 }
 
-.education-meta-value {
-  color: var(--text-body, #080808) !important;
-  font-weight: 700;
-}
-
-.education-project-title {
-  color: var(--text-body, #080808) !important;
-  font-weight: 800;
-  font-size: 16px;
-}
-
-.education-project-desc {
-  color: var(--text-body, #080808) !important;
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 20px;
-}
-
-.education-header-actions {
+.education-card-extras {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  margin-top: 14px;
+  max-width: 100%;
 }
 
 .education-cert-btn {
   padding: 6px 14px !important;
   font-size: 12px !important;
   font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   border-radius: 9999px;
   white-space: nowrap;
+  width: auto;
+}
+
+.cert-btn-icon {
+  flex-shrink: 0;
+}
+
+.education-project-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #f0f7ff;
+  border: 1px solid #dbeafe;
+  border-radius: 9999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: #334155;
+  max-width: 100%;
+  box-sizing: border-box;
+  word-break: break-word;
+}
+
+.project-eyebrow-dot {
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background-color: var(--primary-blue, #2563eb);
+  flex-shrink: 0;
+}
+
+.education-score-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 88px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background-color: #f0f7ff;
+  border: 1px solid #bfdbfe;
+  flex-shrink: 0;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.05);
+}
+
+.education-score-box-mobile {
+  display: none;
+}
+
+.education-card-header-mobile {
+  display: none;
+}
+
+.education-period-desktop {
+  display: block;
+}
+
+.education-score-box-desktop {
+  display: flex;
+}
+
+.education-score-value {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--primary-blue, #2563eb);
+  line-height: 1.1;
+}
+
+.education-score-label {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+@media (max-width: 640px) {
+  .education-timeline::before {
+    left: 14px;
+  }
+  .education-timeline-item {
+    grid-template-columns: 30px 1fr;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+  }
+  .education-timeline-marker {
+    height: 30px;
+    width: 30px;
+    margin-top: 14px;
+    flex-shrink: 0;
+  }
+  .education-timeline-marker svg {
+    width: 15px;
+    height: 15px;
+  }
+  .education-timeline-card {
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 14px;
+    gap: 8px;
+    box-sizing: border-box;
+  }
+  .education-card-main {
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+  .education-card-header-mobile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  .education-period-desktop {
+    display: none;
+  }
+  .education-score-box-desktop {
+    display: none;
+  }
+  .education-score-box-mobile {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    min-width: auto;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .education-score-box-mobile .education-score-value {
+    font-size: 15px;
+  }
+  .education-score-box-mobile .education-score-label {
+    font-size: 10px;
+    margin-top: 0;
+  }
+  .education-degree-title {
+    font-size: 15px;
+    line-height: 20px;
+    word-break: break-word;
+  }
+  .education-institution {
+    font-size: 13px;
+    line-height: 18px;
+    word-break: break-word;
+  }
+  .education-card-extras {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 8px;
+    gap: 6px;
+    width: 100%;
+  }
+  .education-cert-btn {
+    width: 100%;
+    justify-content: center;
+    white-space: normal !important;
+    text-align: center;
+    box-sizing: border-box;
+    font-size: 11px !important;
+    padding: 6px 8px !important;
+  }
+  .education-project-pill {
+    width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+    word-break: break-word;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    line-height: 16px;
+    padding: 6px 10px;
+    font-size: 11px;
+    border-radius: 10px;
+  }
 }

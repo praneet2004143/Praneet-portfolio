@@ -226,11 +226,44 @@ export const certificates = [
   },
 ]
 
-// Academic Background Details
-export const education = {
-  degree: 'B.E. Computer Science & Engineering',
-  institution: 'VSB College of Engineering & Technical Campus',
-  period: '2022 — 2026',
-  location: 'Coimbatore, Tamil Nadu',
-  finalYearProject: 'Smart AI Email Reply Generator',
-}
+// Academic Background Details - Timeline Data
+export const educationList = [
+  {
+    id: 'edu-college',
+    period: '2022 — 2026',
+    degree: 'B.E. Computer Science & Engineering',
+    institution: 'VSB College of Engineering & Technical Campus',
+    score: '8.86',
+    scoreLabel: 'CGPA',
+    location: 'Coimbatore, Tamil Nadu',
+    finalYearProject: 'Smart AI Email Reply Generator',
+    hasCertificate: true,
+    iconName: 'GraduationCap',
+  },
+  {
+    id: 'edu-hsc',
+    period: '2022',
+    degree: 'Higher Secondary Certificate',
+    institution: 'R.G.R Matric Higher Secondary School',
+    score: '61%',
+    scoreLabel: null,
+    location: null,
+    finalYearProject: null,
+    hasCertificate: false,
+    iconName: 'BookOpen',
+  },
+  {
+    id: 'edu-sslc',
+    period: '2020',
+    degree: 'Secondary School Leaving Certificate',
+    institution: 'SRV Excel Matric Higher Secondary School',
+    score: '81%',
+    scoreLabel: null,
+    location: null,
+    finalYearProject: null,
+    hasCertificate: false,
+    iconName: 'School',
+  },
+]
+
+export const education = educationList[0]

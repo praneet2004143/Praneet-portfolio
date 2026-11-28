@@ -14,6 +14,7 @@ import {
   skills,
   stack,
   education,
+  educationList,
   experience,
   achievements,
   certificates,
@@ -34,6 +35,8 @@ import {
   User,
   BriefcaseBusiness,
   GraduationCap,
+  BookOpen,
+  School,
   Zap,
   IdCard,
   MapPin,
@@ -64,6 +67,11 @@ const ACHIEVEMENT_ICONS = {
   BriefcaseBusiness,
   Award,
   GraduationCap,
+}
+const EDU_ICON_MAP = {
+  GraduationCap,
+  BookOpen,
+  School,
 }
 
 /**
@@ -547,54 +555,60 @@ export default function Profile() {
             title="Education"
           />
 
-          <div className="education-panel panel">
-            <div className="education-card-body">
-              {/* Degree Icon */}
-              <div className="education-icon-box">
-                <GraduationCap size={32} />
-              </div>
-
-              <div className="education-content">
-                {/* Degree Title & Institution */}
-                <div className="education-role-header">
-                  <div>
-                    <h3 className="education-degree-title">
-                      {education.degree}
-                    </h3>
-                    <p className="education-institution">
-                      {education.institution}
-                    </p>
+          <div className="education-timeline">
+            {educationList.map((item) => {
+              const IconComp = EDU_ICON_MAP[item.iconName] || GraduationCap
+              return (
+                <div key={item.id} className="education-timeline-item">
+                  <div className="education-timeline-marker">
+                    <IconComp size={18} />
                   </div>
-                  <div className="education-header-actions">
-                    <button
-                      type="button"
-                      onClick={() => setActiveCert(courseCompletionCert)}
-                      className="btn-primary education-cert-btn"
-                    >
-                      <Award size={15} className="cert-btn-icon" />
-                      <span>Course Completion Certificate</span>
-                    </button>
-                    <span className="education-period-badge">
-                      {education.period}
-                    </span>
+
+                  <div className="education-timeline-card panel card-hover">
+                    <div className="education-card-main">
+                      <div className="education-card-header-mobile">
+                        <div className="education-card-period">{item.period}</div>
+                        <div className="education-score-box education-score-box-mobile">
+                          <span className="education-score-value">{item.score}</span>
+                          {item.scoreLabel && (
+                            <span className="education-score-label">{item.scoreLabel}</span>
+                          )}
+                        </div>
+                      </div>
+                      <div className="education-card-period education-period-desktop">{item.period}</div>
+                      <h3 className="education-degree-title">{item.degree}</h3>
+                      <p className="education-institution">{item.institution}</p>
+
+                      {item.hasCertificate && (
+                        <div className="education-card-extras">
+                          <button
+                            type="button"
+                            onClick={() => setActiveCert(courseCompletionCert)}
+                            className="btn-primary education-cert-btn"
+                          >
+                            <Award size={14} className="cert-btn-icon" />
+                            <span>Course Completion Certificate</span>
+                          </button>
+                          {item.finalYearProject && (
+                            <span className="education-project-pill">
+                              <span className="project-eyebrow-dot" />
+                              <span className="font-bold">Project:</span> {item.finalYearProject}
+                            </span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="education-score-box education-score-box-desktop">
+                      <span className="education-score-value">{item.score}</span>
+                      {item.scoreLabel && (
+                        <span className="education-score-label">{item.scoreLabel}</span>
+                      )}
+                    </div>
                   </div>
                 </div>
-
-                {/* Final Year Project Highlight */}
-                <div className="education-project-box">
-                  <div className="education-project-eyebrow">
-                    <span className="project-eyebrow-dot" />
-                    Final Year Project
-                  </div>
-                  <p className="education-project-title">
-                    {education.finalYearProject}
-                  </p>
-                  <p className="education-project-desc">
-                    An intelligent system leveraging modern frontend frameworks and backend NLP APIs to generate contextually relevant, professional email responses.
-                  </p>
-                </div>
-              </div>
-            </div>
+              )
+            })}
           </div>
         </section>
 
