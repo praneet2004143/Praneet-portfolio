@@ -1,5 +1,5 @@
 import React from 'react'
-import { GraduationCap, MapPin, CalendarDays, Award } from 'lucide-react'
+import { GraduationCap, Award } from 'lucide-react'
 import SectionHeading from './SectionHeading'
 import { education, certificates } from '../data/portfolioData'
 import '../styles/Education.css'
@@ -54,33 +54,6 @@ export default function Education({ onOpenCert }) {
                 <span className="rounded-full bg-blue-50 px-3.5 py-1 text-xs font-extrabold text-brand border border-blue-100">
                   {education.period}
                 </span>
-              </div>
-            </div>
-
-            {/* Academic Metadata Grid */}
-            <div className="mt-6 grid gap-4 text-sm sm:grid-cols-3">
-              <div className="flex items-start gap-2.5">
-                <MapPin size={17} className="mt-0.5 shrink-0 text-brand" />
-                <div>
-                  <span className="block text-xs font-semibold text-slate-400">Location</span>
-                  <span className="education-meta-value mt-0.5 block font-bold">{education.location}</span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2.5">
-                <CalendarDays size={17} className="mt-0.5 shrink-0 text-brand" />
-                <div>
-                  <span className="block text-xs font-semibold text-slate-400">Duration</span>
-                  <span className="education-meta-value mt-0.5 block font-bold">{education.period}</span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2.5">
-                <Award size={17} className="mt-0.5 shrink-0 text-brand" />
-                <div>
-                  <span className="block text-xs font-semibold text-slate-400">Degree Status</span>
-                  <span className="education-meta-value mt-0.5 block font-bold">Course Completed</span>
-                </div>
               </div>
             </div>
 

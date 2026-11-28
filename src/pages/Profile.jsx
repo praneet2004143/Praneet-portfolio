@@ -37,7 +37,6 @@ import {
   Zap,
   IdCard,
   MapPin,
-  CalendarDays,
   Award,
   MonitorSmartphone,
   Terminal,
@@ -578,33 +577,6 @@ export default function Profile() {
                     <span className="education-period-badge">
                       {education.period}
                     </span>
-                  </div>
-                </div>
-
-                {/* Academic Metadata Grid with clean semantic edu-label & edu-value */}
-                <div className="education-details-grid">
-                  <div className="education-detail-item">
-                    <MapPin size={17} className="education-detail-icon" />
-                    <div className="education-detail-text">
-                      <span className="edu-label">Location</span>
-                      <span className="edu-value">{education.location}</span>
-                    </div>
-                  </div>
-
-                  <div className="education-detail-item">
-                    <CalendarDays size={17} className="education-detail-icon" />
-                    <div className="education-detail-text">
-                      <span className="edu-label">Duration</span>
-                      <span className="edu-value">{education.period}</span>
-                    </div>
-                  </div>
-
-                  <div className="education-detail-item">
-                    <Award size={17} className="education-detail-icon" />
-                    <div className="education-detail-text">
-                      <span className="edu-label">Degree Status</span>
-                      <span className="edu-value">Course Completed</span>
-                    </div>
                   </div>
                 </div>
 
