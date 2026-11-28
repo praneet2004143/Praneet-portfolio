@@ -32,6 +32,15 @@
   line-height: 1.75;
 }
 
+.achievements-header-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
 .milestone-title {
   color: var(--text-body, #080808) !important;
   font-weight: 800;

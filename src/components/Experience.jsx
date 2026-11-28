@@ -77,7 +77,7 @@ export default function Experience() {
           style={{ color: '#000000' }}
           className="mb-5 flex items-center gap-2.5 text-xl font-black text-[#000000]"
         >
-          <Award className="text-brand" size={22} /> Achievements & Milestones
+          <img src="/trophy.png" alt="Achievements" className="achievements-header-icon" /> Achievements & Milestones
         </h3>
 
         <div className="relative space-y-4 before:absolute before:bottom-8 before:left-[19px] before:top-8 before:w-px before:bg-blue-200">

@@ -734,7 +734,7 @@ export default function Profile() {
           {/* Achievements & Milestones Timeline */}
           <div className="achievements-wrap">
             <h3 className="achievements-header-title">
-              <Award className="section-icon-blue" size={22} /> Achievements & Milestones
+              <img src="/trophy.png" alt="Achievements" className="achievements-header-icon" /> Achievements & Milestones
             </h3>
 
             <div className="achievements-timeline">
