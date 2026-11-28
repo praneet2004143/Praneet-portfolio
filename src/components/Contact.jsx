@@ -185,10 +185,10 @@ export default function Contact() {
                   id="contact-message"
                   name="message"
                   required
-                  rows="3"
+                  rows="4"
                   value={formData.message}
                   onChange={handleChange}
-                  className="form-input mt-1 resize-y"
+                  className="form-input contact-textarea mt-1"
                   placeholder="Tell me about your team or project idea..."
                 />
               </div>
