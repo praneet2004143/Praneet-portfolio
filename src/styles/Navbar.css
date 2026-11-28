@@ -12,6 +12,14 @@
   transition: all 0.2s ease;
 }
 
+.navbar-brand-name {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000000;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
 .nav-link {
   white-space: nowrap;
   font-size: 12px;
@@ -100,6 +108,7 @@
   from {
     transform: translateX(-100%);
   }
+
   to {
     transform: translateX(0);
   }
@@ -109,6 +118,7 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }

@@ -67,7 +67,7 @@ export default function Navbar({ activeNav, setActiveNav }) {
             </button>
 
             <div className="flex items-center select-none cursor-default">
-              <span className="text-sm font-extrabold text-slate-900">
+              <span className="navbar-brand-name font-extrabold text-slate-900">
                 {personalInfo.name}
               </span>
             </div>
