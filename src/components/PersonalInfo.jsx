@@ -36,7 +36,6 @@ export default function PersonalInfo() {
     <section id="personal-info" className="section-wrap scroll-mt-24 pt-2">
       <SectionHeading
         icon={IdCard}
-        eyebrow="Quick details"
         title="Personal Information"
         description="A few professional details to help you get to know me and connect."
       />

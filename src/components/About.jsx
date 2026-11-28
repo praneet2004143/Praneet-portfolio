@@ -15,7 +15,6 @@ export default function About() {
     <section id="about" className="section-wrap scroll-mt-24">
       <SectionHeading
         icon={User}
-        eyebrow="A little about me"
         title="About Me"
         description="Curious by nature. Focused on building practical, user-friendly software."
       />

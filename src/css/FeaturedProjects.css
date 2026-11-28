@@ -208,7 +208,8 @@
 .project-card-desc {
   margin-top: 6px;
   margin-bottom: 0;
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 500;
   line-height: 20px;
   color: var(--text-body, #080808) !important;
 }
@@ -224,7 +225,7 @@
   border-radius: 6px;
   background-color: #f1f5f9;
   padding: 2px 8px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   color: #7f7f7f;
 }
@@ -261,9 +262,9 @@
 }
 
 .project-index-badge {
-  font-size: 10px;
-  font-weight: 700;
-  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 500;
+  color: #7f7f7f;
 }
 
 /* Slider Controls */

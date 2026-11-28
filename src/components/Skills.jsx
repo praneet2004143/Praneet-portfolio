@@ -21,7 +21,6 @@ export default function Skills() {
     <section id="skills" className="section-wrap scroll-mt-24">
       <SectionHeading
         icon={Code2}
-        eyebrow="What I work with"
         title="My Skills"
         description="Core competencies and specialized areas I use to build complete end-to-end applications."
       />

@@ -109,7 +109,6 @@ export default function FeaturedProjects() {
       {/* Section Header */}
       <SectionHeading
         icon={FolderGit2}
-        eyebrow="Selected work"
         title="Featured Projects"
         description="A selection of software projects that demonstrate my interest in full-stack engineering, databases, and secure architecture."
       />

@@ -16,7 +16,6 @@ export default function Certifications({ onOpenCert }) {
     <section id="certifications" className="section-wrap scroll-mt-24">
       <SectionHeading
         icon={Award}
-        eyebrow="Learning & growth"
         title="Certifications"
         description="Courses and verified credentials that support my continuous learning and technical mastery."
       />

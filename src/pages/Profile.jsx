@@ -504,7 +504,6 @@ export default function Profile() {
         <section id="about" className="about-section section-wrap">
           <SectionHeading
             icon={User}
-            eyebrow="A little about me"
             title="About Me"
             description="Curious by nature. Focused on building practical, user-friendly software."
           />
@@ -552,7 +551,6 @@ export default function Profile() {
         <section id="personal-info" className="personal-info-section section-wrap">
           <SectionHeading
             icon={IdCard}
-            eyebrow="Quick details"
             title="Personal Information"
             description="A few professional details to help you get to know me and connect."
           />
@@ -583,7 +581,6 @@ export default function Profile() {
         <section id="education" className="education-section section-wrap">
           <SectionHeading
             icon={GraduationCap}
-            eyebrow="Academic background"
             title="Education"
             description="Formal computer science engineering foundations and final year engineering milestone."
           />
@@ -672,7 +669,6 @@ export default function Profile() {
         <section id="skills" className="skills-section section-wrap">
           <SectionHeading
             icon={Code2}
-            eyebrow="What I work with"
             title="My Skills"
             description="Core competencies and specialized areas I use to build complete end-to-end applications."
           />
@@ -744,7 +740,6 @@ export default function Profile() {
         <section id="experience" className="experience-section section-wrap">
           <SectionHeading
             icon={BriefcaseBusiness}
-            eyebrow="Professional journey"
             title="Experience"
             description="Internship experience and hands-on contributions that continue to shape my software development skills."
           />
@@ -834,7 +829,6 @@ export default function Profile() {
         <section id="certifications" className="certifications-section section-wrap">
           <SectionHeading
             icon={Award}
-            eyebrow="Learning & growth"
             title="Certifications"
             description="Courses and verified credentials that support my continuous learning and technical mastery."
           />

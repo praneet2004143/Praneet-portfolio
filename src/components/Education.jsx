@@ -20,7 +20,6 @@ export default function Education({ onOpenCert }) {
     <section id="education" className="section-wrap scroll-mt-24">
       <SectionHeading
         icon={GraduationCap}
-        eyebrow="Academic background"
         title="Education"
         description="Formal computer science engineering foundations and final year engineering milestone."
       />

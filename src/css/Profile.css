@@ -25,7 +25,9 @@
 /* ==========================================================================
    Core Reset & Page Baseline
    ========================================================================== */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -51,7 +53,7 @@ body {
 .portfolio-page {
   min-height: 100vh;
   background-color: var(--bg-page);
-  color: #1e293b;
+  color: #000000;
   display: flex;
   flex-direction: column;
 }
@@ -459,13 +461,23 @@ body {
 }
 
 @keyframes drawerSlideIn {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(0); }
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
 }
 
 @keyframes drawerFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 /* ==========================================================================
@@ -563,7 +575,9 @@ body {
 }
 
 @keyframes ping {
-  75%, 100% {
+
+  75%,
+  100% {
     transform: scale(2);
     opacity: 0;
   }
@@ -780,7 +794,7 @@ body {
 .hero-card-name {
   font-size: 20px;
   font-weight: 800;
-  color: var(--navy, #0b1730);
+  color: var(--navy, #000000);
   margin: 0;
 }
 
@@ -788,7 +802,7 @@ body {
   margin-top: 4px;
   font-size: 14px;
   font-weight: 600;
-  color: #64748b;
+  color: #7f7f7f;
 }
 
 .hero-card-roles {
@@ -804,7 +818,7 @@ body {
   background-color: #ffffff;
   padding: 4px 14px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--primary-blue, #2563eb);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   border: 1px solid #dbeafe;
@@ -815,8 +829,8 @@ body {
   background-color: #ffffff;
   padding: 4px 14px;
   font-size: 12px;
-  font-weight: 700;
-  color: #334155;
+  font-weight: 600;
+  color: #000000;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   border: 1px solid #e2e8f0;
 }
@@ -833,7 +847,7 @@ body {
 .hero-company-text {
   font-size: 12px;
   font-weight: 600;
-  color: #475569;
+  color: #000000;
   margin: 0;
 }
 
@@ -841,7 +855,7 @@ body {
 .hero-floating-badge {
   position: absolute;
   bottom: -28px;
-  right: 0;
+  right: 30px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -858,7 +872,7 @@ body {
 @media (min-width: 640px) {
   .hero-floating-badge {
     bottom: -20px;
-    right: 0;
+    right: 30px;
     padding: 12px 16px;
   }
 }
@@ -901,30 +915,21 @@ body {
   margin-bottom: 24px;
 }
 
-.section-eyebrow {
-  margin-bottom: 8px;
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  color: var(--primary-blue, #2563eb);
-}
-
 .section-heading-title {
   color: var(--text-header, #000000) !important;
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: -0.025em;
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 24px;
+  font-size: 36px;
   line-height: 32px;
   margin: 0;
 }
 
 @media (min-width: 640px) {
   .section-heading-title {
-    font-size: 30px;
+    font-size: 36px;
     line-height: 36px;
   }
 }
@@ -936,7 +941,8 @@ body {
 
 .section-heading-description {
   color: var(--text-subheading, #7f7f7f) !important;
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 500;
   line-height: 24px;
   margin-top: 8px;
   margin-bottom: 0;
@@ -984,13 +990,13 @@ body {
 .about-bio-text {
   color: var(--text-body, #080808) !important;
   line-height: 28px;
-  font-size: 14px;
+  font-size: 15px;
   margin: 0;
 }
 
 @media (min-width: 640px) {
   .about-bio-text {
-    font-size: 16px;
+    font-size: 15px;
   }
 }
 
@@ -1198,8 +1204,8 @@ body {
 }
 
 .education-degree-title {
-  color: var(--text-body, #080808) !important;
-  font-weight: 900;
+  color: var(--text-body, #000000) !important;
+  font-weight: 700;
   font-size: 20px;
   line-height: 28px;
   margin: 0;
@@ -1256,17 +1262,17 @@ body {
 
 .edu-label {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  color: #64748b;
+  color: #7f7f7f;
   line-height: 16px;
 }
 
 .edu-value {
   margin-top: 2px;
   display: block;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--text-body, #080808) !important;
   line-height: 20px;
 }
@@ -1313,7 +1319,7 @@ body {
 
 .education-project-desc {
   margin-top: 4px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 20px;
   color: var(--text-body, #080808) !important;
@@ -1416,7 +1422,7 @@ body {
   font-size: 12px;
   line-height: 16px;
   font-weight: 500;
-  color: #64748b;
+  color: #7f7f7f;
   min-height: 32px;
 }
 
@@ -1626,7 +1632,7 @@ body {
   padding: 4px 12px;
   font-size: 12px;
   font-weight: 700;
-  color: #334155;
+  color: #000000;
 }
 
 .experience-status-badge {
@@ -1648,6 +1654,7 @@ body {
   color: var(--text-body, #080808) !important;
   line-height: 28px;
   font-size: 14px;
+  font-weight: 500;
   margin: 0;
 }
 
@@ -1739,7 +1746,7 @@ body {
 }
 
 .milestone-title {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   color: #080808 !important;
   margin: 0;
@@ -1758,7 +1765,7 @@ body {
 .milestone-desc {
   margin-top: 8px;
   margin-bottom: 0;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 24px;
   color: #080808 !important;
 }
@@ -1814,18 +1821,18 @@ body {
 
 .cert-card-title {
   display: block;
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--text-body, #080808);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-body, #000000);
   line-height: 1.25;
 }
 
 .cert-card-issuer {
   display: block;
   margin-top: 4px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  color: #64748b;
+  color: #7f7f7f;
   line-height: 1.25;
 }
 
@@ -1915,7 +1922,7 @@ body {
 
 @media (min-width: 1024px) {
   .contact-main-heading {
-    font-size: 35px;
+    font-size: 30px;
   }
 }
 
@@ -2060,9 +2067,9 @@ body {
 
 .form-label {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  color: #334155;
+  color: #000000;
 }
 
 .form-input {
@@ -2086,7 +2093,7 @@ body {
 }
 
 .form-input::placeholder {
-  color: #94a3b8;
+  color: #7f7f7f;
 }
 
 /* Contact Textarea: Fixed 100px with hidden scrollbar */
@@ -2521,8 +2528,13 @@ body {
 }
 
 @keyframes modalFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes modalScaleIn {
@@ -2530,6 +2542,7 @@ body {
     opacity: 0;
     transform: scale(0.96) translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: scale(1) translateY(0);
@@ -2540,7 +2553,10 @@ body {
    Accessibility & Reduced Motion
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

@@ -20,7 +20,6 @@ export default function Experience() {
     <section id="experience" className="section-wrap scroll-mt-24">
       <SectionHeading
         icon={BriefcaseBusiness}
-        eyebrow="Professional journey"
         title="Experience"
         description="Internship experience and hands-on contributions that continue to shape my software development skills."
       />
