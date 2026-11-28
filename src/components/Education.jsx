@@ -42,9 +42,19 @@ export default function Education({ onOpenCert }) {
                   {education.institution}
                 </p>
               </div>
-              <span className="rounded-full bg-blue-50 px-3.5 py-1 text-xs font-extrabold text-brand border border-blue-100">
-                {education.period}
-              </span>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => onOpenCert(courseCompletionCert)}
+                  className="btn-primary !py-1.5 !px-3.5 text-xs inline-flex items-center justify-center gap-2 rounded-full font-bold"
+                >
+                  <Award size={15} className="shrink-0" />
+                  <span>Course Completion Certificate</span>
+                </button>
+                <span className="rounded-full bg-blue-50 px-3.5 py-1 text-xs font-extrabold text-brand border border-blue-100">
+                  {education.period}
+                </span>
+              </div>
             </div>
 
             {/* Academic Metadata Grid */}
@@ -86,18 +96,6 @@ export default function Education({ onOpenCert }) {
               <p className="education-project-desc mt-1 text-xs leading-5">
                 An intelligent system leveraging modern frontend frameworks and backend NLP APIs to generate contextually relevant, professional email responses.
               </p>
-            </div>
-
-            {/* Action Button */}
-            <div className="mt-6 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => onOpenCert(courseCompletionCert)}
-                className="btn-primary !py-2.5 !px-5 text-xs inline-flex items-center justify-center gap-2 w-full sm:w-auto"
-              >
-                <Award size={16} className="shrink-0" />
-                <span>Course Completion Certificate</span>
-              </button>
             </div>
           </div>
         </div>

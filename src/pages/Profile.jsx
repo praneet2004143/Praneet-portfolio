@@ -566,9 +566,19 @@ export default function Profile() {
                       {education.institution}
                     </p>
                   </div>
-                  <span className="education-period-badge">
-                    {education.period}
-                  </span>
+                  <div className="education-header-actions">
+                    <button
+                      type="button"
+                      onClick={() => setActiveCert(courseCompletionCert)}
+                      className="btn-primary education-cert-btn"
+                    >
+                      <Award size={15} className="cert-btn-icon" />
+                      <span>Course Completion Certificate</span>
+                    </button>
+                    <span className="education-period-badge">
+                      {education.period}
+                    </span>
+                  </div>
                 </div>
 
                 {/* Academic Metadata Grid with clean semantic edu-label & edu-value */}
@@ -610,18 +620,6 @@ export default function Profile() {
                   <p className="education-project-desc">
                     An intelligent system leveraging modern frontend frameworks and backend NLP APIs to generate contextually relevant, professional email responses.
                   </p>
-                </div>
-
-                {/* Action Button */}
-                <div className="education-actions">
-                  <button
-                    type="button"
-                    onClick={() => setActiveCert(courseCompletionCert)}
-                    className="btn-primary education-cert-btn"
-                  >
-                    <Award size={16} className="cert-btn-icon" />
-                    <span>Course Completion Certificate</span>
-                  </button>
                 </div>
               </div>
             </div>

@@ -28,3 +28,18 @@
   font-weight: 400;
   line-height: 20px;
 }
+
+.education-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.education-cert-btn {
+  padding: 6px 14px !important;
+  font-size: 12px !important;
+  font-weight: 700;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
