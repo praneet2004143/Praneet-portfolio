@@ -110,7 +110,6 @@ export default function FeaturedProjects() {
       <SectionHeading
         icon={FolderGit2}
         title="Featured Projects"
-        description="A selection of software projects that demonstrate my interest in full-stack engineering, databases, and secure architecture."
       />
 
       {/* Horizontal Carousel Track */}
@@ -193,9 +192,8 @@ export default function FeaturedProjects() {
             aria-label="Previous slide"
             onClick={() => handleScroll('left')}
             disabled={!canScrollLeft}
-            className={`slider-nav-btn ${
-              canScrollLeft ? 'slider-btn-active' : 'slider-btn-disabled'
-            }`}
+            className={`slider-nav-btn ${canScrollLeft ? 'slider-btn-active' : 'slider-btn-disabled'
+              }`}
           >
             <ChevronLeft size={18} />
           </button>
@@ -205,9 +203,8 @@ export default function FeaturedProjects() {
             aria-label="Next slide"
             onClick={() => handleScroll('right')}
             disabled={!canScrollRight}
-            className={`slider-nav-btn ${
-              canScrollRight ? 'slider-btn-active' : 'slider-btn-disabled'
-            }`}
+            className={`slider-nav-btn ${canScrollRight ? 'slider-btn-active' : 'slider-btn-disabled'
+              }`}
           >
             <ChevronRight size={18} />
           </button>

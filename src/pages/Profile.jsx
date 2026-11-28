@@ -478,12 +478,12 @@ export default function Profile() {
           <SectionHeading
             icon={User}
             title="About Me"
-            description="Curious by nature. Focused on building practical, user-friendly software."
           />
 
-          <div className="about-grid">
+          {/* Unified Container Card matching Image 2 */}
+          <div className="about-panel panel">
             {/* Left: Biography Narrative */}
-            <div className="about-narrative-panel panel">
+            <div className="about-content-col">
               <div className="about-paragraphs">
                 {personalInfo.about.map((paragraph, index) => (
                   <p key={index} className="about-bio-text">
@@ -494,28 +494,20 @@ export default function Profile() {
             </div>
 
             {/* Right: Key Metric Statistics */}
-            <div className="about-stats-grid">
-              {personalInfo.stats.map((stat, index) => {
-                const IconComponent = STAT_ICONS[index] || Code2
-                return (
-                  <div
-                    key={stat.label}
-                    className="about-stat-card panel card-hover"
-                  >
-                    <div className="stat-card-icon-box">
-                      <IconComponent size={20} />
-                    </div>
-                    <div className="stat-card-info">
-                      <p className="about-stat-value">
-                        {stat.value}
-                      </p>
-                      <p className="about-stat-label">
-                        {stat.label}
-                      </p>
-                    </div>
-                  </div>
-                )
-              })}
+            <div className="about-stats-col">
+              {personalInfo.stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="about-stat-card card-hover"
+                >
+                  <span className="about-stat-value">
+                    {stat.value}
+                  </span>
+                  <span className="about-stat-label">
+                    {stat.label}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -525,7 +517,6 @@ export default function Profile() {
           <SectionHeading
             icon={IdCard}
             title="Personal Information"
-            description="A few professional details to help you get to know me and connect."
           />
 
           <div className="personal-info-grid">
@@ -555,7 +546,6 @@ export default function Profile() {
           <SectionHeading
             icon={GraduationCap}
             title="Education"
-            description="Formal computer science engineering foundations and final year engineering milestone."
           />
 
           <div className="education-panel panel">
@@ -643,7 +633,6 @@ export default function Profile() {
           <SectionHeading
             icon={Code2}
             title="My Skills"
-            description="Core competencies and specialized areas I use to build complete end-to-end applications."
           />
 
           <div className="skills-grid">
@@ -686,7 +675,6 @@ export default function Profile() {
           <SectionHeading
             icon={Boxes}
             title="My Tech Stack"
-            description="Core programming languages, frameworks, libraries, and tools I use daily."
           />
 
           <div className="tech-stack-grid">
@@ -714,7 +702,6 @@ export default function Profile() {
           <SectionHeading
             icon={BriefcaseBusiness}
             title="Experience"
-            description="Internship experience and hands-on contributions that continue to shape my software development skills."
           />
 
           {/* Internship Cards */}
@@ -803,7 +790,6 @@ export default function Profile() {
           <SectionHeading
             icon={Award}
             title="Certifications"
-            description="Courses and verified credentials that support my continuous learning and technical mastery."
           />
 
           <div className="certifications-grid">

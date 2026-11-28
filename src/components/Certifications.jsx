@@ -17,7 +17,6 @@ export default function Certifications({ onOpenCert }) {
       <SectionHeading
         icon={Award}
         title="Certifications"
-        description="Courses and verified credentials that support my continuous learning and technical mastery."
       />
 
       <div className="grid gap-3.5 md:grid-cols-2">
