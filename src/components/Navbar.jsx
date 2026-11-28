@@ -144,11 +144,10 @@ export default function Navbar({ activeNav, setActiveNav }) {
                     e.preventDefault()
                     handleNavClick(id)
                   }}
-                  className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold transition-all ${
-                    activeNav === id
-                      ? 'bg-blue-50 text-brand shadow-sm'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-brand'
-                  }`}
+                  className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold transition-all ${activeNav === id
+                    ? 'bg-blue-50 text-brand shadow-sm'
+                    : 'text-slate-600 hover:bg-slate-50 hover:text-brand'
+                    }`}
                 >
                   <span>{label}</span>
                   {activeNav === id && (
