@@ -94,7 +94,7 @@ export default function Hero() {
         </div>
 
         {/* Right Column: Profile Portrait Visual Card */}
-        <div className="relative mx-auto w-full max-w-md pb-6 sm:pb-0">
+        <div className="relative mx-auto w-full max-w-md">
           <div className="absolute -right-4 -top-4 h-28 w-28 rounded-3xl border-2 border-blue-200/80 pointer-events-none" />
           <div className="absolute -bottom-4 -left-4 h-32 w-32 rounded-3xl bg-blue-100/70 pointer-events-none" />
 
