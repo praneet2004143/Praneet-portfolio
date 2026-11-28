@@ -81,7 +81,7 @@ export default function ProjectCard({ project, index }) {
           </h3>
 
           {/* Description */}
-          <p className="project-card-desc mt-1.5 text-xs leading-5 min-h-[38px] line-clamp-2">
+          <p className="project-card-desc mt-1.5 text-xs leading-5">
             {project.description}
           </p>
 
