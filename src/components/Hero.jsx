@@ -94,15 +94,15 @@ export default function Hero() {
         </div>
 
         {/* Right Column: Profile Portrait Visual Card */}
-        <div className="relative mx-auto w-full max-w-md">
+        <div className="relative mx-auto w-full max-w-md pb-6 sm:pb-0">
           <div className="absolute -right-4 -top-4 h-28 w-28 rounded-3xl border-2 border-blue-200/80 pointer-events-none" />
           <div className="absolute -bottom-4 -left-4 h-32 w-32 rounded-3xl bg-blue-100/70 pointer-events-none" />
 
-          <div className="relative overflow-hidden rounded-[32px] border border-white/80 bg-white/70 p-4 shadow-2xl shadow-blue-900/10 backdrop-blur-md">
-            <div className="portrait-placeholder flex min-h-[340px] flex-col items-center justify-center rounded-[24px] border border-blue-100/80 px-6 text-center sm:min-h-[400px]">
+          <div className="hero-portrait-card">
+            <div className="hero-portrait-inner">
 
               {/* Profile Avatar Image */}
-              <div className="relative mb-5 h-28 w-28 rounded-full border-4 border-white shadow-xl shadow-blue-600/25 bg-slate-100">
+              <div className="relative mb-4 h-28 w-28 rounded-full border-4 border-white shadow-xl shadow-blue-600/25 bg-slate-100">
                 <img
                   src={personalInfo.avatarUrl || '/praneet.jpg'}
                   alt={personalInfo.name}
@@ -121,7 +121,7 @@ export default function Hero() {
               </p>
 
               {/* Roles Badges */}
-              <div className="mt-5 flex flex-wrap justify-center gap-2">
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
                 <span className="rounded-full bg-white px-3.5 py-1 text-xs font-bold text-brand shadow-sm border border-blue-100">
                   Full Stack Intern
                 </span>
@@ -130,7 +130,7 @@ export default function Hero() {
                 </span>
               </div>
 
-              <div className="mt-6 rounded-xl bg-white/80 border border-blue-100/60 p-3 text-center">
+              <div className="mt-4 rounded-xl bg-white/80 border border-blue-100/60 px-4 py-2 text-center">
                 <p className="text-xs font-semibold text-slate-600">
                   Emergere Computing Solutions Pvt Ltd
                 </p>
@@ -139,7 +139,7 @@ export default function Hero() {
           </div>
 
           {/* Floating Technology Badge */}
-          <div className="absolute -bottom-6 right-3 flex items-center gap-3 rounded-2xl border border-blue-100 bg-white/95 px-4 py-3 shadow-soft backdrop-blur-sm sm:right-0">
+          <div className="hero-floating-badge">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-50 text-brand">
               <Code2 size={20} />
             </span>

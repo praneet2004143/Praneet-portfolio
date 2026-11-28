@@ -8,18 +8,76 @@
 
 .hero-title {
   color: #0b1730;
+  font-size: 60px;
   font-weight: 900;
 }
 
 .hero-subtitle {
-  color: var(--text-body, #080808) !important;
+  color: var(--text-body, #080808);
+  font-size: 24px;
+  font-weight: 700;
 }
 
 .hero-bio {
-  color: var(--text-body, #080808) !important;
-  line-height: 1.75;
+  color: var(--text-body, #080808);
+  font-size: 15px;
+  line-height: 28px;
 }
 
 .portrait-placeholder {
   background: radial-gradient(circle at 50% 25%, #ffffff 0%, #eff6ff 40%, #dbeafe 100%);
+}
+
+/* Portrait Visual Card Architecture */
+.hero-portrait-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 0.75);
+  padding: 16px;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.hero-portrait-inner {
+  background: radial-gradient(circle at 50% 25%, #ffffff 0%, #eff6ff 40%, #dbeafe 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  border: 1px solid rgba(219, 234, 254, 0.8);
+  padding: 24px 20px 56px 20px;
+  text-align: center;
+  min-height: 380px;
+}
+
+.hero-floating-badge {
+  position: absolute;
+  bottom: -16px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 16px;
+  border: 1px solid #dbeafe;
+  background-color: rgba(255, 255, 255, 0.98);
+  padding: 12px 16px;
+  box-shadow: 0 16px 40px rgba(15, 35, 75, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 20;
+}
+
+@media (min-width: 640px) {
+  .hero-floating-badge {
+    bottom: -20px;
+    right: 0;
+  }
+  .hero-portrait-inner {
+    padding-bottom: 50px;
+    min-height: 410px;
+  }
 }
