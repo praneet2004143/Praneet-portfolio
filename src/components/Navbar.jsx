@@ -47,9 +47,6 @@ export default function Navbar({ activeNav, setActiveNav }) {
     }
   }, [menuOpen])
 
-  // Get brand initial letter (e.g. "P" for Praneet)
-  const brandInitial = personalInfo.name?.charAt(0) || 'P'
-
   return (
     <>
       <header
@@ -69,17 +66,9 @@ export default function Navbar({ activeNav, setActiveNav }) {
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
 
-            <div className="flex items-center gap-3 select-none cursor-default">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-navy text-sm font-black text-white shadow-md shadow-blue-950/15">
-                {brandInitial}
-              </span>
-              <span>
-                <span className="block text-sm font-extrabold text-slate-900">
-                  {personalInfo.name}
-                </span>
-                <span className="block text-[11px] font-medium text-slate-500">
-                  {personalInfo.subheadline}
-                </span>
+            <div className="flex items-center select-none cursor-default">
+              <span className="text-sm font-extrabold text-slate-900">
+                {personalInfo.name}
               </span>
             </div>
           </div>
@@ -111,18 +100,10 @@ export default function Navbar({ activeNav, setActiveNav }) {
           >
             {/* Drawer Header */}
             <div className="flex items-center justify-between border-b border-slate-100 p-4 shrink-0">
-              <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-navy text-sm font-black text-white shadow-md shadow-blue-950/15">
-                  {brandInitial}
+              <div className="min-w-0">
+                <span className="block text-sm font-extrabold text-slate-900 truncate">
+                  {personalInfo.name}
                 </span>
-                <div className="min-w-0">
-                  <span className="block text-sm font-extrabold text-slate-900 truncate">
-                    {personalInfo.name}
-                  </span>
-                  <span className="block text-[11px] font-medium text-slate-500 truncate">
-                    {personalInfo.subheadline}
-                  </span>
-                </div>
               </div>
               <button
                 type="button"
