@@ -99,7 +99,6 @@ export default function Navbar({ activeNav, setActiveNav }) {
           {/* Backdrop Overlay */}
           <div
             className="mobile-drawer-overlay"
-            onClick={() => setMenuOpen(false)}
             aria-hidden="true"
           />
 

@@ -33,11 +33,9 @@ export default function ProjectPreviewModal({ project, onClose }) {
       aria-modal="true"
       aria-labelledby="preview-modal-title"
       className="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-3 sm:p-6 backdrop-blur-sm"
-      onClick={onClose}
     >
       <div
         className="modal-card flex flex-col w-full max-w-4xl max-h-[92vh] rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-4 sm:p-6 shadow-2xl overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
