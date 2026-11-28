@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect } from 'react'
 import '../css/Profile.css'
 
 // Featured Projects Carousel Component & Modals
@@ -44,7 +44,6 @@ import {
   Database,
   Wrench,
   Boxes,
-  ShieldCheck,
   Send,
   CheckCircle2,
   Loader2,
@@ -64,13 +63,14 @@ const SKILL_ICON_MAP = {
 }
 const ACHIEVEMENT_ICONS = {
   BriefcaseBusiness,
-  ShieldCheck,
+  Award,
   GraduationCap,
 }
 
 /**
  * Profile Page Component
- * Master page component matching the reference architecture:
+ * Master page component matching reference architecture:
+ * - 100% semantic class names
  * - Direct coordinate for all portfolio sections
  * - Mobile drawer navigation state & keyboard shortcuts
  * - Certificate modal inspection dialog
@@ -238,37 +238,37 @@ export default function Profile() {
   ]
 
   return (
-    <div className="min-h-screen bg-[#f5f8ff] text-slate-800 antialiased selection:bg-blue-200 selection:text-blue-950">
+    <div className="portfolio-page">
       {/* Accessible Skip Link */}
       <a href="#main-content" className="skip-to-content">
         Skip to content
       </a>
 
       {/* ================= HEADER / NAVBAR ================= */}
-      <header className="fixed top-0 left-0 right-0 z-40 border-b border-blue-100/80 bg-white/95 backdrop-blur-xl transition-all">
-        <div className="flex w-full items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <header className="navbar-header">
+        <div className="navbar-inner">
           {/* Left: Hamburger Toggle & Brand Logo (25px non-clickable) */}
-          <div className="flex items-center gap-3">
+          <div className="navbar-left">
             <button
               type="button"
               aria-label={mobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileNavOpen}
-              className="rounded-xl border border-slate-200 p-2 text-slate-700 transition hover:bg-slate-100 active:scale-95 cursor-pointer"
+              className="navbar-toggle-btn"
               onClick={() => setMobileNavOpen(!mobileNavOpen)}
             >
               {mobileNavOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
 
-            <div className="flex items-center select-none cursor-default">
-              <span className="navbar-brand-name font-extrabold text-slate-900">
+            <div className="navbar-brand">
+              <span className="navbar-brand-name">
                 {personalInfo.name}
               </span>
             </div>
           </div>
 
           {/* Right: Hire Me CTA */}
-          <div className="flex items-center gap-2">
-            <a className="btn-primary !px-4 !py-2 text-xs" href="#contact">
+          <div className="navbar-right">
+            <a className="btn-primary navbar-hire-btn" href="#contact">
               Hire Me <ArrowUpRight size={14} />
             </a>
           </div>
@@ -277,7 +277,7 @@ export default function Profile() {
 
       {/* ================= MOBILE NAVIGATION DRAWER ================= */}
       {mobileNavOpen && (
-        <div className="fixed inset-0 z-50 h-screen h-[100dvh]">
+        <div className="mobile-drawer-root">
           {/* Backdrop Overlay */}
           <div
             className="mobile-drawer-overlay"
@@ -293,24 +293,22 @@ export default function Profile() {
             className="mobile-drawer"
           >
             {/* Drawer Header */}
-            <div className="flex items-center justify-between border-b border-slate-100 p-4 shrink-0">
-              <div className="min-w-0">
-                <span className="block text-sm font-extrabold text-slate-900 truncate">
-                  {personalInfo.name}
-                </span>
-              </div>
+            <div className="mobile-drawer-header">
+              <span className="drawer-brand-name">
+                {personalInfo.name}
+              </span>
               <button
                 type="button"
                 aria-label="Close navigation drawer"
                 onClick={() => setMobileNavOpen(false)}
-                className="shrink-0 rounded-xl border border-slate-200 p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 cursor-pointer"
+                className="drawer-close-btn"
               >
                 <X size={18} />
               </button>
             </div>
 
             {/* Navigation Links */}
-            <nav className="mobile-drawer-nav no-scrollbar space-y-1">
+            <nav className="mobile-drawer-nav no-scrollbar">
               {navItems.map(([label, id]) => (
                 <a
                   key={id}
@@ -319,26 +317,24 @@ export default function Profile() {
                     e.preventDefault()
                     handleNavClick(id)
                   }}
-                  className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold transition-all ${
-                    activeNav === id
-                      ? 'bg-blue-50 text-brand shadow-sm'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-brand'
+                  className={`drawer-nav-item ${
+                    activeNav === id ? 'drawer-nav-item-active' : ''
                   }`}
                 >
                   <span>{label}</span>
                   {activeNav === id && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+                    <span className="drawer-active-dot" />
                   )}
                 </a>
               ))}
             </nav>
 
             {/* Drawer Footer Actions */}
-            <div className="mobile-drawer-footer shrink-0 space-y-2">
+            <div className="mobile-drawer-footer">
               <a
                 href={personalInfo.resumeUrl}
                 download="Praneet_Resume.pdf"
-                className="btn-secondary flex w-full items-center justify-center gap-2 !py-2.5 !text-xs font-bold"
+                className="btn-secondary drawer-action-btn"
               >
                 Download Resume
               </a>
@@ -348,7 +344,7 @@ export default function Profile() {
                   e.preventDefault()
                   handleNavClick('contact')
                 }}
-                className="btn-primary flex w-full items-center justify-center gap-2 !py-2.5 !text-xs font-bold"
+                className="btn-primary drawer-action-btn"
               >
                 Hire Me <ArrowUpRight size={14} />
               </a>
@@ -358,62 +354,62 @@ export default function Profile() {
       )}
 
       {/* ================= MAIN CONTENT ================= */}
-      <main id="main-content" className="pt-[65px]">
+      <main id="main-content" className="main-content">
         {/* ================= HERO ================= */}
-        <section id="home" className="hero-bg scroll-mt-24 overflow-hidden">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-10 pb-16 sm:px-6 sm:pt-12 sm:pb-20 lg:grid-cols-[1.1fr_.9fr] lg:px-8 lg:pt-14 lg:pb-24">
+        <section id="home" className="hero-section hero-bg">
+          <div className="hero-container">
             {/* Left Column: Introduction & Primary CTAs */}
-            <div className="relative z-10">
+            <div className="hero-content">
               {/* Availability Status Badge */}
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/90 px-3.5 py-1.5 text-xs font-bold text-brand shadow-sm">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              <div className="hero-status-badge">
+                <span className="status-ping-wrap">
+                  <span className="status-ping-wave" />
+                  <span className="status-ping-dot" />
                 </span>
                 {personalInfo.status}
               </div>
 
-              <p className="mb-3 text-xs font-extrabold uppercase tracking-[.28em] text-brand">
+              <p className="hero-eyebrow">
                 Hello, I'm
               </p>
 
-              <h1 className="max-w-2xl text-4xl font-black leading-[1.08] tracking-tight text-navy sm:text-5xl lg:text-6xl">
-                Praneet <span className="text-brand">R</span>
+              <h1 className="hero-title">
+                Praneet <span className="hero-highlight">R</span>
               </h1>
 
-              <h2 className="hero-subtitle mt-4 text-xl font-bold sm:text-2xl">
+              <h2 className="hero-subtitle">
                 Full Stack Developer
               </h2>
 
-              <p className="hero-bio mt-5 max-w-xl text-sm leading-7 sm:text-base">
+              <p className="hero-bio">
                 {personalInfo.bio}
               </p>
 
               {/* Action CTAs */}
-              <div className="mt-8 flex items-center gap-2 sm:gap-3 w-full">
+              <div className="hero-action-buttons">
                 <a
                   href="#projects"
-                  className="btn-primary flex-1 !px-2.5 !py-2.5 sm:!px-5 sm:!py-3 !text-xs sm:!text-[13px] flex items-center justify-center gap-1.5 whitespace-nowrap"
+                  className="btn-primary hero-cta-btn"
                 >
-                  <span className="hidden sm:inline">View </span>Projects <ArrowRight size={14} className="shrink-0" />
+                  <span className="hero-btn-prefix">View </span>Projects <ArrowRight size={14} className="hero-cta-icon" />
                 </a>
                 <a
                   href={personalInfo.resumeUrl}
                   download="Praneet_Resume.pdf"
-                  className="btn-secondary flex-1 !px-2.5 !py-2.5 sm:!px-5 sm:!py-3 !text-xs sm:!text-[13px] flex items-center justify-center gap-1.5 whitespace-nowrap"
+                  className="btn-secondary hero-cta-btn"
                 >
-                  <ArrowDownToLine size={14} className="shrink-0" /> <span className="hidden sm:inline">Download </span>Resume
+                  <ArrowDownToLine size={14} className="hero-cta-icon" /> <span className="hero-btn-prefix">Download </span>Resume
                 </a>
                 <a
                   href="#contact"
-                  className="btn-secondary flex-1 !px-2.5 !py-2.5 sm:!px-5 sm:!py-3 !text-xs sm:!text-[13px] flex items-center justify-center gap-1.5 whitespace-nowrap"
+                  className="btn-secondary hero-cta-btn"
                 >
-                  Contact<span className="hidden sm:inline"> Me</span> <Mail size={14} className="shrink-0" />
+                  Contact<span className="hero-btn-prefix"> Me</span> <Mail size={14} className="hero-cta-icon" />
                 </a>
               </div>
 
               {/* Social Profiles */}
-              <div className="mt-8 flex items-center gap-3">
+              <div className="hero-social-links">
                 <a
                   aria-label="GitHub Profile"
                   className="social-btn"
@@ -443,43 +439,43 @@ export default function Profile() {
             </div>
 
             {/* Right Column: Profile Portrait Visual Card */}
-            <div className="relative mx-auto w-full max-w-md">
-              <div className="absolute -right-4 -top-4 h-28 w-28 rounded-3xl border-2 border-blue-200/80 pointer-events-none" />
-              <div className="absolute -bottom-4 -left-4 h-32 w-32 rounded-3xl bg-blue-100/70 pointer-events-none" />
+            <div className="hero-visual-col">
+              <div className="hero-decorative-frame" />
+              <div className="hero-decorative-glow" />
 
               <div className="hero-portrait-card">
                 <div className="hero-portrait-inner">
                   {/* Profile Avatar Image */}
-                  <div className="relative mb-4 h-28 w-28 rounded-full border-4 border-white shadow-xl shadow-blue-600/25 bg-slate-100">
+                  <div className="hero-avatar-frame">
                     <img
                       src={personalInfo.avatarUrl || '/praneet.jpg'}
                       alt={personalInfo.name}
-                      className="h-full w-full rounded-full object-cover object-top"
+                      className="hero-avatar-img"
                     />
-                    <span className="absolute -bottom-1 -right-1 grid h-7 w-7 place-items-center rounded-full bg-emerald-500 border-2 border-white text-white shadow-sm">
+                    <span className="hero-avatar-sparkle">
                       <Sparkles size={14} />
                     </span>
                   </div>
 
-                  <p className="text-xl font-extrabold text-navy">
+                  <p className="hero-card-name">
                     {personalInfo.name}
                   </p>
-                  <p className="mt-1 text-sm font-semibold text-slate-500">
+                  <p className="hero-card-tagline">
                     React · Node.js · Databases
                   </p>
 
                   {/* Roles Badges */}
-                  <div className="mt-4 flex flex-wrap justify-center gap-2">
-                    <span className="rounded-full bg-white px-3.5 py-1 text-xs font-bold text-brand shadow-sm border border-blue-100">
+                  <div className="hero-card-roles">
+                    <span className="role-pill-intern">
                       Full Stack Intern
                     </span>
-                    <span className="rounded-full bg-white px-3.5 py-1 text-xs font-bold text-slate-700 shadow-sm border border-slate-200">
+                    <span className="role-pill-degree">
                       B.E. CSE
                     </span>
                   </div>
 
-                  <div className="mt-4 rounded-xl bg-white/80 border border-blue-100/60 px-4 py-2 text-center">
-                    <p className="text-xs font-semibold text-slate-600">
+                  <div className="hero-company-badge">
+                    <p className="hero-company-text">
                       Emergere Computing Solutions Pvt Ltd
                     </p>
                   </div>
@@ -488,14 +484,14 @@ export default function Profile() {
 
               {/* Floating Technology Badge - Centered on bottom border in mobile view */}
               <div className="hero-floating-badge">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-50 text-brand">
+                <span className="floating-badge-icon">
                   <Code2 size={20} />
                 </span>
-                <span>
-                  <span className="block text-sm font-extrabold text-slate-900">
+                <span className="floating-badge-text">
+                  <span className="badge-title">
                     Full Stack
                   </span>
-                  <span className="block text-xs font-semibold text-slate-500">
+                  <span className="badge-subtitle">
                     Web Development
                   </span>
                 </span>
@@ -505,7 +501,7 @@ export default function Profile() {
         </section>
 
         {/* ================= ABOUT ME ================= */}
-        <section id="about" className="section-wrap scroll-mt-24">
+        <section id="about" className="about-section section-wrap">
           <SectionHeading
             icon={User}
             eyebrow="A little about me"
@@ -513,12 +509,12 @@ export default function Profile() {
             description="Curious by nature. Focused on building practical, user-friendly software."
           />
 
-          <div className="grid gap-6 lg:grid-cols-[1.2fr_.8fr]">
+          <div className="about-grid">
             {/* Left: Biography Narrative */}
-            <div className="panel p-6 sm:p-8 flex flex-col justify-center">
-              <div className="space-y-4">
+            <div className="about-narrative-panel panel">
+              <div className="about-paragraphs">
                 {personalInfo.about.map((paragraph, index) => (
-                  <p key={index} className="about-bio-text text-sm leading-7 sm:text-base">
+                  <p key={index} className="about-bio-text">
                     {paragraph}
                   </p>
                 ))}
@@ -526,23 +522,22 @@ export default function Profile() {
             </div>
 
             {/* Right: Key Metric Statistics */}
-            <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+            <div className="about-stats-grid">
               {personalInfo.stats.map((stat, index) => {
                 const IconComponent = STAT_ICONS[index] || Code2
                 return (
                   <div
                     key={stat.label}
-                    className="panel card-hover p-3 sm:p-5 flex items-center gap-2.5 sm:gap-4"
+                    className="about-stat-card panel card-hover"
                   >
-                    <div className="shrink-0 grid h-10 w-10 sm:h-12 sm:w-12 place-items-center rounded-xl sm:rounded-2xl bg-blue-50 text-brand shadow-sm">
-                      <IconComponent size={18} className="sm:hidden" />
-                      <IconComponent size={22} className="hidden sm:block" />
+                    <div className="stat-card-icon-box">
+                      <IconComponent size={20} />
                     </div>
-                    <div className="min-w-0">
-                      <p className="text-xl sm:text-3xl font-black tracking-tight text-brand leading-none">
+                    <div className="stat-card-info">
+                      <p className="about-stat-value">
                         {stat.value}
                       </p>
-                      <p className="about-stat-label mt-1 text-[11px] sm:text-xs font-bold leading-tight">
+                      <p className="about-stat-label">
                         {stat.label}
                       </p>
                     </div>
@@ -554,7 +549,7 @@ export default function Profile() {
         </section>
 
         {/* ================= PERSONAL INFORMATION ================= */}
-        <section id="personal-info" className="section-wrap scroll-mt-24 pt-2">
+        <section id="personal-info" className="personal-info-section section-wrap">
           <SectionHeading
             icon={IdCard}
             eyebrow="Quick details"
@@ -562,20 +557,20 @@ export default function Profile() {
             description="A few professional details to help you get to know me and connect."
           />
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="personal-info-grid">
             {personalInfoCards.map((item) => (
               <div
                 key={item.label}
-                className="personal-info-card panel card-hover flex items-start gap-3.5 p-5"
+                className="personal-info-card panel card-hover"
               >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-blue-50 text-brand">
+                <span className="personal-info-icon-box">
                   <item.icon size={20} />
                 </span>
-                <div>
-                  <span className="personal-info-label block text-xs font-semibold">
+                <div className="personal-info-content">
+                  <span className="personal-info-label">
                     {item.label}
                   </span>
-                  <span className="personal-info-value mt-1 block text-sm font-extrabold">
+                  <span className="personal-info-value">
                     {item.value}
                   </span>
                 </div>
@@ -585,7 +580,7 @@ export default function Profile() {
         </section>
 
         {/* ================= EDUCATION ================= */}
-        <section id="education" className="section-wrap scroll-mt-24">
+        <section id="education" className="education-section section-wrap">
           <SectionHeading
             icon={GraduationCap}
             eyebrow="Academic background"
@@ -593,78 +588,78 @@ export default function Profile() {
             description="Formal computer science engineering foundations and final year engineering milestone."
           />
 
-          <div className="panel overflow-hidden">
-            <div className="flex flex-col gap-6 p-6 sm:p-8 md:flex-row md:items-start">
+          <div className="education-panel panel">
+            <div className="education-card-body">
               {/* Degree Icon */}
-              <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-blue-50 text-brand shadow-sm">
+              <div className="education-icon-box">
                 <GraduationCap size={32} />
               </div>
 
-              <div className="min-w-0 flex-1">
+              <div className="education-content">
                 {/* Degree Title & Institution */}
-                <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="education-role-header">
                   <div>
-                    <h3 className="education-degree-title text-xl font-black">
+                    <h3 className="education-degree-title">
                       {education.degree}
                     </h3>
-                    <p className="education-institution mt-1 text-sm font-semibold">
+                    <p className="education-institution">
                       {education.institution}
                     </p>
                   </div>
-                  <span className="rounded-full bg-blue-50 px-3.5 py-1 text-xs font-extrabold text-brand border border-blue-100">
+                  <span className="education-period-badge">
                     {education.period}
                   </span>
                 </div>
 
-                {/* Academic Metadata Grid */}
-                <div className="mt-6 grid gap-4 text-sm sm:grid-cols-3">
-                  <div className="flex items-start gap-2.5">
-                    <MapPin size={17} className="mt-0.5 shrink-0 text-brand" />
-                    <div>
-                      <span className="block text-xs font-semibold text-slate-400">Location</span>
-                      <span className="education-meta-value mt-0.5 block font-bold">{education.location}</span>
+                {/* Academic Metadata Grid with clean semantic edu-label & edu-value */}
+                <div className="education-details-grid">
+                  <div className="education-detail-item">
+                    <MapPin size={17} className="education-detail-icon" />
+                    <div className="education-detail-text">
+                      <span className="edu-label">Location</span>
+                      <span className="edu-value">{education.location}</span>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-2.5">
-                    <CalendarDays size={17} className="mt-0.5 shrink-0 text-brand" />
-                    <div>
-                      <span className="block text-xs font-semibold text-slate-400">Duration</span>
-                      <span className="education-meta-value mt-0.5 block font-bold">{education.period}</span>
+                  <div className="education-detail-item">
+                    <CalendarDays size={17} className="education-detail-icon" />
+                    <div className="education-detail-text">
+                      <span className="edu-label">Duration</span>
+                      <span className="edu-value">{education.period}</span>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-2.5">
-                    <Award size={17} className="mt-0.5 shrink-0 text-brand" />
-                    <div>
-                      <span className="block text-xs font-semibold text-slate-400">Degree Status</span>
-                      <span className="education-meta-value mt-0.5 block font-bold">Course Completed</span>
+                  <div className="education-detail-item">
+                    <Award size={17} className="education-detail-icon" />
+                    <div className="education-detail-text">
+                      <span className="edu-label">Degree Status</span>
+                      <span className="edu-value">Course Completed</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Final Year Project Highlight */}
-                <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50/60 p-4 sm:p-5">
-                  <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-brand">
-                    <span className="h-2 w-2 rounded-full bg-brand" />
+                <div className="education-project-box">
+                  <div className="education-project-eyebrow">
+                    <span className="project-eyebrow-dot" />
                     Final Year Project
                   </div>
-                  <p className="education-project-title mt-1.5 text-base font-extrabold">
+                  <p className="education-project-title">
                     {education.finalYearProject}
                   </p>
-                  <p className="education-project-desc mt-1 text-xs leading-5">
+                  <p className="education-project-desc">
                     An intelligent system leveraging modern frontend frameworks and backend NLP APIs to generate contextually relevant, professional email responses.
                   </p>
                 </div>
 
                 {/* Action Button */}
-                <div className="mt-6 flex flex-wrap gap-3">
+                <div className="education-actions">
                   <button
                     type="button"
                     onClick={() => setActiveCert(courseCompletionCert)}
-                    className="btn-primary !py-2.5 !px-5 text-xs inline-flex items-center justify-center gap-2 w-full sm:w-auto cursor-pointer"
+                    className="btn-primary education-cert-btn"
                   >
-                    <Award size={16} className="shrink-0" />
+                    <Award size={16} className="cert-btn-icon" />
                     <span>Course Completion Certificate</span>
                   </button>
                 </div>
@@ -674,7 +669,7 @@ export default function Profile() {
         </section>
 
         {/* ================= TECHNICAL SKILLS ================= */}
-        <section id="skills" className="section-wrap scroll-mt-24">
+        <section id="skills" className="skills-section section-wrap">
           <SectionHeading
             icon={Code2}
             eyebrow="What I work with"
@@ -682,33 +677,31 @@ export default function Profile() {
             description="Core competencies and specialized areas I use to build complete end-to-end applications."
           />
 
-          <div className="grid gap-3.5 sm:grid-cols-2 md:grid-cols-4">
+          <div className="skills-grid">
             {skills.map((skillGroup) => {
               const IconComponent = SKILL_ICON_MAP[skillGroup.iconName] || Terminal
               return (
                 <div
                   key={skillGroup.title}
-                  className="panel card-hover flex flex-col justify-between p-5"
+                  className="skill-card panel card-hover"
                 >
-                  <div>
-                    <div className="flex items-start gap-3">
-                      <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-blue-50 text-brand">
-                        <IconComponent size={22} />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <h3 className="text-base font-extrabold text-[#080808] leading-tight">
-                          {skillGroup.title}
-                        </h3>
-                        <p className="mt-1 text-xs leading-4 font-medium text-slate-500 min-h-[32px]">
-                          {skillGroup.subtitle}
-                        </p>
-                      </div>
+                  <div className="skill-card-header">
+                    <div className="skill-icon-box">
+                      <IconComponent size={22} />
+                    </div>
+                    <div className="skill-title-block">
+                      <h3 className="skill-card-title">
+                        {skillGroup.title}
+                      </h3>
+                      <p className="skill-card-subtitle">
+                        {skillGroup.subtitle}
+                      </p>
                     </div>
                   </div>
 
-                  <div className="mt-5 flex flex-wrap gap-1.5 pt-4 border-t border-slate-100">
+                  <div className="skill-tags-row">
                     {skillGroup.tags.map((tag) => (
-                      <span key={tag} className="tag tag-blue !text-[10.5px] !py-1 !px-2 font-bold">
+                      <span key={tag} className="tag tag-blue skill-tag-pill">
                         {tag}
                       </span>
                     ))}
@@ -720,25 +713,23 @@ export default function Profile() {
         </section>
 
         {/* ================= TECH STACK ================= */}
-        <section id="tech-stack" className="section-wrap scroll-mt-24 pt-2">
+        <section id="tech-stack" className="tech-stack-section section-wrap">
           <SectionHeading
             icon={Boxes}
             title="My Tech Stack"
             description="Core programming languages, frameworks, libraries, and tools I use daily."
           />
 
-          <div className="grid grid-cols-3 gap-2.5 sm:gap-3 sm:grid-cols-4 lg:grid-cols-7">
+          <div className="tech-stack-grid">
             {stack.map((item) => (
               <div
                 key={item.name}
-                className="panel card-hover group flex flex-col items-center justify-center gap-2 sm:gap-3 p-3 sm:p-5 text-center transition-all"
+                className="tech-stack-item panel card-hover group"
               >
-                <span
-                  className={`grid h-11 w-11 sm:h-14 sm:w-14 place-items-center rounded-xl sm:rounded-2xl border shadow-sm transition-transform duration-200 group-hover:scale-110 ${item.color}`}
-                >
-                  <TechIcon name={item.name} className="h-5 w-5 sm:h-7 sm:w-7 transition-transform" />
+                <span className={`tech-stack-icon-box ${item.color}`}>
+                  <TechIcon name={item.name} className="tech-icon-svg" />
                 </span>
-                <span className="tech-item-name text-[11px] sm:text-xs font-bold group-hover:text-brand transition-colors truncate w-full">
+                <span className="tech-item-name">
                   {item.name}
                 </span>
               </div>
@@ -750,7 +741,7 @@ export default function Profile() {
         <FeaturedProjects />
 
         {/* ================= EXPERIENCE ================= */}
-        <section id="experience" className="section-wrap scroll-mt-24">
+        <section id="experience" className="experience-section section-wrap">
           <SectionHeading
             icon={BriefcaseBusiness}
             eyebrow="Professional journey"
@@ -759,40 +750,40 @@ export default function Profile() {
           />
 
           {/* Internship Cards */}
-          <div className="space-y-4">
+          <div className="experience-cards-list">
             {experience.map((exp) => (
-              <div key={exp.role} className="panel p-6 sm:p-8">
-                <div className="grid gap-6 md:grid-cols-[.85fr_1.15fr]">
+              <div key={exp.role} className="experience-card panel">
+                <div className="experience-grid">
                   {/* Role, Company & Status */}
-                  <div className="border-b border-slate-100 pb-5 md:border-b-0 md:border-r md:pb-0 md:pr-6">
-                    <div className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-blue-50 text-brand">
+                  <div className="experience-meta-col">
+                    <div className="experience-icon-box">
                       <BriefcaseBusiness size={22} />
                     </div>
-                    <h3 className="experience-role-title text-lg font-black">
+                    <h3 className="experience-role-title">
                       {exp.role}
                     </h3>
-                    <p className="mt-1 text-sm font-bold text-brand">
+                    <p className="experience-company-title">
                       {exp.company}
                     </p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
+                    <div className="experience-badge-row">
+                      <span className="experience-date-badge">
                         {exp.date}
                       </span>
-                      <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 border border-emerald-200">
+                      <span className="experience-status-badge">
                         {exp.status}
                       </span>
                     </div>
                   </div>
 
                   {/* Description & Applied Technologies */}
-                  <div>
-                    <p className="text-sm leading-7 text-[#080808]">
+                  <div className="experience-detail-col">
+                    <p className="experience-desc">
                       {exp.description}
                     </p>
-                    <p className="mt-5 text-[11px] font-extrabold uppercase tracking-[.2em] text-brand">
+                    <p className="applied-tech-heading">
                       Applied Technologies
                     </p>
-                    <div className="mt-3 flex flex-wrap gap-2">
+                    <div className="applied-tech-tags">
                       {exp.tags.map((tag) => (
                         <span className="tag tag-blue" key={tag}>
                           {tag}
@@ -806,32 +797,29 @@ export default function Profile() {
           </div>
 
           {/* Achievements & Milestones Timeline */}
-          <div className="mt-10">
-            <h3
-              style={{ color: '#000000' }}
-              className="mb-5 flex items-center gap-2.5 text-xl font-black text-[#000000]"
-            >
-              <Award className="text-brand" size={22} /> Achievements & Milestones
+          <div className="achievements-wrap">
+            <h3 className="achievements-header-title">
+              <Award className="section-icon-blue" size={22} /> Achievements & Milestones
             </h3>
 
-            <div className="relative space-y-4 before:absolute before:bottom-8 before:left-[19px] before:top-8 before:w-px before:bg-blue-200">
+            <div className="achievements-timeline">
               {achievements.map((item) => {
                 const IconComp = ACHIEVEMENT_ICONS[item.iconName] || Award
                 return (
-                  <div key={item.title} className="relative flex gap-4">
-                    <div className="z-10 mt-3.5 grid h-10 w-10 shrink-0 place-items-center rounded-2xl border border-blue-100 bg-white text-brand shadow-sm">
+                  <div key={item.title} className="timeline-item">
+                    <div className="timeline-marker-box">
                       <IconComp size={18} />
                     </div>
-                    <div className="panel card-hover flex-1 p-5">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h4 className="text-sm font-extrabold text-[#080808]">
+                    <div className="timeline-card-content panel card-hover">
+                      <div className="timeline-header-row">
+                        <h4 className="milestone-title">
                           {item.title}
                         </h4>
-                        <span className="rounded-full bg-blue-50 px-3 py-1 text-[11px] font-extrabold text-brand border border-blue-100">
+                        <span className="milestone-year-badge">
                           {item.year}
                         </span>
                       </div>
-                      <p className="mt-2 text-xs leading-6 text-[#080808]">
+                      <p className="milestone-desc">
                         {item.description}
                       </p>
                     </div>
@@ -843,7 +831,7 @@ export default function Profile() {
         </section>
 
         {/* ================= CERTIFICATIONS ================= */}
-        <section id="certifications" className="section-wrap scroll-mt-24">
+        <section id="certifications" className="certifications-section section-wrap">
           <SectionHeading
             icon={Award}
             eyebrow="Learning & growth"
@@ -851,64 +839,62 @@ export default function Profile() {
             description="Courses and verified credentials that support my continuous learning and technical mastery."
           />
 
-          <div className="grid gap-3.5 md:grid-cols-2">
+          <div className="certifications-grid">
             {certificates.map((cert) => (
               <button
                 key={cert.title}
                 type="button"
                 onClick={() => setActiveCert(cert)}
-                className="panel card-hover flex w-full items-center gap-4 p-5 text-left transition-all cursor-pointer"
+                className="cert-card-button panel card-hover"
               >
-                <span
-                  className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-blue-50 ${cert.color} shadow-sm`}
-                >
+                <span className={`cert-card-icon-box ${cert.color}`}>
                   <Award size={22} />
                 </span>
-                <span className="min-w-0 flex-1">
-                  <span className="cert-card-title block text-sm font-extrabold">
+                <span className="cert-card-info">
+                  <span className="cert-card-title">
                     {cert.title}
                   </span>
-                  <span className="cert-card-issuer mt-1 block text-xs font-semibold text-slate-500">
+                  <span className="cert-card-issuer">
                     {cert.issuer}
                   </span>
                 </span>
-                <ExternalLink size={16} className="shrink-0 text-slate-400 group-hover:text-brand" />
+                <ExternalLink size={16} className="cert-external-icon" />
               </button>
             ))}
           </div>
         </section>
 
         {/* ================= CONTACT ================= */}
-        <section id="contact" className="section-wrap scroll-mt-24 pb-6">
-          <div className="w-full rounded-3xl bg-navy p-6 text-white shadow-2xl shadow-blue-950/25 sm:p-8 lg:p-10">
-            <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr] lg:gap-10 items-center">
+        <section id="contact" className="contact-section section-wrap">
+          <div className="contact-banner">
+            <div className="contact-layout-grid">
               {/* Left Side: Direct Contact Details & Social Channels */}
-              <div className="py-1">
-                <div className="mb-2 text-[11px] font-black uppercase tracking-[.22em] text-sky-300">
+              <div className="contact-info-col">
+                <div className="contact-eyebrow">
                   Get in touch
                 </div>
 
-                <h2 className="flex items-center gap-2.5 text-2xl font-black tracking-tight sm:text-3xl lg:text-[35px] leading-tight">
-                  <Mail className="text-sky-300 shrink-0" size={28} />
-                  <span>Let's build something <span className="text-sky-300">great.</span></span>
+                <h2 className="contact-main-heading">
+                  <Mail className="contact-heading-icon" size={28} />
+                  <span>Let's build something <span className="contact-highlight-text">great.</span></span>
                 </h2>
 
-                <p className="mt-3.5 max-w-md text-xs leading-6 text-blue-100/80 sm:text-sm">
+                <p className="contact-description">
                   Have a full-time role, internship, or collaborative software project in mind? Reach out and I'll get back to you promptly.
                 </p>
 
-                <div className="mt-6 space-y-3">
+                <div className="contact-links-list">
                   {/* Email Link */}
                   <a
                     href={`mailto:${personalInfo.email}`}
-                    className="group flex items-center gap-3 text-xs sm:text-sm font-semibold text-blue-50 transition hover:text-sky-300"
+                    className="contact-channel-link"
                   >
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-white transition group-hover:bg-sky-400 group-hover:text-navy">
+                    <span className="channel-icon-box">
                       <Mail size={16} />
                     </span>
-                    <span className="min-w-0">
-                      <span className="block text-[10px] text-blue-200/70">Email directly</span>
-                      <span className="truncate block">{personalInfo.email}</span>
+                    <span className="channel-text-wrap">
+                      <span className="channel-label">Email directly</span>
+                      <span className="channel-value">{personalInfo.email}</span>
                     </span>
                   </a>
 
@@ -917,14 +903,14 @@ export default function Profile() {
                     href={personalInfo.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="group flex items-center gap-3 text-xs sm:text-sm font-semibold text-blue-50 transition hover:text-sky-300"
+                    className="contact-channel-link"
                   >
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-white transition group-hover:bg-sky-400 group-hover:text-navy">
+                    <span className="channel-icon-box">
                       <Linkedin size={16} />
                     </span>
-                    <span className="min-w-0">
-                      <span className="block text-[10px] text-blue-200/70">LinkedIn Network</span>
-                      <span>Connect on LinkedIn</span>
+                    <span className="channel-text-wrap">
+                      <span className="channel-label">LinkedIn Network</span>
+                      <span className="channel-value">Connect on LinkedIn</span>
                     </span>
                   </a>
 
@@ -933,14 +919,14 @@ export default function Profile() {
                     href={personalInfo.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="group flex items-center gap-3 text-xs sm:text-sm font-semibold text-blue-50 transition hover:text-sky-300"
+                    className="contact-channel-link"
                   >
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-white transition group-hover:bg-sky-400 group-hover:text-navy">
+                    <span className="channel-icon-box">
                       <Github size={16} />
                     </span>
-                    <span className="min-w-0">
-                      <span className="block text-[10px] text-blue-200/70">GitHub Repositories</span>
-                      <span>Explore my GitHub</span>
+                    <span className="channel-text-wrap">
+                      <span className="channel-label">GitHub Repositories</span>
+                      <span className="channel-value">Explore my GitHub</span>
                     </span>
                   </a>
                 </div>
@@ -949,19 +935,19 @@ export default function Profile() {
               {/* Right Side: Message Form */}
               <form
                 onSubmit={handleContactSubmit}
-                className="rounded-2xl border border-white/10 bg-white p-5 sm:p-6 text-slate-800 shadow-xl"
+                className="contact-form-panel"
               >
-                <h3 className="contact-form-title flex items-center gap-2 text-lg font-black">
-                  <MessageSquare className="text-brand shrink-0" size={20} />
+                <h3 className="contact-form-title">
+                  <MessageSquare className="contact-form-icon" size={20} />
                   <span>Drop me a message</span>
                 </h3>
-                <p className="contact-form-subheading mt-0.5 text-xs font-medium">
+                <p className="contact-form-subheading">
                   Feel free to say hi or discuss engineering opportunities.
                 </p>
 
-                <div className="mt-4 grid gap-3">
-                  <div>
-                    <label htmlFor="contact-name" className="block text-[11px] font-bold text-slate-700">
+                <div className="contact-fields-stack">
+                  <div className="form-group">
+                    <label htmlFor="contact-name" className="form-label">
                       Your Name
                     </label>
                     <input
@@ -970,13 +956,13 @@ export default function Profile() {
                       required
                       value={formData.name}
                       onChange={handleContactChange}
-                      className="form-input mt-1"
+                      className="form-input"
                       placeholder="e.g. Alex Smith"
                     />
                   </div>
 
-                  <div>
-                    <label htmlFor="contact-email" className="block text-[11px] font-bold text-slate-700">
+                  <div className="form-group">
+                    <label htmlFor="contact-email" className="form-label">
                       Email Address
                     </label>
                     <input
@@ -986,13 +972,13 @@ export default function Profile() {
                       type="email"
                       value={formData.email}
                       onChange={handleContactChange}
-                      className="form-input mt-1"
+                      className="form-input"
                       placeholder="alex@company.com"
                     />
                   </div>
 
-                  <div>
-                    <label htmlFor="contact-message" className="block text-[11px] font-bold text-slate-700">
+                  <div className="form-group">
+                    <label htmlFor="contact-message" className="form-label">
                       Message
                     </label>
                     <textarea
@@ -1002,14 +988,14 @@ export default function Profile() {
                       rows="4"
                       value={formData.message}
                       onChange={handleContactChange}
-                      className="form-input contact-textarea mt-1"
+                      className="form-input contact-textarea"
                       placeholder="Tell me about your team or project idea..."
                     />
                   </div>
 
                   <button
                     disabled={isSubmitting}
-                    className="btn-primary w-full py-2.5 text-xs font-bold disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="btn-primary contact-submit-btn"
                     type="submit"
                   >
                     {isSubmitting ? (
@@ -1027,10 +1013,10 @@ export default function Profile() {
                   {errorMessage && (
                     <div
                       role="alert"
-                      className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs leading-5 text-red-900 animate-in fade-in duration-300"
+                      className="contact-alert-error"
                     >
-                      <p className="flex items-center gap-1.5 font-bold text-red-950">
-                        <AlertCircle size={15} className="text-red-600 shrink-0" />
+                      <p className="alert-content">
+                        <AlertCircle size={15} className="alert-icon-error" />
                         {errorMessage}
                       </p>
                     </div>
@@ -1040,19 +1026,19 @@ export default function Profile() {
                   {isSubmitted && (
                     <div
                       role="status"
-                      className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs leading-5 text-emerald-950 animate-in fade-in duration-300"
+                      className="contact-alert-success"
                     >
-                      <p className="flex items-center gap-1.5 font-bold text-emerald-950">
-                        <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
+                      <p className="alert-content">
+                        <CheckCircle2 size={15} className="alert-icon-success" />
                         Thank you! Your message has been sent successfully.
                       </p>
-                      <p className="mt-0.5 text-slate-600 text-[11px]">
+                      <p className="alert-subtext">
                         I have received your message and will get back to you promptly.
                       </p>
                       <button
                         type="button"
                         onClick={handleContactReset}
-                        className="mt-1 text-xs font-bold text-emerald-800 underline cursor-pointer hover:text-emerald-950"
+                        className="alert-reset-btn"
                       >
                         Send another message
                       </button>
@@ -1066,9 +1052,9 @@ export default function Profile() {
       </main>
 
       {/* ================= FOOTER ================= */}
-      <footer className="border-t border-blue-100 bg-white">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-center sm:flex-row sm:px-6 lg:px-8">
-          <p className="text-xs text-slate-500 font-medium">
+      <footer className="footer-wrap">
+        <div className="footer-container">
+          <p className="footer-copyright">
             Designed & built with React and CSS · © 2026 Praneet R
           </p>
           <a
@@ -1077,7 +1063,7 @@ export default function Profile() {
               e.preventDefault()
               scrollTop()
             }}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:text-blue-800 transition-colors"
+            className="footer-top-link"
           >
             Back to top <ArrowUpRight size={14} />
           </a>

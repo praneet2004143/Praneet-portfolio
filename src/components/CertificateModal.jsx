@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react'
 import { Award, X, ExternalLink, ArrowDownToLine } from 'lucide-react'
-import '../styles/CertificateModal.css'
 
 /**
  * CertificateModal Component
  * Accessible dialog window for inspecting course certificates,
  * issuing bodies, and downloading official documents.
+ * 100% semantic class names matching Profile.css.
  *
  * @param {{ certificate: Object|null, onClose: () => void }} props
  */
@@ -36,22 +36,20 @@ export default function CertificateModal({ certificate, onClose }) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="cert-modal-title"
-      className="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-3 sm:p-5 backdrop-blur-sm"
+      className="modal-overlay"
     >
-      <div
-        className="modal-card flex flex-col w-full max-w-3xl max-h-[92vh] rounded-2xl sm:rounded-3xl border border-blue-100 bg-white p-4 sm:p-6 shadow-2xl overflow-hidden"
-      >
+      <div className="modal-card">
         {/* Header */}
-        <div className="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
-          <div className="flex items-center gap-3 min-w-0">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-brand shadow-sm">
+        <div className="modal-header">
+          <div className="modal-title-wrap">
+            <span className="modal-icon-box">
               <Award size={20} />
             </span>
-            <div className="min-w-0">
-              <h3 id="cert-modal-title" className="text-base sm:text-lg font-black text-slate-900 truncate">
+            <div className="modal-titles">
+              <h3 id="cert-modal-title" className="modal-main-title">
                 {certificate.title}
               </h3>
-              <p className="text-xs font-semibold text-brand truncate">
+              <p className="modal-issuer-text">
                 {certificate.issuer}
               </p>
             </div>
@@ -60,42 +58,38 @@ export default function CertificateModal({ certificate, onClose }) {
             type="button"
             aria-label="Close dialog"
             onClick={onClose}
-            className="shrink-0 rounded-xl p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            className="modal-close-btn"
           >
             <X size={20} />
           </button>
         </div>
 
         {/* Certificate Visual Image */}
-        <div className="relative flex-1 min-h-0 my-3 overflow-hidden rounded-xl border border-slate-200/90 bg-slate-900/5 flex items-center justify-center p-1.5">
+        <div className="modal-preview-box">
           <a
             href={certificate.pdfFile || displayImage}
             target="_blank"
             rel="noreferrer"
             title="Click to view full original document in new tab"
-            className="flex items-center justify-center w-full h-full cursor-zoom-in"
+            className="modal-preview-link"
           >
             <img
               src={displayImage}
               alt={certificate.title}
-              className="max-h-[55vh] sm:max-h-[62vh] w-auto max-w-full object-contain rounded-lg shadow-sm"
+              className="modal-preview-img"
             />
           </a>
         </div>
 
         {/* Footer Actions & Verification Links */}
-        <div
-          className={`pt-3 mt-1 border-t border-slate-100 flex flex-col sm:flex-row items-center gap-2.5 ${
-            certificate.verificationUrl ? 'justify-between' : 'justify-end'
-          }`}
-        >
+        <div className={`modal-footer ${certificate.verificationUrl ? 'modal-footer-between' : 'modal-footer-end'}`}>
           {certificate.verificationUrl && (
-            <div className="text-[11px] text-slate-500 text-center sm:text-left truncate w-full sm:w-auto">
+            <div className="modal-verify-wrap">
               <a
                 href={certificate.verificationUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="font-bold text-brand hover:underline inline-flex items-center gap-1"
+                className="modal-verify-link"
               >
                 Verify online at {(() => {
                   try {
@@ -108,11 +102,11 @@ export default function CertificateModal({ certificate, onClose }) {
             </div>
           )}
 
-          <div className="flex items-center justify-end gap-2 w-full sm:w-auto">
+          <div className="modal-download-wrap">
             <a
               href={hasPdf ? certificate.pdfFile : displayImage}
               download
-              className="btn-secondary flex-1 sm:flex-initial py-2 px-3 text-xs flex items-center justify-center gap-1.5"
+              className="btn-secondary modal-download-btn"
             >
               <ArrowDownToLine size={13} /> {hasPdf ? 'Download PDF' : 'Download Image'}
             </a>

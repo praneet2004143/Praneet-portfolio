@@ -21,16 +21,16 @@ function ProjectVisual({ project }) {
 
   if (!project.image || hasError) {
     return (
-      <div className="p-3 sm:p-3.5 pb-0">
-        <div className="w-full aspect-[16/10] sm:aspect-[1.51] overflow-hidden rounded-xl bg-gradient-to-br from-blue-900 to-navy p-4 flex flex-col justify-between">
-          <div className="flex gap-1.5">
-            <span className="block h-2 w-2 rounded-full bg-red-400" />
-            <span className="block h-2 w-2 rounded-full bg-amber-400" />
-            <span className="block h-2 w-2 rounded-full bg-emerald-400" />
+      <div className="project-visual-wrapper">
+        <div className="project-fallback-box">
+          <div className="project-fallback-dots">
+            <span className="dot-red" />
+            <span className="dot-amber" />
+            <span className="dot-green" />
           </div>
           <div>
-            <h4 className="text-sm font-bold text-white">{project.title}</h4>
-            <p className="text-xs text-blue-200/80 line-clamp-1">{project.description}</p>
+            <h4 className="project-fallback-title">{project.title}</h4>
+            <p className="project-fallback-desc">{project.description}</p>
           </div>
         </div>
       </div>
@@ -38,12 +38,12 @@ function ProjectVisual({ project }) {
   }
 
   return (
-    <div className="p-3 sm:p-3.5 pb-0">
-      <div className="relative w-full aspect-[16/10] sm:aspect-[1.51] overflow-hidden rounded-xl border border-slate-200/80 bg-slate-900/5 shadow-sm">
+    <div className="project-visual-wrapper">
+      <div className="project-img-container">
         <img
           src={project.image}
           alt={`${project.title} UI Preview`}
-          className="w-full h-full object-cover"
+          className="project-card-img"
           onError={() => setHasError(true)}
         />
       </div>
@@ -58,6 +58,7 @@ function ProjectVisual({ project }) {
  * - 350px card width on desktop
  * - Full sentence descriptions without truncation
  * - Prev/Next navigation controls with bound checking
+ * - 100% pure semantic classes
  */
 export default function FeaturedProjects() {
   const sliderRef = useRef(null)
@@ -104,7 +105,7 @@ export default function FeaturedProjects() {
   }
 
   return (
-    <section id="projects" className="section-wrap scroll-mt-24">
+    <section id="projects" className="featured-projects-section section-wrap">
       {/* Section Header */}
       <SectionHeading
         icon={FolderGit2}
@@ -113,10 +114,10 @@ export default function FeaturedProjects() {
         description="A selection of software projects that demonstrate my interest in full-stack engineering, databases, and secure architecture."
       />
 
-      {/* Horizontal Carousel */}
+      {/* Horizontal Carousel Track */}
       <div
         ref={sliderRef}
-        className="mt-4 flex gap-5 overflow-x-auto scroll-smooth pb-4 pt-2 snap-x snap-mandatory projects-slider no-scrollbar"
+        className="projects-slider-track no-scrollbar"
       >
         {projects.map((project, index) => {
           const IconComponent = iconMap[project.iconName] || ShieldCheck
@@ -124,39 +125,39 @@ export default function FeaturedProjects() {
           return (
             <article
               key={project.title}
-              className="panel card-hover group flex flex-col justify-between overflow-hidden shrink-0 project-card-panel"
+              className="project-card-panel panel card-hover"
             >
-              <div>
+              <div className="project-card-top-wrapper">
                 <ProjectVisual project={project} />
 
-                <div className="p-4 sm:p-5 pt-3 sm:pt-3.5">
+                <div className="project-card-body">
                   {/* Category & Icon */}
-                  <div className="mb-2.5 flex items-center justify-between gap-2">
-                    <span className="tag tag-blue font-bold text-[11px] py-0.5 px-2">
+                  <div className="project-category-row">
+                    <span className="tag tag-blue project-category-badge">
                       {project.category}
                     </span>
-                    <span className="grid h-8 w-8 place-items-center rounded-xl bg-blue-50 text-brand">
+                    <span className="project-category-icon-box">
                       <IconComponent size={16} />
                     </span>
                   </div>
 
                   {/* Title */}
-                  <h3 className="project-card-title text-sm sm:text-base font-extrabold group-hover:text-brand transition-colors">
+                  <h3 className="project-card-title">
                     {project.title}
                   </h3>
 
                   {/* Description - Full Sentence Display */}
-                  <p className="project-card-desc mt-1.5 text-xs leading-5">
+                  <p className="project-card-desc">
                     {project.description}
                   </p>
 
                   {/* Feature Highlights */}
                   {project.highlights && (
-                    <div className="mt-3 flex flex-wrap gap-1">
+                    <div className="project-highlights-wrap">
                       {project.highlights.map((highlight) => (
                         <span
                           key={highlight}
-                          className="project-highlight-badge rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-semibold"
+                          className="project-highlight-badge"
                         >
                           {highlight}
                         </span>
@@ -167,16 +168,16 @@ export default function FeaturedProjects() {
               </div>
 
               {/* Card Footer: GitHub Link & Index */}
-              <div className="flex items-center justify-between border-t border-slate-100 px-4 sm:px-5 py-3 bg-slate-50/50">
+              <div className="project-card-footer">
                 <a
                   href={project.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:text-blue-800 transition-colors"
+                  className="project-github-link"
                 >
                   <Github size={14} /> Source Code <ArrowUpRight size={12} />
                 </a>
-                <span className="text-[10px] font-bold text-slate-400">
+                <span className="project-index-badge">
                   Project {String(index + 1).padStart(2, '0')}
                 </span>
               </div>
@@ -186,31 +187,27 @@ export default function FeaturedProjects() {
       </div>
 
       {/* Centered Controls for Mobile and Touch Devices */}
-      <div className="mt-5 flex items-center justify-center">
-        <div className="flex items-center gap-1.5 rounded-full bg-white border border-blue-200 p-1 shadow-sm">
+      <div className="projects-slider-controls">
+        <div className="slider-controls-pill">
           <button
             type="button"
             aria-label="Previous slide"
             onClick={() => handleScroll('left')}
             disabled={!canScrollLeft}
-            className={`grid h-8 w-8 place-items-center rounded-full transition-all ${
-              canScrollLeft
-                ? 'text-slate-700 hover:bg-blue-50 hover:text-brand cursor-pointer'
-                : 'text-slate-300 cursor-not-allowed'
+            className={`slider-nav-btn ${
+              canScrollLeft ? 'slider-btn-active' : 'slider-btn-disabled'
             }`}
           >
             <ChevronLeft size={18} />
           </button>
-          <span className="h-4 w-px bg-slate-200" />
+          <span className="slider-divider" />
           <button
             type="button"
             aria-label="Next slide"
             onClick={() => handleScroll('right')}
             disabled={!canScrollRight}
-            className={`grid h-8 w-8 place-items-center rounded-full transition-all ${
-              canScrollRight
-                ? 'text-slate-700 hover:bg-blue-50 hover:text-brand cursor-pointer'
-                : 'text-slate-300 cursor-not-allowed'
+            className={`slider-nav-btn ${
+              canScrollRight ? 'slider-btn-active' : 'slider-btn-disabled'
             }`}
           >
             <ChevronRight size={18} />

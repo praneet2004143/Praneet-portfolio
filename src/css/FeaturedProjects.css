@@ -1,16 +1,27 @@
 /* ==========================================================
-   FEATURED PROJECTS - CAROUSEL / SLIDER DESIGN
-   Matches exact light-blue responsive portfolio layout:
-   - Centered single card on mobile (100% width)
-   - 350px width on desktop
+   FEATURED PROJECTS - CAROUSEL & PROJECT CARD STYLES
+   100% Pure Semantic CSS matching the exact responsive UI:
+   - Single centered card on mobile (100% width)
+   - 350px card width on desktop
    - Full sentence descriptions without line-clamp truncation
    - Smooth horizontal scroll track
    ========================================================== */
 
-.projects-slider {
-  -webkit-overflow-scrolling: touch;
+.featured-projects-section {
+  position: relative;
+  width: 100%;
+}
+
+.projects-slider-track {
+  margin-top: 16px;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
   scroll-behavior: smooth;
+  padding-bottom: 16px;
+  padding-top: 8px;
   scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -28,6 +39,11 @@
    PROJECT CARD PANEL
    ========================================================== */
 .project-card-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  flex-shrink: 0;
   width: 100%;
   min-width: 100%;
   scroll-snap-align: center;
@@ -48,19 +64,255 @@
   }
 }
 
-.project-card-title {
-  color: var(--text-body, #080808) !important;
-  font-weight: 800;
+.project-card-top-wrapper {
+  display: flex;
+  flex-direction: column;
 }
 
-.project-card-desc {
+/* Project Visual / Image Thumbnail */
+.project-visual-wrapper {
+  padding: 12px 12px 0 12px;
+}
+
+@media (min-width: 640px) {
+  .project-visual-wrapper {
+    padding: 14px 14px 0 14px;
+  }
+}
+
+.project-img-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  background-color: rgba(15, 23, 42, 0.05);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.project-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-fallback-box {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1e3a8a 0%, #0b1730 100%);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.project-fallback-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot-red {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #f87171;
+}
+
+.dot-amber {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #fbbf24;
+}
+
+.dot-green {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #34d399;
+}
+
+.project-fallback-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.project-fallback-desc {
+  font-size: 12px;
+  color: rgba(191, 219, 254, 0.8);
+  margin: 4px 0 0 0;
+}
+
+/* Project Card Details */
+.project-card-body {
+  padding: 16px 16px 12px 16px;
+}
+
+@media (min-width: 640px) {
+  .project-card-body {
+    padding: 20px 20px 14px 20px;
+  }
+}
+
+.project-category-row {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.project-category-badge {
+  font-weight: 700;
+  font-size: 11px;
+  padding: 2px 8px;
+}
+
+.project-category-icon-box {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background-color: #eff6ff;
+  color: var(--primary-blue, #2563eb);
+}
+
+.project-card-title {
+  font-size: 14px;
+  font-weight: 800;
   color: var(--text-body, #080808) !important;
+  line-height: 20px;
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .project-card-title {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+.project-card-panel:hover .project-card-title {
+  color: var(--primary-blue, #2563eb) !important;
+}
+
+/* Full sentence display without line-clamp truncation */
+.project-card-desc {
+  margin-top: 6px;
+  margin-bottom: 0;
   font-size: 12px;
   line-height: 20px;
+  color: var(--text-body, #080808) !important;
+}
+
+.project-highlights-wrap {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
 }
 
 .project-highlight-badge {
-  color: #7f7f7f;
+  border-radius: 6px;
+  background-color: #f1f5f9;
+  padding: 2px 8px;
   font-size: 10px;
   font-weight: 600;
+  color: #7f7f7f;
+}
+
+/* Card Footer */
+.project-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #f1f5f9;
+  padding: 12px 16px;
+  background-color: rgba(248, 250, 252, 0.5);
+}
+
+@media (min-width: 640px) {
+  .project-card-footer {
+    padding: 12px 20px;
+  }
+}
+
+.project-github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary-blue, #2563eb);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.project-github-link:hover {
+  color: #1e40af;
+}
+
+.project-index-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+/* Slider Controls */
+.projects-slider-controls {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider-controls-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  border: 1px solid #bfdbfe;
+  padding: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.slider-nav-btn {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.slider-btn-active {
+  color: #334155;
+  cursor: pointer;
+}
+
+.slider-btn-active:hover {
+  background-color: #eff6ff;
+  color: var(--primary-blue, #2563eb);
+}
+
+.slider-btn-disabled {
+  color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.slider-divider {
+  width: 1px;
+  height: 16px;
+  background-color: #e2e8f0;
 }
