@@ -51,7 +51,6 @@ import {
   Loader2,
   AlertCircle,
   MessageSquare,
-  ArrowUp,
   ExternalLink,
 } from 'lucide-react'
 
@@ -88,7 +87,6 @@ export default function Profile() {
   const [activeNav, setActiveNav] = useState('home')
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [activeCert, setActiveCert] = useState(null)
-  const [showTop, setShowTop] = useState(false)
 
   // Contact form state
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
@@ -96,15 +94,9 @@ export default function Profile() {
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
 
-  // Scroll listener for showTop and activeNav scroll spy
+  // Scroll listener for activeNav scroll spy
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 300) {
-        setShowTop(true)
-      } else {
-        setShowTop(false)
-      }
-
       // ScrollSpy: identify which section is currently in view
       const scrollPosition = window.scrollY + 140
       for (let i = navItems.length - 1; i >= 0; i--) {
@@ -1006,17 +998,6 @@ export default function Profile() {
           </a>
         </div>
       </footer>
-
-      {/* ================= SCROLL TO TOP FLOATING BUTTON ================= */}
-      {showTop && (
-        <button
-          className="scroll-top"
-          onClick={scrollTop}
-          aria-label="Scroll to top of page"
-        >
-          <ArrowUp size={20} aria-hidden="true" />
-        </button>
-      )}
 
       {/* ================= CERTIFICATE DETAIL MODAL ================= */}
       {activeCert && (

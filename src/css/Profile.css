@@ -1067,13 +1067,13 @@ body {
   font-size: 13px;
   font-weight: 600;
   line-height: 1.35;
-  color: #64748b;
+  color: #000000;
   margin-bottom: 0;
 }
 
 @media (min-width: 640px) {
   .about-stat-label {
-    font-size: 12px;
+    font-size: 13px;
   }
 }
 
@@ -1342,22 +1342,26 @@ body {
   .education-timeline::before {
     left: 14px;
   }
+
   .education-timeline-item {
     grid-template-columns: 30px 1fr;
     gap: 12px;
     width: 100%;
     min-width: 0;
   }
+
   .education-timeline-marker {
     height: 30px;
     width: 30px;
     margin-top: 14px;
     flex-shrink: 0;
   }
+
   .education-timeline-marker svg {
     width: 15px;
     height: 15px;
   }
+
   .education-timeline-card {
     min-width: 0;
     width: 100%;
@@ -1368,11 +1372,13 @@ body {
     gap: 8px;
     box-sizing: border-box;
   }
+
   .education-card-main {
     min-width: 0;
     width: 100%;
     overflow: hidden;
   }
+
   .education-card-header-mobile {
     display: flex;
     justify-content: space-between;
@@ -1380,12 +1386,15 @@ body {
     width: 100%;
     margin-bottom: 4px;
   }
+
   .education-period-desktop {
     display: none;
   }
+
   .education-score-box-desktop {
     display: none;
   }
+
   .education-score-box-mobile {
     display: inline-flex;
     flex-direction: row;
@@ -1396,23 +1405,28 @@ body {
     border-radius: 8px;
     flex-shrink: 0;
   }
+
   .education-score-box-mobile .education-score-value {
     font-size: 15px;
   }
+
   .education-score-box-mobile .education-score-label {
     font-size: 10px;
     margin-top: 0;
   }
+
   .education-degree-title {
     font-size: 15px;
     line-height: 20px;
     word-break: break-word;
   }
+
   .education-institution {
     font-size: 13px;
     line-height: 18px;
     word-break: break-word;
   }
+
   .education-card-extras {
     display: flex;
     flex-direction: column;
@@ -1421,6 +1435,7 @@ body {
     gap: 6px;
     width: 100%;
   }
+
   .education-cert-btn {
     width: 100%;
     justify-content: center;
@@ -1430,6 +1445,7 @@ body {
     font-size: 11px !important;
     padding: 6px 8px !important;
   }
+
   .education-project-pill {
     width: 100%;
     box-sizing: border-box;
@@ -2408,33 +2424,8 @@ body {
 }
 
 /* ==========================================================================
-   Scroll to Top Floating Button & Skip Link
+   Skip Link (Accessibility)
    ========================================================================== */
-.scroll-top {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--primary-blue, #2563eb);
-  color: #ffffff;
-  border: none;
-  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 45;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.scroll-top:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.45);
-  background: var(--primary-hover, #1d4ed8);
-}
-
 .skip-to-content {
   position: absolute;
   top: -100px;
