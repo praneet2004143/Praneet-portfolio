@@ -143,7 +143,7 @@ export default function Navbar({ activeNav, setActiveNav }) {
             </div>
 
             {/* Navigation Links */}
-            <nav className="mobile-drawer-nav space-y-1">
+            <nav className="mobile-drawer-nav no-scrollbar space-y-1">
               {navItems.map(([label, id]) => (
                 <a
                   key={id}
