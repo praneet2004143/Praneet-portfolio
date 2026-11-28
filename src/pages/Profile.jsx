@@ -218,21 +218,25 @@ export default function Profile() {
       icon: MapPin,
       label: 'Location',
       value: personalInfo.location,
+      colorClass: 'icon-emerald',
     },
     {
       icon: GraduationCap,
       label: 'Qualification',
       value: personalInfo.qualification,
+      colorClass: 'icon-purple',
     },
     {
       icon: BriefcaseBusiness,
       label: 'Primary Role',
       value: personalInfo.headline,
+      colorClass: 'icon-blue',
     },
     {
       icon: Mail,
       label: 'Email',
       value: personalInfo.email,
+      colorClass: 'icon-rose',
     },
   ]
 
@@ -524,7 +528,7 @@ export default function Profile() {
                 key={item.label}
                 className="personal-info-card panel card-hover"
               >
-                <span className="personal-info-icon-box">
+                <span className={`personal-info-icon-box ${item.colorClass}`}>
                   <item.icon size={20} />
                 </span>
                 <div className="personal-info-content">
@@ -620,7 +624,7 @@ export default function Profile() {
                   className="skill-card panel card-hover"
                 >
                   <div className="skill-card-header">
-                    <div className="skill-icon-box">
+                    <div className={`skill-icon-box ${skillGroup.colorClass || ''}`}>
                       <IconComponent size={22} />
                     </div>
                     <div className="skill-title-block">
@@ -687,7 +691,7 @@ export default function Profile() {
                 <div className="experience-grid">
                   {/* Role, Company & Status */}
                   <div className="experience-meta-col">
-                    <div className="experience-icon-box">
+                    <div className={`experience-icon-box ${exp.colorClass || 'experience-icon-indigo'}`}>
                       <BriefcaseBusiness size={22} />
                     </div>
                     <h3 className="experience-role-title">

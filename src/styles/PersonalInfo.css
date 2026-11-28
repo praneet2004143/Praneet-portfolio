@@ -5,6 +5,63 @@
   gap: 14px;
 }
 
+.personal-info-icon-box {
+  display: grid;
+  height: 44px;
+  width: 44px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 16px;
+  background-color: #eff6ff;
+  color: var(--primary-blue, #2563eb);
+  border: 1px solid #bfdbfe;
+  transition: all 0.25s ease;
+}
+
+.personal-info-icon-box.icon-emerald {
+  background-color: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+}
+
+.personal-info-icon-box.icon-purple {
+  background-color: #faf5ff;
+  color: #7c3aed;
+  border: 1px solid #ddd6fe;
+}
+
+.personal-info-icon-box.icon-blue {
+  background-color: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+}
+
+.personal-info-icon-box.icon-rose {
+  background-color: #fff1f2;
+  color: #e11d48;
+  border: 1px solid #fecdd3;
+}
+
+.personal-info-card:hover .personal-info-icon-box {
+  transform: scale(1.05);
+}
+
+.personal-info-card:hover .personal-info-icon-box.icon-emerald {
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+}
+
+.personal-info-card:hover .personal-info-icon-box.icon-purple {
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
+}
+
+.personal-info-card:hover .personal-info-icon-box.icon-blue {
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.personal-info-card:hover .personal-info-icon-box.icon-rose {
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.2);
+}
+
 .personal-info-label {
   color: #7f7f7f;
   font-size: 16px;

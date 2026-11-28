@@ -14,21 +14,25 @@ export default function PersonalInfo() {
       icon: MapPin,
       label: 'Location',
       value: personalInfo.location,
+      colorClass: 'icon-emerald',
     },
     {
       icon: GraduationCap,
       label: 'Qualification',
       value: personalInfo.qualification,
+      colorClass: 'icon-purple',
     },
     {
       icon: BriefcaseBusiness,
       label: 'Primary Role',
       value: personalInfo.headline,
+      colorClass: 'icon-blue',
     },
     {
       icon: Mail,
       label: 'Email',
       value: personalInfo.email,
+      colorClass: 'icon-rose',
     },
   ]
 
@@ -46,7 +50,7 @@ export default function PersonalInfo() {
             key={item.label}
             className="personal-info-card panel card-hover flex items-start gap-3.5 p-5"
           >
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-blue-50 text-brand">
+            <span className={`personal-info-icon-box ${item.colorClass}`}>
               <item.icon size={20} />
             </span>
             <div>

@@ -1,4 +1,60 @@
 /* Skills.css - Styles for Technical Skill Categories and Badges */
+.skill-icon-box {
+  display: grid;
+  height: 44px;
+  width: 44px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 16px;
+  background-color: #eff6ff;
+  color: var(--primary-blue, #2563eb);
+  border: 1px solid #bfdbfe;
+  transition: all 0.25s ease;
+}
+
+.skill-icon-box.skill-icon-sky {
+  background-color: #f0f9ff;
+  color: #0284c7;
+  border: 1px solid #bae6fd;
+}
+
+.skill-icon-box.skill-icon-emerald {
+  background-color: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+}
+
+.skill-icon-box.skill-icon-violet {
+  background-color: #faf5ff;
+  color: #7c3aed;
+  border: 1px solid #ddd6fe;
+}
+
+.skill-icon-box.skill-icon-amber {
+  background-color: #fffbeb;
+  color: #d97706;
+  border: 1px solid #fde68a;
+}
+
+.panel:hover .skill-icon-box {
+  transform: scale(1.05);
+}
+
+.panel:hover .skill-icon-box.skill-icon-sky {
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+}
+
+.panel:hover .skill-icon-box.skill-icon-emerald {
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+}
+
+.panel:hover .skill-icon-box.skill-icon-violet {
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
+}
+
+.panel:hover .skill-icon-box.skill-icon-amber {
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.2);
+}
 .skill-card-title {
   color: var(--text-body, #080808) !important;
   font-weight: 800;

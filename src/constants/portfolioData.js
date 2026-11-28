@@ -49,24 +49,28 @@ export const skills = [
     title: 'Frontend',
     subtitle: 'Interactive web experiences',
     iconName: 'MonitorSmartphone',
+    colorClass: 'skill-icon-sky',
     tags: ['HTML5', 'CSS3', 'JavaScript', 'React.js', 'Tailwind CSS']
   },
   {
     title: 'Database',
     subtitle: 'Secure data management',
     iconName: 'Database',
+    colorClass: 'skill-icon-emerald',
     tags: ['MySQL', 'Supabase', 'Relational Schemas', 'SQL Queries']
   },
   {
     title: 'Backend',
     subtitle: 'Reliable server-side solutions',
     iconName: 'Terminal',
+    colorClass: 'skill-icon-violet',
     tags: ['Java', 'Node.js', 'Express.js', 'REST APIs', 'JWT']
   },
   {
     title: 'Tools & DevOps',
     subtitle: 'Modern development toolkit',
     iconName: 'Wrench',
+    colorClass: 'skill-icon-amber',
     tags: ['VS Code', 'Git', 'GitHub', 'Azure DevOps', 'Vite']
   },
 ]
@@ -133,6 +137,7 @@ export const experience = [
     company: 'Emergere Technologies',
     date: '2026 — Present',
     status: 'Current',
+    colorClass: 'experience-icon-indigo',
     description: 'Contributing to an internal Learning Management System (LMS) by building responsive user interfaces, collaborating with senior developers, and enhancing frontend experiences across multiple modules.',
     tags: ['React.js', 'JavaScript', 'CSS', 'Azure DevOps', 'Git']
   },

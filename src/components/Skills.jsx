@@ -35,7 +35,7 @@ export default function Skills() {
             >
               <div>
                 <div className="flex items-start gap-3">
-                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-blue-50 text-brand">
+                  <div className={`skill-icon-box ${skillGroup.colorClass || ''}`}>
                     <IconComponent size={22} />
                   </div>
                   <div className="min-w-0 flex-1">

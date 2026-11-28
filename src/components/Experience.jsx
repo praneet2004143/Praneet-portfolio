@@ -31,7 +31,7 @@ export default function Experience() {
             <div className="grid gap-6 md:grid-cols-[.85fr_1.15fr]">
               {/* Role, Company & Status */}
               <div className="border-b border-slate-100 pb-5 md:border-b-0 md:border-r md:pb-0 md:pr-6">
-                <div className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-blue-50 text-brand">
+                <div className={`experience-icon-box ${exp.colorClass || 'experience-icon-indigo'}`}>
                   <BriefcaseBusiness size={22} />
                 </div>
                 <h3 className="experience-role-title text-lg font-black">
