@@ -1222,11 +1222,39 @@ body {
   font-size: 20px;
   font-weight: 700;
   color: var(--text-body, #080808);
+  min-height: 32px;
+  display: flex;
+  align-items: center;
 }
 
 @media (min-width: 640px) {
   .hero-subtitle {
     font-size: 24px;
+    min-height: 36px;
+  }
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  margin-left: 3px;
+  color: var(--primary-blue, #2563eb);
+  font-weight: 400;
+  animation: typewriterBlink 0.9s infinite;
+}
+
+@keyframes typewriterBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-cursor {
+    animation: none !important;
+    opacity: 1;
   }
 }
 

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { ArrowRight, ArrowDownToLine, Mail, Github, Linkedin, Code2, Sparkles } from 'lucide-react'
 import { personalInfo } from '../data/portfolioData'
 import '../styles/Hero.css'
@@ -9,6 +9,35 @@ import '../styles/Hero.css'
  * call-to-action buttons, social links, and an illustrated portrait card.
  */
 export default function Hero() {
+  const typingRoles = personalInfo.roles || ['Full Stack Developer', 'Java Developer']
+  const [roleIndex, setRoleIndex] = useState(0)
+  const [displayText, setDisplayText] = useState(typingRoles[0])
+  const [isDeleting, setIsDeleting] = useState(false)
+
+  useEffect(() => {
+    const currentRole = typingRoles[roleIndex]
+    let timeout
+
+    if (!isDeleting && displayText === currentRole) {
+      timeout = setTimeout(() => {
+        setIsDeleting(true)
+      }, 2000)
+    } else if (isDeleting && displayText === '') {
+      setIsDeleting(false)
+      setRoleIndex((prev) => (prev + 1) % typingRoles.length)
+      timeout = setTimeout(() => {}, 350)
+    } else if (isDeleting) {
+      timeout = setTimeout(() => {
+        setDisplayText((prev) => prev.slice(0, -1))
+      }, 45)
+    } else {
+      timeout = setTimeout(() => {
+        setDisplayText((prev) => currentRole.slice(0, prev.length + 1))
+      }, 90)
+    }
+
+    return () => clearTimeout(timeout)
+  }, [displayText, isDeleting, roleIndex, typingRoles])
   return (
     <section id="home" className="hero-bg scroll-mt-24 overflow-hidden">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-10 pb-16 sm:px-6 sm:pt-12 sm:pb-20 lg:grid-cols-[1.1fr_.9fr] lg:px-8 lg:pt-14 lg:pb-24">
@@ -24,7 +53,8 @@ export default function Hero() {
           </h1>
 
           <h2 className="hero-subtitle mt-4 text-xl font-bold sm:text-2xl">
-            Full Stack Developer
+            <span>{displayText}</span>
+            <span className="typewriter-cursor" aria-hidden="true">|</span>
           </h2>
 
           <p className="hero-bio mt-5 max-w-xl text-sm leading-7 sm:text-base">

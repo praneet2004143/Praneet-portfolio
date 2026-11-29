@@ -88,6 +88,37 @@ export default function Profile() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [activeCert, setActiveCert] = useState(null)
 
+  // Typewriter animation for hero subtitle matching reference video
+  const typingRoles = personalInfo.roles || ['Full Stack Developer', 'Java Developer']
+  const [roleIndex, setRoleIndex] = useState(0)
+  const [displayText, setDisplayText] = useState(typingRoles[0])
+  const [isDeleting, setIsDeleting] = useState(false)
+
+  useEffect(() => {
+    const currentRole = typingRoles[roleIndex]
+    let timeout
+
+    if (!isDeleting && displayText === currentRole) {
+      timeout = setTimeout(() => {
+        setIsDeleting(true)
+      }, 2000)
+    } else if (isDeleting && displayText === '') {
+      setIsDeleting(false)
+      setRoleIndex((prev) => (prev + 1) % typingRoles.length)
+      timeout = setTimeout(() => {}, 350)
+    } else if (isDeleting) {
+      timeout = setTimeout(() => {
+        setDisplayText((prev) => prev.slice(0, -1))
+      }, 45)
+    } else {
+      timeout = setTimeout(() => {
+        setDisplayText((prev) => currentRole.slice(0, prev.length + 1))
+      }, 90)
+    }
+
+    return () => clearTimeout(timeout)
+  }, [displayText, isDeleting, roleIndex, typingRoles])
+
   // Contact form state
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -695,7 +726,8 @@ export default function Profile() {
               </h1>
 
               <h2 className="hero-subtitle">
-                Full Stack Developer
+                <span>{displayText}</span>
+                <span className="typewriter-cursor" aria-hidden="true">|</span>
               </h2>
 
               <p className="hero-bio">

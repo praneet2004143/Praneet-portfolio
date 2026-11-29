@@ -22,6 +22,7 @@ export const personalInfo = {
   name: 'Praneet R',
   shortName: 'PR',
   headline: 'Full Stack Developer',
+  roles: ['Full Stack Developer', 'Java Developer'],
   email: 'svtpraneet@gmail.com',
   location: 'Coimbatore, Tamil Nadu',
   qualification: 'B.E. Computer Science & Engineering',
