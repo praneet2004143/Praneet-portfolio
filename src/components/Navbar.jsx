@@ -51,7 +51,7 @@ export default function Navbar({ activeNav, setActiveNav }) {
     <>
       <header
         ref={navRef}
-        className="fixed top-0 left-0 right-0 z-40 border-b border-blue-100/80 bg-white/95 backdrop-blur-xl transition-all"
+        className="fixed top-0 left-0 right-0 z-40 border-b border-transparent bg-transparent transition-all"
       >
         <div className="flex w-full items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
           {/* Left: Menu Hamburger & Brand Logo */}
@@ -60,7 +60,7 @@ export default function Navbar({ activeNav, setActiveNav }) {
               type="button"
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={menuOpen}
-              className="rounded-xl border border-slate-200 p-2 text-slate-700 transition hover:bg-slate-100 active:scale-95 cursor-pointer"
+              className="rounded-xl border border-blue-100/90 bg-white/85 backdrop-blur-md p-2 text-slate-700 transition hover:bg-white hover:border-blue-200 active:scale-95 cursor-pointer shadow-sm"
               onClick={() => setMenuOpen(!menuOpen)}
             >
               {menuOpen ? <X size={20} /> : <Menu size={20} />}

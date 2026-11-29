@@ -357,13 +357,11 @@ body {
   right: 0;
   height: 1800px;
   background:
-    repeating-linear-gradient(
-      -35deg,
+    repeating-linear-gradient(-35deg,
       transparent,
       transparent 140px,
       rgba(219, 234, 254, 0.28) 140px,
-      rgba(219, 234, 254, 0.28) 141.5px
-    );
+      rgba(219, 234, 254, 0.28) 141.5px);
   mask-image: radial-gradient(ellipse at 50% 30%, black 40%, transparent 80%);
   -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 40%, transparent 80%);
   z-index: 1;
@@ -533,19 +531,23 @@ body {
     width: 480px;
     max-width: 65vw;
   }
+
   .bg-wave-bottom-left {
     width: 480px;
     max-width: 60vw;
   }
+
   .bg-wave-bottom-right {
     width: 500px;
     max-width: 62vw;
   }
+
   .bg-sphere-hero-large {
     width: 140px;
     height: 140px;
     right: 12%;
   }
+
   .bg-symbol-code-top {
     font-size: 56px;
     right: 3%;
@@ -557,16 +559,19 @@ body {
     width: 320px;
     max-width: 80vw;
   }
+
   .bg-wave-bottom-left {
     bottom: 0;
     width: 360px;
     max-width: 75vw;
   }
+
   .bg-wave-bottom-right {
     bottom: 0;
     width: 380px;
     max-width: 80vw;
   }
+
   .bg-wave-about-right,
   .bg-wave-edu-left,
   .bg-wave-skills-left,
@@ -576,6 +581,7 @@ body {
     max-width: 60vw;
     opacity: 0.75;
   }
+
   .bg-sphere-about-right,
   .bg-sphere-edu-left,
   .bg-sphere-skills-left,
@@ -584,33 +590,39 @@ body {
   .bg-sphere-certs-right {
     transform: scale(0.7);
   }
+
   .bg-sphere-hero-large {
     width: 100px;
     height: 100px;
     top: 70px;
     right: 8%;
   }
+
   .bg-sphere-hero-small {
     width: 45px;
     height: 45px;
     top: 260px;
   }
+
   .bg-symbol-code-top {
     font-size: 42px;
     top: 70px;
     right: 3%;
   }
+
   .bg-dots-top-left {
     top: 130px;
     left: 8px;
     width: 80px;
     height: 64px;
   }
+
   .bg-dots-hero-bottom {
     left: 45%;
     width: 96px;
     height: 64px;
   }
+
   .bg-dots-hero-right {
     display: none;
   }
@@ -618,6 +630,7 @@ body {
 
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
+
   .bg-wave-svg,
   .bg-sphere,
   .bg-dev-symbol {
@@ -792,11 +805,11 @@ body {
   left: 0;
   right: 0;
   z-index: 40;
-  border-bottom: 1px solid rgba(219, 234, 254, 0.8);
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transition: all 0.2s ease;
+  border-bottom: 1px solid transparent;
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: all 0.25s ease;
 }
 
 .navbar-inner {
@@ -830,16 +843,20 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid rgba(219, 234, 254, 0.9);
   padding: 8px;
   color: #334155;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .navbar-toggle-btn:hover {
-  background-color: #f1f5f9;
+  background-color: #ffffff;
+  border-color: #bfdbfe;
 }
 
 .navbar-toggle-btn:active {
@@ -931,9 +948,9 @@ body {
 }
 
 .drawer-brand-name {
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 800;
-  color: #0f172a;
+  color: #000000;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -984,7 +1001,7 @@ body {
   padding: 10px 14px;
   font-size: 14px;
   font-weight: 700;
-  color: #475569;
+  color: #7f7f7f;
   text-decoration: none;
   transition: all 0.15s ease;
 }
