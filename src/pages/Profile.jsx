@@ -359,8 +359,8 @@ export default function Profile() {
           <defs>
             <linearGradient id="wave-mid-1" x1="0%" y1="50%" x2="100%" y2="50%">
               <stop offset="0%" stopColor="#DBEAFE" stopOpacity="0" />
-              <stop offset="30%" stopColor="#93C5FD" stopOpacity="0.22" />
-              <stop offset="70%" stopColor="#60A5FA" stopOpacity="0.18" />
+              <stop offset="30%" stopColor="#93C5FD" stopOpacity="0.28" />
+              <stop offset="70%" stopColor="#60A5FA" stopOpacity="0.22" />
               <stop offset="100%" stopColor="#DBEAFE" stopOpacity="0" />
             </linearGradient>
           </defs>
@@ -370,28 +370,217 @@ export default function Profile() {
           />
         </svg>
 
+        {/* ================= AREA 1 WAVES (About Me / Personal Info / Education) ================= */}
+        {/* Right Side Wave - About Me / Personal Info */}
+        <svg
+          className="bg-wave-svg bg-wave-about-right"
+          viewBox="0 0 450 480"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="wave-about-r1" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.38" />
+              <stop offset="60%" stopColor="#93C5FD" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#DBEAFE" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="wave-about-r2" x1="100%" y1="20%" x2="20%" y2="90%">
+              <stop offset="0%" stopColor="#2563EB" stopOpacity="0.28" />
+              <stop offset="70%" stopColor="#93C5FD" stopOpacity="0.1" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M450,0 C320,80 210,180 180,260 C150,340 220,410 450,480 Z"
+            fill="url(#wave-about-r1)"
+          />
+          <path
+            d="M450,60 C360,130 280,210 260,270 C240,330 300,390 450,440 Z"
+            fill="url(#wave-about-r2)"
+          />
+        </svg>
+
+        {/* Left Side Wave - Education Section */}
+        <svg
+          className="bg-wave-svg bg-wave-edu-left"
+          viewBox="0 0 450 460"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="wave-edu-l1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.35" />
+              <stop offset="60%" stopColor="#93C5FD" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#DBEAFE" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="wave-edu-l2" x1="0%" y1="20%" x2="90%" y2="90%">
+              <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.25" />
+              <stop offset="70%" stopColor="#93C5FD" stopOpacity="0.1" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,0 C130,70 250,170 270,250 C290,330 210,400 0,460 Z"
+            fill="url(#wave-edu-l1)"
+          />
+          <path
+            d="M0,70 C90,130 180,200 200,260 C220,320 150,380 0,420 Z"
+            fill="url(#wave-edu-l2)"
+          />
+        </svg>
+
+        {/* ================= AREA 2 WAVES (Skills / Tech Stack / Featured Projects) ================= */}
+        {/* Left Side Wave - Skills & Tech Stack */}
+        <svg
+          className="bg-wave-svg bg-wave-skills-left"
+          viewBox="0 0 480 480"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="wave-skills-l1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#2563EB" stopOpacity="0.36" />
+              <stop offset="55%" stopColor="#60A5FA" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="#DBEAFE" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="wave-skills-l2" x1="0%" y1="20%" x2="80%" y2="100%">
+              <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.4" />
+              <stop offset="65%" stopColor="#93C5FD" stopOpacity="0.15" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,0 C150,80 290,190 300,270 C310,350 210,420 0,480 Z"
+            fill="url(#wave-skills-l1)"
+          />
+          <path
+            d="M0,60 C100,130 210,210 220,270 C230,330 160,390 0,430 Z"
+            fill="url(#wave-skills-l2)"
+          />
+        </svg>
+
+        {/* Right Side Wave - Featured Projects */}
+        <svg
+          className="bg-wave-svg bg-wave-projects-right"
+          viewBox="0 0 480 500"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="wave-proj-r1" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.38" />
+              <stop offset="60%" stopColor="#93C5FD" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#DBEAFE" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="wave-proj-r2" x1="100%" y1="20%" x2="15%" y2="90%">
+              <stop offset="0%" stopColor="#2563EB" stopOpacity="0.3" />
+              <stop offset="65%" stopColor="#93C5FD" stopOpacity="0.12" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M480,0 C330,90 200,190 170,280 C140,370 230,440 480,500 Z"
+            fill="url(#wave-proj-r1)"
+          />
+          <path
+            d="M480,70 C370,140 270,220 250,290 C230,360 290,420 480,450 Z"
+            fill="url(#wave-proj-r2)"
+          />
+        </svg>
+
+        {/* ================= AREA 3 WAVES (Experience / Achievements / Certifications) ================= */}
+        {/* Left Side Wave - Experience Section */}
+        <svg
+          className="bg-wave-svg bg-wave-exp-left"
+          viewBox="0 0 460 480"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="wave-exp-l1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.36" />
+              <stop offset="60%" stopColor="#93C5FD" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#DBEAFE" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="wave-exp-l2" x1="0%" y1="20%" x2="85%" y2="90%">
+              <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.28" />
+              <stop offset="70%" stopColor="#93C5FD" stopOpacity="0.1" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,0 C140,80 270,180 280,260 C290,340 190,410 0,480 Z"
+            fill="url(#wave-exp-l1)"
+          />
+          <path
+            d="M0,60 C100,130 200,200 210,260 C220,320 150,380 0,430 Z"
+            fill="url(#wave-exp-l2)"
+          />
+        </svg>
+
+        {/* Right Side Wave - Certifications Section */}
+        <svg
+          className="bg-wave-svg bg-wave-certs-right"
+          viewBox="0 0 480 480"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="wave-certs-r1" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#2563EB" stopOpacity="0.35" />
+              <stop offset="60%" stopColor="#60A5FA" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="#DBEAFE" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="wave-certs-r2" x1="100%" y1="25%" x2="20%" y2="95%">
+              <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.4" />
+              <stop offset="70%" stopColor="#93C5FD" stopOpacity="0.12" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M480,0 C340,80 220,180 190,260 C160,340 240,410 480,480 Z"
+            fill="url(#wave-certs-r1)"
+          />
+          <path
+            d="M480,60 C370,130 280,210 260,270 C240,330 300,390 480,440 Z"
+            fill="url(#wave-certs-r2)"
+          />
+        </svg>
+
         {/* Subtle Diagonal Gradient Glow Lines */}
         <div className="bg-diagonal-lines" />
 
-        {/* Floating Translucent 3D Circular Spheres */}
+        {/* Floating Translucent 3D Circular Spheres (Across All 3 Areas) */}
         <div className="bg-sphere bg-sphere-hero-large" />
         <div className="bg-sphere bg-sphere-hero-small" />
-        <div className="bg-sphere bg-sphere-mid-left" />
-        <div className="bg-sphere bg-sphere-mid-right" />
+        <div className="bg-sphere bg-sphere-about-right" />
+        <div className="bg-sphere bg-sphere-edu-left" />
+        <div className="bg-sphere bg-sphere-skills-left" />
+        <div className="bg-sphere bg-sphere-projects-right" />
+        <div className="bg-sphere bg-sphere-exp-left" />
+        <div className="bg-sphere bg-sphere-certs-right" />
         <div className="bg-sphere bg-sphere-bottom-left" />
 
-        {/* Dotted Grid Pattern Matrix Blocks */}
+        {/* Dotted Grid Pattern Matrix Blocks (Across All 3 Areas) */}
         <div className="bg-dot-grid bg-dots-top-left" />
         <div className="bg-dot-grid bg-dots-hero-right" />
         <div className="bg-dot-grid bg-dots-hero-bottom" />
-        <div className="bg-dot-grid bg-dots-skills" />
-        <div className="bg-dot-grid bg-dots-experience" />
+        <div className="bg-dot-grid bg-dots-about-right" />
+        <div className="bg-dot-grid bg-dots-edu-left" />
+        <div className="bg-dot-grid bg-dots-skills-left" />
+        <div className="bg-dot-grid bg-dots-projects-right" />
+        <div className="bg-dot-grid bg-dots-exp-left" />
+        <div className="bg-dot-grid bg-dots-exp-right" />
+        <div className="bg-dot-grid bg-dots-certs-right" />
         <div className="bg-dot-grid bg-dots-contact" />
 
-        {/* Developer-Themed Decorative Symbols */}
+        {/* Developer-Themed Decorative Symbols (Distributed Across All 3 Areas) */}
         <div className="bg-dev-symbol bg-symbol-code-top" aria-hidden="true">&lt;/&gt;</div>
-        <div className="bg-dev-symbol bg-symbol-braces-mid" aria-hidden="true">&#123;&nbsp;&#125;</div>
-        <div className="bg-dev-symbol bg-symbol-code-bottom" aria-hidden="true">&lt;/&gt;</div>
+        <div className="bg-dev-symbol bg-symbol-braces-about" aria-hidden="true">&#123;&nbsp;&#125;</div>
+        <div className="bg-dev-symbol bg-symbol-code-skills" aria-hidden="true">&lt;/&gt;</div>
+        <div className="bg-dev-symbol bg-symbol-tag-projects" aria-hidden="true">/&gt;</div>
+        <div className="bg-dev-symbol bg-symbol-braces-exp" aria-hidden="true">&#123;&nbsp;&#125;</div>
+        <div className="bg-dev-symbol bg-symbol-code-certs" aria-hidden="true">&lt;/&gt;</div>
       </div>
 
       {/* Accessible Skip Link */}
