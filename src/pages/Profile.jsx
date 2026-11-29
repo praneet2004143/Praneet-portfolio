@@ -242,6 +242,158 @@ export default function Profile() {
 
   return (
     <div className="portfolio-page">
+      {/* ================= SITE-WIDE BACKGROUND DECORATIONS ================= */}
+      <div className="site-bg-canvas" aria-hidden="true">
+        {/* Top-Left Flowing Abstract Wave */}
+        <svg
+          className="bg-wave-svg bg-wave-top-left"
+          viewBox="0 0 600 480"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="wave-tl-1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#2563EB" stopOpacity="0.45" />
+              <stop offset="50%" stopColor="#60A5FA" stopOpacity="0.3" />
+              <stop offset="100%" stopColor="#DBEAFE" stopOpacity="0.05" />
+            </linearGradient>
+            <linearGradient id="wave-tl-2" x1="0%" y1="0%" x2="80%" y2="100%">
+              <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.5" />
+              <stop offset="60%" stopColor="#93C5FD" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="#EFF6FF" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="wave-tl-3" x1="20%" y1="0%" x2="100%" y2="80%">
+              <stop offset="0%" stopColor="#93C5FD" stopOpacity="0.65" />
+              <stop offset="70%" stopColor="#DBEAFE" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,0 L0,420 C120,440 240,360 320,260 C400,160 460,110 600,70 L600,0 Z"
+            fill="url(#wave-tl-1)"
+          />
+          <path
+            d="M0,0 L0,320 C100,340 190,260 280,180 C360,100 440,50 540,0 Z"
+            fill="url(#wave-tl-2)"
+          />
+          <path
+            d="M0,0 L0,210 C80,230 150,170 230,120 C310,70 380,25 450,0 Z"
+            fill="url(#wave-tl-3)"
+          />
+        </svg>
+
+        {/* Bottom-Left Flowing Wave */}
+        <svg
+          className="bg-wave-svg bg-wave-bottom-left"
+          viewBox="0 0 650 450"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="wave-bl-1" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#2563EB" stopOpacity="0.38" />
+              <stop offset="55%" stopColor="#60A5FA" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#DBEAFE" stopOpacity="0.05" />
+            </linearGradient>
+            <linearGradient id="wave-bl-2" x1="0%" y1="100%" x2="80%" y2="20%">
+              <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.45" />
+              <stop offset="65%" stopColor="#93C5FD" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#EFF6FF" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,450 L0,120 C110,130 190,220 300,260 C420,310 520,290 650,380 L650,450 Z"
+            fill="url(#wave-bl-1)"
+          />
+          <path
+            d="M0,450 L0,220 C100,240 180,310 290,340 C390,370 480,340 580,450 Z"
+            fill="url(#wave-bl-2)"
+          />
+        </svg>
+
+        {/* Bottom-Right Flowing Wave */}
+        <svg
+          className="bg-wave-svg bg-wave-bottom-right"
+          viewBox="0 0 680 480"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="wave-br-1" x1="100%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stopColor="#2563EB" stopOpacity="0.42" />
+              <stop offset="55%" stopColor="#60A5FA" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="#DBEAFE" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="wave-br-2" x1="100%" y1="80%" x2="20%" y2="0%">
+              <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.45" />
+              <stop offset="60%" stopColor="#93C5FD" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="wave-br-3" x1="100%" y1="100%" x2="40%" y2="20%">
+              <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.5" />
+              <stop offset="70%" stopColor="#93C5FD" stopOpacity="0.15" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M680,480 L180,480 C260,390 360,380 460,320 C540,270 600,190 680,100 Z"
+            fill="url(#wave-br-1)"
+          />
+          <path
+            d="M680,480 L290,480 C360,420 440,410 520,360 C590,320 630,260 680,190 Z"
+            fill="url(#wave-br-2)"
+          />
+          <path
+            d="M680,480 L420,480 C480,440 540,430 590,390 C640,360 660,320 680,280 Z"
+            fill="url(#wave-br-3)"
+          />
+        </svg>
+
+        {/* Mid-Section Flowing Ribbon Wave */}
+        <svg
+          className="bg-wave-svg bg-wave-mid-ribbon"
+          viewBox="0 0 1440 380"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="wave-mid-1" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stopColor="#DBEAFE" stopOpacity="0" />
+              <stop offset="30%" stopColor="#93C5FD" stopOpacity="0.22" />
+              <stop offset="70%" stopColor="#60A5FA" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#DBEAFE" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,180 Q360,320 720,180 T1440,180 L1440,240 Q1080,380 720,240 T0,240 Z"
+            fill="url(#wave-mid-1)"
+          />
+        </svg>
+
+        {/* Subtle Diagonal Gradient Glow Lines */}
+        <div className="bg-diagonal-lines" />
+
+        {/* Floating Translucent 3D Circular Spheres */}
+        <div className="bg-sphere bg-sphere-hero-large" />
+        <div className="bg-sphere bg-sphere-hero-small" />
+        <div className="bg-sphere bg-sphere-mid-left" />
+        <div className="bg-sphere bg-sphere-mid-right" />
+        <div className="bg-sphere bg-sphere-bottom-left" />
+
+        {/* Dotted Grid Pattern Matrix Blocks */}
+        <div className="bg-dot-grid bg-dots-top-left" />
+        <div className="bg-dot-grid bg-dots-hero-right" />
+        <div className="bg-dot-grid bg-dots-hero-bottom" />
+        <div className="bg-dot-grid bg-dots-skills" />
+        <div className="bg-dot-grid bg-dots-experience" />
+        <div className="bg-dot-grid bg-dots-contact" />
+
+        {/* Developer-Themed Decorative Symbols */}
+        <div className="bg-dev-symbol bg-symbol-code-top" aria-hidden="true">&lt;/&gt;</div>
+        <div className="bg-dev-symbol bg-symbol-braces-mid" aria-hidden="true">&#123;&nbsp;&#125;</div>
+        <div className="bg-dev-symbol bg-symbol-code-bottom" aria-hidden="true">&lt;/&gt;</div>
+      </div>
+
       {/* Accessible Skip Link */}
       <a href="#main-content" className="skip-to-content">
         Skip to content
