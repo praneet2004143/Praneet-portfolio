@@ -38,6 +38,8 @@
 html {
   scroll-behavior: smooth;
   height: 100%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 body {
@@ -46,6 +48,8 @@ body {
   min-width: 320px;
   min-height: 100%;
   overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   background-color: var(--bg-page);
   color: var(--text-body);
   font-family: var(--font-family);
@@ -639,23 +643,21 @@ body {
   }
 }
 
-/* Custom Modern Scrollbar */
+/* Hide browser vertical scrollbar line while preserving smooth scrolling functionality */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  display: none !important;
+  background: transparent !important;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  display: none !important;
+  background: transparent !important;
 }
 
 /* ==========================================================================
