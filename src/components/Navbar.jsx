@@ -51,7 +51,7 @@ export default function Navbar({ activeNav, setActiveNav }) {
     <>
       <header
         ref={navRef}
-        className="fixed top-0 left-0 right-0 z-40 border-b border-transparent bg-transparent transition-all"
+        className="navbar-header"
       >
         <div className="flex w-full items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
           {/* Left: Menu Hamburger & Brand Logo */}
