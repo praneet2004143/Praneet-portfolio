@@ -809,22 +809,6 @@ export default function Profile() {
                   <p className="hero-card-tagline">
                     React · Node.js · Databases
                   </p>
-
-                  {/* Roles Badges */}
-                  <div className="hero-card-roles">
-                    <span className="role-pill-intern">
-                      Full Stack Intern
-                    </span>
-                    <span className="role-pill-degree">
-                      B.E. CSE
-                    </span>
-                  </div>
-
-                  <div className="hero-company-badge">
-                    <p className="hero-company-text">
-                      Emergere Computing Solutions Pvt Ltd
-                    </p>
-                  </div>
                 </div>
               </div>
 

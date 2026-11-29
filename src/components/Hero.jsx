@@ -137,22 +137,6 @@ export default function Hero() {
               <p className="mt-1 text-sm font-semibold text-slate-500">
                 React · Node.js · Databases
               </p>
-
-              {/* Roles Badges */}
-              <div className="mt-4 flex flex-wrap justify-center gap-2">
-                <span className="rounded-full bg-white px-3.5 py-1 text-xs font-bold text-brand shadow-sm border border-blue-100">
-                  Full Stack Intern
-                </span>
-                <span className="rounded-full bg-white px-3.5 py-1 text-xs font-bold text-slate-700 shadow-sm border border-slate-200">
-                  B.E. CSE
-                </span>
-              </div>
-
-              <div className="mt-4 rounded-xl bg-white/80 border border-blue-100/60 px-4 py-2 text-center">
-                <p className="text-xs font-semibold text-slate-600">
-                  Emergere Computing Solutions Pvt Ltd
-                </p>
-              </div>
             </div>
           </div>
 
