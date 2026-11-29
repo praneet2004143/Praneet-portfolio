@@ -1077,6 +1077,7 @@ export default function Profile() {
             <h3 className="achievements-header-title">
               <img src="/trophy.png" alt="Achievements" className="achievements-header-icon" /> Achievements & Milestones
             </h3>
+            <div className="section-heading-line" aria-hidden="true" style={{ marginBottom: '20px' }} />
 
             <div className="achievements-timeline">
               {achievements.map((item) => {
@@ -1152,6 +1153,7 @@ export default function Profile() {
                   <Mail className="contact-heading-icon" size={28} />
                   <span>Let's build something <span className="contact-highlight-text">great.</span></span>
                 </h2>
+                <div className="section-heading-line" aria-hidden="true" style={{ background: 'linear-gradient(90deg, #38bdf8 0%, #60a5fa 65%, transparent 100%)' }} />
 
                 <p className="contact-description">
                   Have a full-time role, internship, or collaborative software project in mind? Reach out and I'll get back to you promptly.

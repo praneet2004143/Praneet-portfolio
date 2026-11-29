@@ -1539,6 +1539,16 @@ body {
   flex-shrink: 0;
 }
 
+.section-heading-line {
+  width: 160px;
+  max-width: 65%;
+  height: 3px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #2563eb 0%, #60a5fa 65%, transparent 100%);
+}
+
 .section-heading-description {
   color: var(--text-subheading, #7f7f7f) !important;
   font-size: 15px;
@@ -2493,7 +2503,7 @@ body {
 }
 
 .achievements-header-title {
-  margin-bottom: 20px;
+  margin-bottom: 0;
   display: flex;
   align-items: center;
   gap: 10px;

@@ -20,6 +20,7 @@ export default function SectionHeading({ icon: Icon, title, description }) {
         )}
         <span>{title}</span>
       </h2>
+      <div className="section-heading-line" aria-hidden="true" />
 
       {description && (
         <p className="section-heading-description">
