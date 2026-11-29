@@ -123,11 +123,11 @@ export default function Hero() {
             <div className="hero-portrait-inner">
 
               {/* Profile Avatar Image */}
-              <div className="relative mb-4 h-28 w-28 rounded-full border-4 border-white shadow-xl shadow-blue-600/25 bg-slate-100">
+              <div className="relative mb-5 h-52 w-52 sm:h-56 sm:w-56 rounded-full border-4 border-white shadow-xl shadow-blue-600/25 bg-slate-100">
                 <img
                   src={personalInfo.avatarUrl || '/praneet.jpg'}
                   alt={personalInfo.name}
-                  className="h-full w-full rounded-full object-cover object-top"
+                  className="h-full w-full rounded-full object-cover object-[center_15%]"
                 />
               </div>
 
