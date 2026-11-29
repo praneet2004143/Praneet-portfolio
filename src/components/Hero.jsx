@@ -129,9 +129,6 @@ export default function Hero() {
                   alt={personalInfo.name}
                   className="h-full w-full rounded-full object-cover object-top"
                 />
-                <span className="absolute -bottom-1 -right-1 grid h-7 w-7 place-items-center rounded-full bg-emerald-500 border-2 border-white text-white shadow-sm">
-                  <Sparkles size={14} />
-                </span>
               </div>
 
               <p className="text-xl font-extrabold text-navy">

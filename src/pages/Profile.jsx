@@ -105,7 +105,7 @@ export default function Profile() {
     } else if (isDeleting && displayText === '') {
       setIsDeleting(false)
       setRoleIndex((prev) => (prev + 1) % typingRoles.length)
-      timeout = setTimeout(() => {}, 350)
+      timeout = setTimeout(() => { }, 350)
     } else if (isDeleting) {
       timeout = setTimeout(() => {
         setDisplayText((prev) => prev.slice(0, -1))
@@ -801,9 +801,6 @@ export default function Profile() {
                       alt={personalInfo.name}
                       className="hero-avatar-img"
                     />
-                    <span className="hero-avatar-sparkle">
-                      <Sparkles size={14} />
-                    </span>
                   </div>
 
                   <p className="hero-card-name">
