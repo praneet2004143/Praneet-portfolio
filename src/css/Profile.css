@@ -104,24 +104,24 @@ body {
   filter: drop-shadow(0 12px 24px rgba(37, 99, 235, 0.08));
 }
 
-/* Bottom-Left Waves */
+/* Bottom-Left Waves (Anchored to the bottom of the website) */
 .bg-wave-bottom-left {
-  top: 720px;
+  bottom: 0;
   left: 0;
-  width: 640px;
+  width: 680px;
   max-width: 50vw;
   height: auto;
-  filter: drop-shadow(0 -8px 20px rgba(37, 99, 235, 0.06));
+  filter: drop-shadow(0 -10px 24px rgba(37, 99, 235, 0.08));
 }
 
-/* Bottom-Right Waves (Matching Reference Image 1) */
+/* Bottom-Right Waves (Anchored to the bottom of the website) */
 .bg-wave-bottom-right {
-  top: 600px;
+  bottom: 0;
   right: 0;
-  width: 680px;
+  width: 720px;
   max-width: 52vw;
   height: auto;
-  filter: drop-shadow(0 16px 32px rgba(37, 99, 235, 0.1));
+  filter: drop-shadow(0 -12px 32px rgba(37, 99, 235, 0.12));
 }
 
 /* Mid-Section Flowing Ribbon (Connecting sections) */
@@ -236,17 +236,17 @@ body {
 }
 
 .bg-dots-hero-right {
-  top: 690px;
+  top: 480px;
   right: 6%;
-  width: 128px;
+  width: 120px;
   height: 80px;
 }
 
 .bg-dots-hero-bottom {
-  top: 830px;
-  left: 52%;
-  width: 136px;
-  height: 80px;
+  top: 560px;
+  left: 46%;
+  width: 120px;
+  height: 72px;
 }
 
 .bg-dots-skills {
@@ -342,13 +342,13 @@ body {
     max-width: 80vw;
   }
   .bg-wave-bottom-left {
-    top: 600px;
-    width: 340px;
+    bottom: 0;
+    width: 360px;
     max-width: 75vw;
   }
   .bg-wave-bottom-right {
-    top: 520px;
-    width: 360px;
+    bottom: 0;
+    width: 380px;
     max-width: 80vw;
   }
   .bg-sphere-hero-large {
