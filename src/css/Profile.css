@@ -1121,9 +1121,18 @@ body {
   }
 }
 
+@media (min-width: 768px) {
+  .hero-container {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 32px;
+    padding: 48px 24px 80px;
+  }
+}
+
 @media (min-width: 1024px) {
   .hero-container {
     grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
     padding: 56px 32px 96px;
   }
 }
@@ -1131,6 +1140,7 @@ body {
 .hero-content {
   position: relative;
   z-index: 10;
+  min-width: 0;
 }
 
 .hero-status-badge {
@@ -1184,8 +1194,8 @@ body {
 
 .hero-eyebrow {
   margin-bottom: 12px;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.28em;
   color: var(--primary-blue, #2563eb);
@@ -1194,7 +1204,7 @@ body {
 .hero-title {
   max-width: 672px;
   font-size: 50px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.025em;
   color: var(--navy, #000000);
@@ -1203,7 +1213,7 @@ body {
 
 @media (min-width: 640px) {
   .hero-title {
-    font-size: 40px;
+    font-size: 50px;
   }
 }
 
@@ -1243,9 +1253,12 @@ body {
 }
 
 @keyframes typewriterBlink {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
   }
+
   50% {
     opacity: 0;
   }
@@ -1284,6 +1297,12 @@ body {
 @media (min-width: 640px) {
   .hero-action-buttons {
     gap: 12px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 939px) {
+  .hero-action-buttons {
+    flex-wrap: wrap;
   }
 }
 
@@ -1328,6 +1347,7 @@ body {
   margin: 0 auto;
   width: 100%;
   max-width: 448px;
+  min-width: 0;
 }
 
 .hero-decorative-frame {
@@ -1395,7 +1415,7 @@ body {
   background-color: #f1f5f9;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   .hero-avatar-frame {
     height: 190px;
     width: 190px;
@@ -2271,7 +2291,6 @@ body {
 }
 
 .skill-tags-row {
-  margin-top: 20px;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
