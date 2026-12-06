@@ -1112,12 +1112,12 @@ body {
   grid-template-columns: 1fr;
   align-items: center;
   gap: 48px;
-  padding: 40px 16px 64px;
+  padding: 40px 16px 16px;
 }
 
 @media (min-width: 640px) {
   .hero-container {
-    padding: 48px 24px 80px;
+    padding: 48px 24px 20px;
   }
 }
 
@@ -1125,7 +1125,7 @@ body {
   .hero-container {
     grid-template-columns: 1.1fr 0.9fr;
     gap: 32px;
-    padding: 48px 24px 80px;
+    padding: 48px 24px 20px;
   }
 }
 
@@ -1133,7 +1133,7 @@ body {
   .hero-container {
     grid-template-columns: 1.1fr 0.9fr;
     gap: 48px;
-    padding: 56px 32px 96px;
+    padding: 56px 32px 26px;
   }
 }
 
@@ -1392,14 +1392,14 @@ body {
   justify-content: center;
   border-radius: 24px;
   border: 1px solid rgba(219, 234, 254, 0.8);
-  padding: 24px 20px 52px 20px;
+  padding: 24px 20px 20px 20px;
   text-align: center;
   min-height: 390px;
 }
 
 @media (min-width: 640px) {
   .hero-portrait-inner {
-    padding-bottom: 50px;
+    padding-bottom: 20px;
     min-height: 410px;
   }
 }
@@ -1454,10 +1454,16 @@ body {
 }
 
 .hero-card-tagline {
-  margin-top: 4px;
-  font-size: 14px;
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 16px;
+  font-size: 13px;
   font-weight: 600;
-  color: #7f7f7f;
+  color: var(--primary-blue, #2563eb);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(239, 246, 255, 0.95));
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
 }
 
 .hero-card-roles {

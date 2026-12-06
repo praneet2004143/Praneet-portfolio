@@ -134,7 +134,7 @@ export default function Hero() {
               <p className="text-xl font-extrabold text-navy">
                 {personalInfo.name}
               </p>
-              <p className="mt-1 text-sm font-semibold text-slate-500">
+              <p className="mt-2.5 inline-block rounded-xl border border-blue-200 bg-gradient-to-br from-white/95 to-blue-50/95 px-4 py-1.5 text-[13px] font-semibold text-brand shadow-sm shadow-blue-600/10">
                 React · Node.js · Databases
               </p>
             </div>
