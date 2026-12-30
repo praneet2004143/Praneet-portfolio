@@ -3699,7 +3699,7 @@ body {
 }
 
 /* ==========================================================================
-   Preloader (Glassmorphic Emblem & Split-Curtain Reveal)
+   Preloader (Glassmorphic Emblem & Top-to-Bottom Reveal)
    ========================================================================== */
 .preloader-root {
   position: fixed;
@@ -3716,34 +3716,20 @@ body {
   pointer-events: none;
 }
 
-.preloader-curtain {
+.preloader-curtain-vertical {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50%;
+  inset: 0;
   background: linear-gradient(180deg, #f8faff 0%, #eff6ff 55%, #dbeafe 100%);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+  transform: translateY(0);
   transition: transform 0.56s cubic-bezier(0.77, 0, 0.175, 1);
   will-change: transform;
 }
 
-.preloader-curtain-left {
-  left: 0;
-}
-
-.preloader-curtain-right {
-  right: 0;
-}
-
-.preloader-exiting .preloader-curtain-left {
-  transform: translateX(-100%);
-  border-right: 1px solid rgba(191, 219, 254, 0.7);
-}
-
-.preloader-exiting .preloader-curtain-right {
-  transform: translateX(100%);
-  border-left: 1px solid rgba(191, 219, 254, 0.7);
+.preloader-exiting .preloader-curtain-vertical {
+  transform: translateY(100%);
+  border-top: 1px solid rgba(191, 219, 254, 0.75);
 }
 
 .preloader-card {
@@ -3816,10 +3802,19 @@ body {
 }
 
 .preloader-role {
-  margin: 4px 0 18px;
+  margin: 4px 0 10px;
   font-size: 12.5px;
   font-weight: 600;
   color: #64748b;
+}
+
+.preloader-status-text {
+  margin: 0 0 16px;
+  min-height: 18px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary-blue, #2563eb);
+  letter-spacing: 0.01em;
 }
 
 .preloader-progress-wrap {

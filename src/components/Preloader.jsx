@@ -3,8 +3,15 @@ import { personalInfo } from '../data/portfolioData'
 
 const SESSION_KEY = 'praneet_intro_seen'
 
+function getLoadingSentence(progress) {
+  if (progress < 35) return 'Initializing portfolio...'
+  if (progress < 70) return 'Loading projects & skills...'
+  if (progress < 100) return 'Preparing experience & credentials...'
+  return 'Ready!'
+}
+
 /**
- * Preloader Component (Concept A: Glassmorphic Emblem & Split-Curtain Reveal)
+ * Preloader Component (Glassmorphic Emblem & Top-to-Bottom Reveal)
  * - Gates exit on actual document fonts + hero avatar readiness (with a 1.8s failsafe cap)
  * - Shortens duration on repeat visits within the same session
  * - Honors prefers-reduced-motion
@@ -109,9 +116,8 @@ export default function Preloader() {
       aria-live="polite"
       aria-label="Loading portfolio"
     >
-      {/* Split-Curtain Halves */}
-      <div className="preloader-curtain preloader-curtain-left" aria-hidden="true" />
-      <div className="preloader-curtain preloader-curtain-right" aria-hidden="true" />
+      {/* Top-to-Bottom Reveal Curtain */}
+      <div className="preloader-curtain-vertical" aria-hidden="true" />
 
       {/* Center Glassmorphic Emblem Card */}
       <div className="preloader-card">
@@ -147,6 +153,7 @@ export default function Preloader() {
 
         <p className="preloader-name">{personalInfo.name}</p>
         <p className="preloader-role">{personalInfo.headline}</p>
+        <p className="preloader-status-text">{getLoadingSentence(progress)}</p>
 
         <div className="preloader-progress-wrap">
           <div className="preloader-bar-track">
