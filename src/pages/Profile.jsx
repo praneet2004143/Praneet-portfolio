@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import '../css/Profile.css'
 
 // Section & Modal Components
+import Preloader from '../components/Preloader'
 import Navbar from '../components/Navbar'
 import Hero from '../components/Hero'
 import FeaturedProjects from '../components/FeaturedProjects'
@@ -171,6 +172,9 @@ export default function Profile() {
 
   return (
     <div className="portfolio-page">
+      {/* ================= INITIAL PRELOADER ================= */}
+      <Preloader />
+
       {/* ================= SITE-WIDE BACKGROUND DECORATIONS ================= */}
       <div className="site-bg-canvas" aria-hidden="true">
         {/* Top-Left Flowing Abstract Wave */}

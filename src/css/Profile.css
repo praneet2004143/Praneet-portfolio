@@ -3699,6 +3699,184 @@ body {
 }
 
 /* ==========================================================================
+   Preloader (Glassmorphic Emblem & Split-Curtain Reveal)
+   ========================================================================== */
+.preloader-root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  pointer-events: auto;
+}
+
+.preloader-root.preloader-exiting {
+  pointer-events: none;
+}
+
+.preloader-curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: linear-gradient(180deg, #f8faff 0%, #eff6ff 55%, #dbeafe 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: transform 0.56s cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+}
+
+.preloader-curtain-left {
+  left: 0;
+}
+
+.preloader-curtain-right {
+  right: 0;
+}
+
+.preloader-exiting .preloader-curtain-left {
+  transform: translateX(-100%);
+  border-right: 1px solid rgba(191, 219, 254, 0.7);
+}
+
+.preloader-exiting .preloader-curtain-right {
+  transform: translateX(100%);
+  border-left: 1px solid rgba(191, 219, 254, 0.7);
+}
+
+.preloader-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 28px 28px 24px;
+  border-radius: 28px;
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(219, 234, 254, 0.95);
+  box-shadow: 0 24px 48px -12px rgba(37, 99, 235, 0.14);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: preloaderCardIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  will-change: opacity, transform;
+}
+
+.preloader-exiting .preloader-card {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+.preloader-emblem-wrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+}
+
+.preloader-orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: preloaderSpin 1.3s linear infinite;
+  will-change: transform;
+}
+
+.preloader-emblem-badge {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+  border: 1px solid #bfdbfe;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--primary-blue, #2563eb);
+}
+
+.preloader-name {
+  margin: 0;
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 19px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.preloader-role {
+  margin: 4px 0 18px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.preloader-progress-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.preloader-bar-track {
+  flex: 1;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: #dbeafe;
+  overflow: hidden;
+}
+
+.preloader-bar-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+  transform-origin: left center;
+  transition: transform 0.12s linear;
+  will-change: transform;
+}
+
+.preloader-percent {
+  min-width: 34px;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary-blue, #2563eb);
+}
+
+@keyframes preloaderSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes preloaderCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================================
    Accessibility & Reduced Motion
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
