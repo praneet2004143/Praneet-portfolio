@@ -157,8 +157,8 @@ export default function PortfolioLoader({ onReveal }) {
     let unmountTimer = null
     const startTime = performance.now()
     let lastTime = startTime
-    const minDurationMs = 6500
-    const maxWaitMs = 16000
+    const minDurationMs = 2600
+    const maxWaitMs = 8000
 
     const addProgress = (delta) => {
       targetProgressRef.current = Math.min(100, targetProgressRef.current + delta)
@@ -222,7 +222,7 @@ export default function PortfolioLoader({ onReveal }) {
       // Smooth frame-rate-independent interpolation
       const diff = effectiveTarget - current
       if (diff > 0) {
-        const step = Math.max(diff * Math.min(1, dt * 6), dt * 10)
+        const step = Math.max(diff * Math.min(1, dt * 8), dt * 16)
         current = Math.min(effectiveTarget, current + step)
       }
 
