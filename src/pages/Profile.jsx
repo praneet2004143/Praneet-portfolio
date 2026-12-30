@@ -16,7 +16,7 @@ import {
   navItems,
   personalInfo,
   skills,
-  stack,
+  techStackCategories,
   educationList,
   experience,
   achievements,
@@ -701,25 +701,35 @@ export default function Profile() {
           </div>
         </section>
 
-        {/* ================= TECH STACK ================= */}
+        {/* ================= TECHNOLOGIES & TOOLS ================= */}
         <section id="tech-stack" className="tech-stack-section section-wrap">
           <SectionHeading
             icon={Boxes}
-            title="My Tech Stack"
+            title="Technologies & Tools"
           />
 
-          <div className="tech-stack-grid">
-            {stack.map((item) => (
-              <div
-                key={item.name}
-                className="tech-stack-item group"
-              >
-                <span className={`tech-stack-icon-box ${item.color}`}>
-                  <TechIcon name={item.name} className="tech-icon-svg" />
-                </span>
-                <span className="tech-item-name">
-                  {item.name}
-                </span>
+          <div className="tech-categories-stack">
+            {techStackCategories.map((group) => (
+              <div key={group.category} className="tech-category-group">
+                <h3 className="tech-category-title">
+                  {group.category}
+                </h3>
+
+                <div className="tech-stack-grid">
+                  {group.items.map((item) => (
+                    <div
+                      key={item.name}
+                      className="tech-stack-item panel group"
+                    >
+                      <span className={`tech-stack-icon-box ${item.color}`}>
+                        <TechIcon name={item.name} className="tech-icon-svg" />
+                      </span>
+                      <span className="tech-item-name">
+                        {item.name}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
