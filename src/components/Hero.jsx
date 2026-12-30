@@ -8,7 +8,7 @@ import { personalInfo } from '../data/portfolioData'
  * primary action CTAs (Projects, Resume, Contact), social links,
  * and the portrait visual card.
  */
-export default function Hero() {
+export default function Hero({ introReady = true }) {
   const typingRoles = personalInfo.roles || ['Full Stack Developer', 'Java Developer']
   const [roleIndex, setRoleIndex] = useState(0)
   const [displayText, setDisplayText] = useState(typingRoles[0])
@@ -40,7 +40,7 @@ export default function Hero() {
   }, [displayText, isDeleting, roleIndex, typingRoles])
 
   return (
-    <section id="home" className="hero-section hero-bg">
+    <section id="home" className={`hero-section hero-bg ${introReady ? 'hero-revealed' : 'hero-waiting'}`}>
       <div className="hero-container">
         {/* Left Column: Introduction & Primary CTAs */}
         <div className="hero-content">

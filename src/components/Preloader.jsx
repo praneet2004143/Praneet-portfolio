@@ -16,7 +16,7 @@ function getLoadingSentence(progress) {
  * - Shortens duration on repeat visits within the same session
  * - Honors prefers-reduced-motion
  */
-export default function Preloader() {
+export default function Preloader({ onReveal }) {
   const [progress, setProgress] = useState(0)
   const [isExiting, setIsExiting] = useState(false)
   const [isDone, setIsDone] = useState(false)
@@ -29,6 +29,7 @@ export default function Preloader() {
     if (prefersReducedMotion) {
       setProgress(100)
       setIsExiting(true)
+      onReveal?.()
       const t = setTimeout(() => setIsDone(true), 160)
       return () => clearTimeout(t)
     }
@@ -73,6 +74,7 @@ export default function Preloader() {
       }
       exitTimer = setTimeout(() => {
         setIsExiting(true)
+        onReveal?.()
         document.body.style.removeProperty('overflow')
         doneTimer = setTimeout(() => {
           setIsDone(true)

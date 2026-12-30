@@ -75,6 +75,7 @@ const EDU_ICON_MAP = {
 export default function Profile() {
   const [activeNav, setActiveNav] = useState('home')
   const [activeCert, setActiveCert] = useState(null)
+  const [introReady, setIntroReady] = useState(false)
 
   // Scroll listener for activeNav scroll spy
   useEffect(() => {
@@ -173,7 +174,7 @@ export default function Profile() {
   return (
     <div className="portfolio-page">
       {/* ================= INITIAL PRELOADER ================= */}
-      <Preloader />
+      <Preloader onReveal={() => setIntroReady(true)} />
 
       {/* ================= SITE-WIDE BACKGROUND DECORATIONS ================= */}
       <div className="site-bg-canvas" aria-hidden="true">
@@ -527,7 +528,7 @@ export default function Profile() {
       {/* ================= MAIN CONTENT ================= */}
       <main id="main-content" className="main-content">
         {/* ================= HERO ================= */}
-        <Hero />
+        <Hero introReady={introReady} />
 
         {/* ================= ABOUT ME ================= */}
         <section id="about" className="about-section section-wrap">
