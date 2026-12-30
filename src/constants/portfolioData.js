@@ -90,18 +90,6 @@ export const stack = [
 // TODO: Replace `github` profile links with exact repository URLs and add `liveUrl` where deployed.
 export const projects = [
   {
-    title: 'Full Stack Password Manager',
-    category: 'React · Node.js · Supabase',
-    tag: 'Security',
-    description: 'A secure full-stack password management web application with user authentication, encrypted credential storage, and cloud database synchronization.',
-    image: '/projects/full-stack-password-manager.jpg',
-    iconName: 'ShieldCheck',
-    technologies: ['React.js', 'Node.js', 'Supabase'],
-    github: 'https://github.com/praneet2004143', // TODO: Add specific repo URL
-    liveUrl: null, // TODO: Add live demo URL if deployed
-    highlights: ['Master Key Protection', 'Credential Encryption', 'Supabase Auth', 'Category Filtering']
-  },
-  {
     title: 'Internal Learning Management System (LMS)',
     category: 'React · JavaScript · CSS',
     tag: 'Internship',
@@ -114,16 +102,28 @@ export const projects = [
     highlights: ['Responsive UI Modules', 'Enhanced User Experience', 'Cross-Module Frontend', 'Azure DevOps Workflow']
   },
   {
-    title: 'Hospital Management System',
-    category: 'Java · MySQL',
-    tag: 'Backend',
-    description: 'An efficient hospital management solution for organizing patient records, appointment scheduling, and doctor allocations.',
-    image: '/projects/hospital-management-system.jpg',
+    title: 'Full Stack Password Manager',
+    category: 'React · Node.js · Supabase',
+    tag: 'Security',
+    description: 'A secure full-stack password management web application with user authentication, encrypted credential storage, and cloud database synchronization.',
+    image: '/projects/full-stack-password-manager.jpg',
     iconName: 'ShieldCheck',
-    technologies: ['Java', 'MySQL'],
+    technologies: ['React.js', 'Node.js', 'Supabase'],
     github: 'https://github.com/praneet2004143', // TODO: Add specific repo URL
     liveUrl: null, // TODO: Add live demo URL if deployed
-    highlights: ['Patient Record Management', 'Appointment Scheduling', 'Doctor Allocations', 'MySQL Relational Schema']
+    highlights: ['Master Key Protection', 'Credential Encryption', 'Supabase Auth', 'Category Filtering']
+  },
+  {
+    title: 'Smart AI Email Reply Generator',
+    category: 'React · Node.js',
+    tag: 'Full Stack / AI',
+    description: 'An AI-powered email reply interface designed to analyze message context and draft prompt responses to make everyday communication effortless.',
+    image: '/projects/smart-ai-email-reply-generator.jpg',
+    iconName: 'Sparkles',
+    technologies: ['React.js', 'Node.js'],
+    github: 'https://github.com/praneet2004143', // TODO: Add specific repo URL
+    liveUrl: null, // TODO: Add live demo URL if deployed
+    highlights: ['Context-Aware Prompting', 'Tone Selection', 'Fast Generation', 'React UI']
   },
   {
     title: 'Online Voting System using Blockchain',
@@ -138,16 +138,16 @@ export const projects = [
     highlights: ['Voter Authentication', 'Immutable Ledger Concept', 'Transparent Counting', 'Audit Trail']
   },
   {
-    title: 'Smart AI Email Reply Generator',
-    category: 'React · Node.js',
-    tag: 'Full Stack / AI',
-    description: 'An AI-powered email reply interface designed to analyze message context and draft prompt responses to make everyday communication effortless.',
-    image: '/projects/smart-ai-email-reply-generator.jpg',
-    iconName: 'Sparkles',
-    technologies: ['React.js', 'Node.js'],
+    title: 'Hospital Management System',
+    category: 'Java · MySQL',
+    tag: 'Backend',
+    description: 'An efficient hospital management solution for organizing patient records, appointment scheduling, and doctor allocations.',
+    image: '/projects/hospital-management-system.jpg',
+    iconName: 'ShieldCheck',
+    technologies: ['Java', 'MySQL'],
     github: 'https://github.com/praneet2004143', // TODO: Add specific repo URL
     liveUrl: null, // TODO: Add live demo URL if deployed
-    highlights: ['Context-Aware Prompting', 'Tone Selection', 'Fast Generation', 'React UI']
+    highlights: ['Patient Record Management', 'Appointment Scheduling', 'Doctor Allocations', 'MySQL Relational Schema']
   },
 ]
 
