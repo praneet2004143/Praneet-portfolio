@@ -652,30 +652,35 @@
 
 @media (max-width: 600px) {
   .loader-stage {
-    width: 340px;
-    height: 340px;
+    width: 316px;
+    height: 316px;
+    margin-bottom: 44px;
+  }
+
+  .loader-nodes-layer {
+    z-index: 7;
   }
 
   .loader-center-circle {
-    width: 244px;
-    height: 244px;
-    padding: 16px 18px;
+    width: 206px;
+    height: 206px;
+    padding: 12px 14px;
   }
 
   .loader-pr-wrap {
-    width: 58px;
-    height: 58px;
-    margin-bottom: 8px;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 6px;
   }
 
   .loader-pr-inner {
-    width: 44px;
-    height: 44px;
-    font-size: 16px;
+    width: 40px;
+    height: 40px;
+    font-size: 15px;
   }
 
   .loader-profile-name {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .loader-profile-role {
@@ -683,26 +688,26 @@
   }
 
   .loader-divider {
-    width: 110px;
-    margin: 7px 0 6px;
+    width: 100px;
+    margin: 6px 0 4px;
   }
 
   .loader-status-msg {
-    font-size: 10.5px;
+    font-size: 10px;
     margin-bottom: 4px;
   }
 
   .loader-progress-section {
-    max-width: 184px;
+    max-width: 172px;
   }
 
   .loader-runner-lane {
-    height: 24px;
+    height: 22px;
   }
 
   .loader-runner-pos {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
   }
 
   .orbit-node-circle {
@@ -716,32 +721,75 @@
   }
 
   .orbit-node-label-wrap {
-    width: 78px;
+    width: 86px;
   }
 
   .orbit-node-label {
-    font-size: 9px;
+    font-size: 9.5px;
   }
 
   .orbit-node-dots {
     display: none;
   }
 
-  .orbit-node-top-right .orbit-node-label-wrap,
-  .orbit-node-bottom-right .orbit-node-label-wrap {
-    left: calc(100% + 6px);
+  .orbit-node-top .orbit-node-label-wrap {
+    bottom: calc(100% + 7px);
   }
 
-  .orbit-node-top-left .orbit-node-label-wrap,
+  .orbit-node-bottom .orbit-node-label-wrap {
+    top: calc(100% + 7px);
+  }
+
+  .orbit-node-top-left .orbit-node-label-wrap {
+    top: auto;
+    bottom: calc(100% + 7px);
+    left: 50%;
+    right: auto;
+    transform: translateX(-66%);
+    align-items: center;
+    text-align: center;
+  }
+
+  .orbit-node-top-right .orbit-node-label-wrap {
+    top: auto;
+    bottom: calc(100% + 7px);
+    left: 50%;
+    right: auto;
+    transform: translateX(-34%);
+    align-items: center;
+    text-align: center;
+  }
+
   .orbit-node-bottom-left .orbit-node-label-wrap {
-    right: calc(100% + 6px);
+    bottom: auto;
+    top: calc(100% + 7px);
+    left: 50%;
+    right: auto;
+    transform: translateX(-66%);
+    align-items: center;
+    text-align: center;
+  }
+
+  .orbit-node-bottom-right .orbit-node-label-wrap {
+    bottom: auto;
+    top: calc(100% + 7px);
+    left: 50%;
+    right: auto;
+    transform: translateX(-34%);
+    align-items: center;
+    text-align: center;
   }
 
   .loader-welcome-pill {
-    margin-top: 26px;
-    padding: 7px 14px;
-    font-size: 10px;
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 0;
+    padding: 8px 16px;
+    font-size: 10.5px;
     letter-spacing: 0.14em;
+    white-space: nowrap;
   }
 }
 
