@@ -8,6 +8,7 @@ import FeaturedProjects from '../components/FeaturedProjects'
 import Contact from '../components/Contact'
 import CertificateModal from '../components/CertificateModal'
 import ScrollToTop from '../components/ScrollToTop'
+import { TechIcon } from '../components/TechIcons'
 import SectionHeading from '../components/SectionHeading'
 
 // Data
@@ -687,9 +688,12 @@ export default function Profile() {
 
                   <div className="skill-tags-row">
                     {skillGroup.tags.map((tag) => (
-                      <span key={tag} className="tag tag-blue skill-tag-pill">
-                        {tag}
-                      </span>
+                      <div key={tag} className="skill-item-chip">
+                        <span className="skill-item-icon-box">
+                          <TechIcon name={tag} className="skill-item-svg" />
+                        </span>
+                        <span className="skill-item-label">{tag}</span>
+                      </div>
                     ))}
                   </div>
                 </div>
