@@ -259,7 +259,7 @@ export const educationList = [
     period: '2022 — 2026',
     degree: 'B.E. Computer Science & Engineering',
     institution: 'VSB College of Engineering & Technical Campus',
-    score: '8.86',
+    score: '7.53',
     scoreLabel: 'CGPA',
     location: 'Coimbatore, Tamil Nadu',
     finalYearProject: 'Smart AI Email Reply Generator',
