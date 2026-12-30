@@ -44,7 +44,6 @@ function OrbitNode({ label, position, tone }) {
       </div>
       <div className="orbit-node-label-wrap">
         <span className="orbit-node-label">{label}</span>
-        <span className="orbit-node-dots" aria-hidden="true">•••</span>
       </div>
     </div>
   )
@@ -255,9 +254,6 @@ export default function PortfolioLoader({ onReveal }) {
 
   if (isUnmounted) return null
 
-  const statusMessage =
-    displayProgress >= 100 ? 'Ready!' : 'Preparing experience & credentials...'
-
   return (
     <div
       className={`portfolio-loader-root ${isFinishing ? 'loader-finishing' : ''} ${isFadingOut ? 'loader-fading-out' : ''}`}
@@ -394,8 +390,6 @@ export default function PortfolioLoader({ onReveal }) {
             <span className="loader-divider-dot" />
             <span className="loader-divider-line" />
           </div>
-
-          <p className="loader-status-msg">{statusMessage}</p>
 
           {/* Runner Track + Progress Bar + Percentage */}
           <div className="loader-progress-section">
