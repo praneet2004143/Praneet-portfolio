@@ -924,6 +924,15 @@ body {
   background-color: rgba(239, 246, 255, 0.7);
 }
 
+.navbar-link:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.navbar-link:focus-visible {
+  outline: 2px solid var(--primary-blue, #2563eb);
+  outline-offset: 2px;
+}
+
 .navbar-link-active {
   color: var(--primary-blue, #2563eb);
   background-color: #eff6ff;
@@ -1138,7 +1147,7 @@ body {
 .hero-section {
   position: relative;
   overflow: visible;
-  scroll-margin-top: 96px;
+  scroll-margin-top: 76px;
   z-index: 2;
 }
 
@@ -1712,7 +1721,7 @@ body {
    About Me Section (Unified Container Layout matching Image 2)
    ========================================================================== */
 .about-section {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 76px;
 }
 
 .about-panel {
@@ -1839,7 +1848,7 @@ body {
    Personal Info Section
    ========================================================================== */
 .personal-info-section {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 76px;
   padding-top: 8px;
 }
 
@@ -1951,7 +1960,7 @@ body {
    Education Section - Timeline Layout
    ========================================================================== */
 .education-section {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 76px;
 }
 
 .education-timeline {
@@ -2269,7 +2278,7 @@ body {
    Technical Skills Section
    ========================================================================== */
 .skills-section {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 76px;
 }
 
 .skills-grid {
@@ -2453,7 +2462,7 @@ body {
    Tech Stack Section
    ========================================================================== */
 .tech-stack-section {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 76px;
   padding-top: 8px;
 }
 
@@ -2612,7 +2621,7 @@ body {
    Experience & Achievements Section
    ========================================================================== */
 .experience-section {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 76px;
 }
 
 .experience-cards-list {
@@ -2861,7 +2870,7 @@ body {
    Certifications Section
    ========================================================================== */
 .certifications-section {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 76px;
 }
 
 .certifications-grid {
@@ -3015,7 +3024,7 @@ body {
    Contact Section & Message Form
    ========================================================================== */
 .contact-section {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 76px;
   padding-bottom: 24px;
 }
 

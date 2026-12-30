@@ -84,8 +84,15 @@ export default function Profile() {
   // Scroll listener for activeNav scroll spy
   useEffect(() => {
     const handleScroll = () => {
-      // ScrollSpy: identify which section is currently in view
-      const scrollPosition = window.scrollY + 140
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 24
+      if (atBottom) {
+        setActiveNav('contact')
+        return
+      }
+
+      const scrollPosition = window.scrollY + 120
       for (let i = navItems.length - 1; i >= 0; i--) {
         const [, id] = navItems[i]
         const section = document.getElementById(id)
@@ -99,9 +106,24 @@ export default function Profile() {
       }
     }
 
+    handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  // Scroll to initial URL hash (e.g. /#about) once loader reveals the page
+  useEffect(() => {
+    if (!introReady) return
+    const hash = window.location.hash?.replace(/^#/, '')
+    if (!hash) return
+    const target = document.getElementById(hash)
+    if (target) {
+      setActiveNav(hash)
+      requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: 'smooth' })
+      })
+    }
+  }, [introReady])
 
   // Keyboard navigation & accessibility (Escape to close modal)
   useEffect(() => {
@@ -126,9 +148,12 @@ export default function Profile() {
     }
   }, [activeCert])
 
-  // Navigate smoothly to section
+  // Navigate smoothly to section and keep URL hash in sync
   const handleNavClick = (id) => {
     setActiveNav(id)
+    const nextUrl = id === 'home' ? window.location.pathname : `#${id}`
+    window.history.replaceState(null, '', nextUrl)
+
     const element = document.getElementById(id)
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' })

@@ -10,6 +10,7 @@
 .featured-projects-section {
   position: relative;
   width: 100%;
+  scroll-margin-top: 76px;
 }
 
 .projects-slider-track {
