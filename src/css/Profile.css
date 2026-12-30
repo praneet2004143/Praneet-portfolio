@@ -2424,22 +2424,64 @@ body {
 
 .tech-stack-icon-box {
   display: grid;
-  height: 60px;
-  width: 60px;
+  height: 70px;
+  width: 70px;
   place-items: center;
   flex-shrink: 0;
-  border-radius: 14px;
-  border: 1px solid transparent;
-  transition: transform 0.22s ease;
+  border-radius: 18px;
+  border: 1px solid #dbeafe;
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.1);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+@media (min-width: 640px) {
+  .tech-stack-icon-box {
+    height: 78px;
+    width: 78px;
+    border-radius: 20px;
+  }
+}
+
+.tech-icon-react {
+  background-color: rgba(236, 254, 255, 0.95);
+  border-color: #a5f3fc;
+}
+
+.tech-icon-node,
+.tech-icon-supabase {
+  background-color: rgba(236, 253, 245, 0.95);
+  border-color: #a7f3d0;
+}
+
+.tech-icon-express {
+  background-color: rgba(248, 250, 252, 0.96);
+  border-color: #cbd5e1;
+}
+
+.tech-icon-java {
+  background-color: rgba(255, 247, 237, 0.95);
+  border-color: #fed7aa;
+}
+
+.tech-icon-mysql {
+  background-color: rgba(240, 249, 255, 0.95);
+  border-color: #bae6fd;
+}
+
+.tech-icon-vscode {
+  background-color: rgba(239, 246, 255, 0.95);
+  border-color: #bfdbfe;
 }
 
 .tech-stack-item:hover .tech-stack-icon-box {
   transform: scale(1.06);
+  box-shadow: 0 10px 22px -4px rgba(37, 99, 235, 0.18);
 }
 
 .tech-icon-svg {
-  height: 48px;
-  width: 48px;
+  height: 44px;
+  width: 44px;
   display: block;
   flex-shrink: 0;
   transition: transform 0.22s ease;
@@ -2447,8 +2489,8 @@ body {
 
 @media (min-width: 640px) {
   .tech-icon-svg {
-    height: 54px;
-    width: 54px;
+    height: 48px;
+    width: 48px;
   }
 }
 

@@ -78,13 +78,13 @@ export const skills = [
 
 // Primary Technologies with badge styling
 export const stack = [
-  { name: 'React.js', short: 'Re', color: 'bg-cyan-50 text-cyan-700 border-cyan-200' },
-  { name: 'Node.js', short: 'N', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-  { name: 'Express.js', short: 'Ex', color: 'bg-slate-100 text-slate-700 border-slate-300' },
-  { name: 'Java', short: '☕', color: 'bg-orange-50 text-orange-700 border-orange-200' },
-  { name: 'MySQL', short: 'My', color: 'bg-sky-50 text-sky-700 border-sky-200' },
-  { name: 'Supabase', short: '↗', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-  { name: 'VS Code', short: '</>', color: 'bg-blue-50 text-blue-700 border-blue-200' },
+  { name: 'React.js', short: 'Re', color: 'tech-icon-react' },
+  { name: 'Node.js', short: 'N', color: 'tech-icon-node' },
+  { name: 'Express.js', short: 'Ex', color: 'tech-icon-express' },
+  { name: 'Java', short: '☕', color: 'tech-icon-java' },
+  { name: 'MySQL', short: 'My', color: 'tech-icon-mysql' },
+  { name: 'Supabase', short: '↗', color: 'tech-icon-supabase' },
+  { name: 'VS Code', short: '</>', color: 'tech-icon-vscode' },
 ]
 
 // Featured Software Projects
