@@ -137,7 +137,7 @@ export default function Hero({ introReady = true }) {
                 {personalInfo.name}
               </p>
               <p className="hero-card-tagline">
-                React · Node.js · Databases
+                B.E. CSE · 2026 Graduate
               </p>
             </div>
           </div>
@@ -149,10 +149,10 @@ export default function Hero({ introReady = true }) {
             </span>
             <span className="floating-badge-text">
               <span className="badge-title">
-                Full Stack
+                Open to Work
               </span>
               <span className="badge-subtitle">
-                Web Development
+                Software &amp; Web Roles
               </span>
             </span>
           </div>
