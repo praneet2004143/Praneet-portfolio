@@ -76,22 +76,21 @@ export default function Preloader({ onReveal }) {
       } catch {
         // Ignore storage restrictions
       }
-      // 1. Fade out center card completely while curtain stays closed
+      // 1. Fade out center card completely while backdrop stays solid
       cardTimer = setTimeout(() => {
         setIsCardExiting(true)
-        // 2. Once card is gone, open curtain top-to-bottom
+        // 2. Once card is gone, fade out backdrop smoothly and trigger top-to-bottom Hero reveal
         curtainTimer = setTimeout(() => {
           setIsCurtainExiting(true)
           document.body.style.removeProperty('overflow')
-          // 3. Trigger staggered Hero reveal once curtain clears
           revealTimer = setTimeout(() => {
             onReveal?.()
-          }, 320)
+          }, 140)
           doneTimer = setTimeout(() => {
             setIsDone(true)
-          }, 580)
-        }, 240)
-      }, 160)
+          }, 440)
+        }, 200)
+      }, 150)
     }
 
     const tick = (now) => {
