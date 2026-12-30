@@ -661,7 +661,7 @@ export default function Profile() {
         <section id="skills" className="skills-section section-wrap">
           <SectionHeading
             icon={Code2}
-            title="My Skills"
+            title="Technical Skills"
           />
 
           <div className="skills-grid">
