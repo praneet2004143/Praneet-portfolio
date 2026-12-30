@@ -19,7 +19,7 @@
   gap: 20px;
   overflow-x: auto;
   scroll-behavior: smooth;
-  padding-bottom: 16px;
+  padding-bottom: 4px;
   padding-top: 8px;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
@@ -298,7 +298,7 @@
 
 /* Slider Controls */
 .projects-slider-controls {
-  margin-top: 20px;
+  margin-top: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
