@@ -9,7 +9,7 @@ export const navItems = [
   ['About', 'about'],
   ['Personal Info', 'personal-info'],
   ['Education', 'education'],
-  ['Technologies & Tools', 'tech-stack'],
+  ['Skills', 'skills'],
   ['Projects', 'projects'],
   ['Experience', 'experience'],
   ['Certifications', 'certifications'],
@@ -75,55 +75,16 @@ export const skills = [
   },
 ]
 
-// Technologies & Tools organized into 5 categories (18 technologies)
-export const techStackCategories = [
-  {
-    category: 'Frontend Development',
-    items: [
-      { name: 'HTML5', color: 'tech-icon-html' },
-      { name: 'CSS3', color: 'tech-icon-css' },
-      { name: 'JavaScript', color: 'tech-icon-js' },
-      { name: 'React.js', color: 'tech-icon-react' },
-    ],
-  },
-  {
-    category: 'Backend Development',
-    items: [
-      { name: 'Node.js', color: 'tech-icon-node' },
-      { name: 'Express.js', color: 'tech-icon-express' },
-      { name: 'Python', color: 'tech-icon-python' },
-      { name: 'Java', color: 'tech-icon-java' },
-    ],
-  },
-  {
-    category: 'Database Technologies',
-    items: [
-      { name: 'MySQL', color: 'tech-icon-mysql' },
-      { name: 'PostgreSQL', color: 'tech-icon-postgres' },
-      { name: 'Supabase', color: 'tech-icon-supabase' },
-    ],
-  },
-  {
-    category: 'Tools & Platforms',
-    items: [
-      { name: 'Git', color: 'tech-icon-git' },
-      { name: 'GitHub', color: 'tech-icon-github' },
-      { name: 'VS Code', color: 'tech-icon-vscode' },
-      { name: 'Postman', color: 'tech-icon-postman' },
-      { name: 'SSMS', color: 'tech-icon-ssms' },
-    ],
-  },
-  {
-    category: 'Deployment & Cloud',
-    items: [
-      { name: 'Render', color: 'tech-icon-render' },
-      { name: 'Azure', color: 'tech-icon-azure' },
-    ],
-  },
-]
-
 // Primary Technologies with badge styling
-export const stack = techStackCategories.flatMap((group) => group.items)
+export const stack = [
+  { name: 'React.js', short: 'Re', color: 'tech-icon-react' },
+  { name: 'Node.js', short: 'N', color: 'tech-icon-node' },
+  { name: 'Express.js', short: 'Ex', color: 'tech-icon-express' },
+  { name: 'Java', short: '☕', color: 'tech-icon-java' },
+  { name: 'MySQL', short: 'My', color: 'tech-icon-mysql' },
+  { name: 'Supabase', short: '↗', color: 'tech-icon-supabase' },
+  { name: 'VS Code', short: '</>', color: 'tech-icon-vscode' },
+]
 
 // Featured Software Projects
 // TODO: Replace `github` profile links with exact repository URLs and add `liveUrl` where deployed.
@@ -298,7 +259,7 @@ export const educationList = [
     period: '2022 — 2026',
     degree: 'B.E. Computer Science & Engineering',
     institution: 'VSB College of Engineering & Technical Campus',
-    score: '7.53',
+    score: '8.86',
     scoreLabel: 'CGPA',
     location: 'Coimbatore, Tamil Nadu',
     finalYearProject: 'Smart AI Email Reply Generator',

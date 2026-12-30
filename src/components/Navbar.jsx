@@ -7,7 +7,7 @@ const desktopNavItems = [
   ['Home', 'home'],
   ['About', 'about'],
   ['Education', 'education'],
-  ['Skills', 'tech-stack'],
+  ['Skills', 'skills'],
   ['Projects', 'projects'],
   ['Experience', 'experience'],
   ['Certifications', 'certifications'],
