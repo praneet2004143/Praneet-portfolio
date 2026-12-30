@@ -111,7 +111,7 @@ export default function FeaturedProjects() {
       {/* Section Header */}
       <SectionHeading
         icon={FolderGit2}
-        title="Featured Projects"
+        title="Projects"
       />
 
       {/* Horizontal Carousel Track */}
