@@ -77,6 +77,8 @@ export default function CertificateModal({ certificate, onClose }) {
               src={displayImage}
               alt={certificate.title}
               className="modal-preview-img"
+              loading="lazy"
+              decoding="async"
             />
           </a>
         </div>

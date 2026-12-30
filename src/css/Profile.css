@@ -3498,6 +3498,48 @@ body {
 }
 
 /* ==========================================================================
+   Floating Scroll-to-Top Button
+   ========================================================================== */
+.scroll-top-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #bfdbfe;
+  background-color: rgba(255, 255, 255, 0.95);
+  color: var(--primary-blue, #2563eb);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.16);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.scroll-top-fab-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.scroll-top-fab:hover {
+  background-color: var(--primary-blue, #2563eb);
+  color: #ffffff;
+  border-color: var(--primary-blue, #2563eb);
+  transform: translateY(-2px);
+}
+
+.scroll-top-fab:focus-visible {
+  outline: 2px solid var(--primary-blue, #2563eb);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
    Accessibility & Reduced Motion
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {

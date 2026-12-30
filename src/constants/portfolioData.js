@@ -33,8 +33,8 @@ export const personalInfo = {
   status: 'Open to opportunities',
   bio: "I'm a passionate developer who enjoys building modern, responsive, and secure web applications using React.js, Node.js, Express.js, Java, and modern databases.",
   about: [
-    "I'm Praneet R, a Computer Science and Engineering graduate from VSB College of Engineering & Technical Campus, Coimbatore. I enjoy turning ideas into reliable applications through thoughtful UI, clean code, and secure backend development.",
-    "My projects have helped me explore full-stack development, database management, authentication, and software engineering practices. I'm eager to contribute to meaningful products and keep growing as a developer."
+    "I'm Praneet R, a Computer Science and Engineering graduate from VSB College of Engineering & Technical Campus, Coimbatore, focused on Full Stack Development with React.js, Node.js, Express.js, Java, and modern databases.",
+    "Through my Full Stack Developer internship working on a real-world internal Learning Management System (LMS) and personal software projects, I have gained hands-on experience in responsive frontend interfaces, backend REST API development, authentication, and relational database management."
   ],
   stats: [
     { value: '4+', label: 'Projects explored' },
@@ -44,7 +44,7 @@ export const personalInfo = {
   ]
 }
 
-// Technical Competencies categorized by domain
+// Technical Competencies categorized by domain (only portfolio-supported technologies)
 export const skills = [
   {
     title: 'Frontend',
@@ -54,6 +54,13 @@ export const skills = [
     tags: ['HTML5', 'CSS3', 'JavaScript', 'React.js', 'Tailwind CSS']
   },
   {
+    title: 'Backend',
+    subtitle: 'Reliable server-side solutions',
+    iconName: 'Terminal',
+    colorClass: 'skill-icon-violet',
+    tags: ['Node.js', 'Express.js', 'Java', 'REST APIs', 'JWT']
+  },
+  {
     title: 'Database',
     subtitle: 'Secure data management',
     iconName: 'Database',
@@ -61,18 +68,11 @@ export const skills = [
     tags: ['MySQL', 'Supabase', 'Relational Schemas', 'SQL Queries']
   },
   {
-    title: 'Backend',
-    subtitle: 'Reliable server-side solutions',
-    iconName: 'Terminal',
-    colorClass: 'skill-icon-violet',
-    tags: ['Java', 'Node.js', 'Express.js', 'REST APIs', 'JWT']
-  },
-  {
     title: 'Tools & DevOps',
     subtitle: 'Modern development toolkit',
     iconName: 'Wrench',
     colorClass: 'skill-icon-amber',
-    tags: ['VS Code', 'Git', 'GitHub', 'Azure DevOps', 'Vite']
+    tags: ['Git', 'GitHub', 'VS Code', 'Azure DevOps', 'Vite']
   },
 ]
 
@@ -88,7 +88,32 @@ export const stack = [
 ]
 
 // Featured Software Projects
+// TODO: Replace `github` profile links with exact repository URLs and add `liveUrl` where deployed.
 export const projects = [
+  {
+    title: 'Full Stack Password Manager',
+    category: 'React · Node.js · Supabase',
+    tag: 'Security',
+    description: 'A secure full-stack password management web application with user authentication, encrypted credential storage, and cloud database synchronization.',
+    image: '/projects/full-stack-password-manager.jpg',
+    iconName: 'ShieldCheck',
+    technologies: ['React.js', 'Node.js', 'Supabase'],
+    github: 'https://github.com/praneet2004143', // TODO: Add specific repo URL
+    liveUrl: null, // TODO: Add live demo URL if deployed
+    highlights: ['Master Key Protection', 'Credential Encryption', 'Supabase Auth', 'Category Filtering']
+  },
+  {
+    title: 'Internal Learning Management System (LMS)',
+    category: 'React · JavaScript · CSS',
+    tag: 'Internship',
+    description: 'Contributed to the development of an internal Learning Management System (LMS), enhancing frontend interfaces and user experience across multiple modules.',
+    image: null,
+    iconName: 'Sparkles',
+    technologies: ['React.js', 'JavaScript', 'CSS', 'Azure DevOps', 'Git'],
+    github: null, // Internal company project (no public repository)
+    liveUrl: null, // Internal deployment
+    highlights: ['Responsive UI Modules', 'Enhanced User Experience', 'Cross-Module Frontend', 'Azure DevOps Workflow']
+  },
   {
     title: 'Hospital Management System',
     category: 'Java · MySQL',
@@ -96,17 +121,21 @@ export const projects = [
     description: 'An efficient hospital management solution for organizing patient records, appointment scheduling, and doctor allocations.',
     image: '/projects/hospital-management-system.jpg',
     iconName: 'ShieldCheck',
-    github: 'https://github.com/praneet2004143',
+    technologies: ['Java', 'MySQL'],
+    github: 'https://github.com/praneet2004143', // TODO: Add specific repo URL
+    liveUrl: null, // TODO: Add live demo URL if deployed
     highlights: ['Patient Record Management', 'Appointment Scheduling', 'Doctor Allocations', 'MySQL Relational Schema']
   },
   {
-    title: 'Online Voting System',
+    title: 'Online Voting System using Blockchain',
     category: 'Java · Blockchain',
     tag: 'Security',
     description: 'A secure online voting concept designed to support transparent, tamper-resistant vote recording and reliable verification.',
     image: '/projects/online-voting-system.jpg',
     iconName: 'Zap',
-    github: 'https://github.com/praneet2004143',
+    technologies: ['Java', 'Blockchain'],
+    github: 'https://github.com/praneet2004143', // TODO: Add specific repo URL
+    liveUrl: null, // TODO: Add live demo URL if deployed
     highlights: ['Voter Authentication', 'Immutable Ledger Concept', 'Transparent Counting', 'Audit Trail']
   },
   {
@@ -116,19 +145,11 @@ export const projects = [
     description: 'An AI-powered email reply interface designed to analyze message context and draft prompt responses to make everyday communication effortless.',
     image: '/projects/smart-ai-email-reply-generator.jpg',
     iconName: 'Sparkles',
-    github: 'https://github.com/praneet2004143',
+    technologies: ['React.js', 'Node.js'],
+    github: 'https://github.com/praneet2004143', // TODO: Add specific repo URL
+    liveUrl: null, // TODO: Add live demo URL if deployed
     highlights: ['Context-Aware Prompting', 'Tone Selection', 'Fast Generation', 'React UI']
   },
-  {
-    title: 'Password Management System',
-    category: 'React · Supabase',
-    tag: 'Security',
-    description: 'A secure password management web app with user authentication, credential encryption, and real-time cloud database synchronization.',
-    image: '/projects/password-management-system.jpg',
-    iconName: 'ShieldCheck',
-    github: 'https://github.com/praneet2004143',
-    highlights: ['Master Key Protection', 'Credential Encryption', 'Supabase Auth', 'Category Filtering']
-  }
 ]
 
 // Professional Experience & Internships
@@ -139,7 +160,7 @@ export const experience = [
     date: '2026 — Present',
     status: 'Current',
     colorClass: 'experience-icon-indigo',
-    description: 'Contributing to an internal Learning Management System (LMS) by building responsive user interfaces, collaborating with senior developers, and enhancing frontend experiences across multiple modules.',
+    description: 'Contributed to the development of an internal Learning Management System (LMS), enhancing frontend interfaces and user experience across multiple modules while collaborating with senior developers.',
     tags: ['React.js', 'JavaScript', 'CSS', 'Azure DevOps', 'Git']
   },
 ]

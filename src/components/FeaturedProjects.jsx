@@ -44,6 +44,8 @@ function ProjectVisual({ project }) {
           src={project.image}
           alt={`${project.title} UI Preview`}
           className="project-card-img"
+          loading="lazy"
+          decoding="async"
           onError={() => setHasError(true)}
         />
       </div>
@@ -165,16 +167,34 @@ export default function FeaturedProjects() {
                 </div>
               </div>
 
-              {/* Card Footer: GitHub Link & Index */}
+              {/* Card Footer: GitHub / Live Demo Links & Index */}
               <div className="project-card-footer">
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="project-github-link"
-                >
-                  <Github size={14} /> Source Code <ArrowUpRight size={12} />
-                </a>
+                <div className="project-footer-links">
+                  {project.github ? (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-github-link"
+                    >
+                      <Github size={14} /> Source Code <ArrowUpRight size={12} />
+                    </a>
+                  ) : (
+                    <span className="project-internal-note">
+                      Internal Project
+                    </span>
+                  )}
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-live-link"
+                    >
+                      Live Demo <ArrowUpRight size={12} />
+                    </a>
+                  )}
+                </div>
                 <span className="project-index-badge">
                   Project {String(index + 1).padStart(2, '0')}
                 </span>

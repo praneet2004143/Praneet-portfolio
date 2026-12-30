@@ -246,6 +246,13 @@
   }
 }
 
+.project-footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
 .project-github-link {
   display: inline-flex;
   align-items: center;
@@ -259,6 +266,27 @@
 
 .project-github-link:hover {
   color: #1e40af;
+}
+
+.project-live-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0284c7;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.project-live-link:hover {
+  color: #0369a1;
+}
+
+.project-internal-note {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
 }
 
 .project-index-badge {

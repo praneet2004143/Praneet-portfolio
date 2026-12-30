@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react'
-import { ArrowRight, ArrowDownToLine, Mail, Github, Linkedin, Code2, Sparkles } from 'lucide-react'
+import { ArrowRight, ArrowDownToLine, Mail, Github, Linkedin, Code2 } from 'lucide-react'
 import { personalInfo } from '../data/portfolioData'
-import '../styles/Hero.css'
 
 /**
- * Hero Section Component
- * Welcomes visitors with introduction headlines, availability status,
- * call-to-action buttons, social links, and an illustrated portrait card.
+ * Hero Component
+ * Displays the professional introduction, animated role subtitle,
+ * primary action CTAs (Projects, Resume, Contact), social links,
+ * and the portrait visual card.
  */
 export default function Hero() {
   const typingRoles = personalInfo.roles || ['Full Stack Developer', 'Java Developer']
@@ -38,54 +38,56 @@ export default function Hero() {
 
     return () => clearTimeout(timeout)
   }, [displayText, isDeleting, roleIndex, typingRoles])
-  return (
-    <section id="home" className="hero-bg scroll-mt-24 overflow-hidden">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-10 pb-16 sm:px-6 sm:pt-12 sm:pb-20 lg:grid-cols-[1.1fr_.9fr] lg:px-8 lg:pt-14 lg:pb-24">
 
+  return (
+    <section id="home" className="hero-section hero-bg">
+      <div className="hero-container">
         {/* Left Column: Introduction & Primary CTAs */}
-        <div className="relative z-10">
-          <p className="mb-3 text-xs font-extrabold uppercase tracking-[.28em] text-brand">
-            Hello, I'm
+        <div className="hero-content">
+          <p className="hero-eyebrow">
+            Hello, I&apos;m
           </p>
 
-          <h1 className="max-w-2xl text-4xl font-black leading-[1.08] tracking-tight text-navy sm:text-5xl lg:text-6xl">
-            Praneet <span className="text-brand">R</span>
+          <h1 className="hero-title">
+            Praneet <span className="hero-highlight">R</span>
           </h1>
 
-          <h2 className="hero-subtitle mt-4 text-xl font-bold sm:text-2xl">
+          <h2 className="hero-subtitle">
             <span>{displayText}</span>
             <span className="typewriter-cursor" aria-hidden="true">|</span>
           </h2>
 
-          <p className="hero-bio mt-5 max-w-xl text-sm leading-7 sm:text-base">
+          <p className="hero-bio">
             {personalInfo.bio}
           </p>
 
           {/* Action CTAs */}
-          <div className="mt-8 flex items-center gap-2 sm:gap-3 w-full">
+          <div className="hero-action-buttons">
             <a
               href="#projects"
-              className="btn-primary flex-1 !px-2.5 !py-2.5 sm:!px-5 sm:!py-3 !text-xs sm:!text-[13px] flex items-center justify-center gap-1.5 whitespace-nowrap"
+              className="btn-primary hero-cta-btn"
             >
-              <span className="hidden sm:inline">View </span>Projects <ArrowRight size={14} className="shrink-0" />
+              <span className="hero-btn-prefix">View </span>Projects <ArrowRight size={14} className="hero-cta-icon" />
             </a>
             <a
               href={personalInfo.resumeUrl}
               download="Praneet_Resume.pdf"
-              className="btn-secondary flex-1 !px-2.5 !py-2.5 sm:!px-5 sm:!py-3 !text-xs sm:!text-[13px] flex items-center justify-center gap-1.5 whitespace-nowrap"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary hero-cta-btn"
             >
-              <ArrowDownToLine size={14} className="shrink-0" /> <span className="hidden sm:inline">Download </span>Resume
+              <ArrowDownToLine size={14} className="hero-cta-icon" /> <span className="hero-btn-prefix">Download </span>Resume
             </a>
             <a
               href="#contact"
-              className="btn-secondary flex-1 !px-2.5 !py-2.5 sm:!px-5 sm:!py-3 !text-xs sm:!text-[13px] flex items-center justify-center gap-1.5 whitespace-nowrap"
+              className="btn-secondary hero-cta-btn"
             >
-              Contact<span className="hidden sm:inline"> Me</span> <Mail size={14} className="shrink-0" />
+              Contact<span className="hero-btn-prefix"> Me</span> <Mail size={14} className="hero-cta-icon" />
             </a>
           </div>
 
           {/* Social Profiles */}
-          <div className="mt-8 flex items-center gap-3">
+          <div className="hero-social-links">
             <a
               aria-label="GitHub Profile"
               className="social-btn"
@@ -115,47 +117,46 @@ export default function Hero() {
         </div>
 
         {/* Right Column: Profile Portrait Visual Card */}
-        <div className="relative mx-auto w-full max-w-md">
-          <div className="absolute -right-4 -top-4 h-28 w-28 rounded-3xl border-2 border-blue-200/80 pointer-events-none" />
-          <div className="absolute -bottom-4 -left-4 h-32 w-32 rounded-3xl bg-blue-100/70 pointer-events-none" />
+        <div className="hero-visual-col">
+          <div className="hero-decorative-frame" />
+          <div className="hero-decorative-glow" />
 
           <div className="hero-portrait-card">
             <div className="hero-portrait-inner">
-
               {/* Profile Avatar Image */}
-              <div className="relative mb-5 h-52 w-52 sm:h-56 sm:w-56 rounded-full border-4 border-white shadow-xl shadow-blue-600/25 bg-slate-100">
+              <div className="hero-avatar-frame">
                 <img
                   src={personalInfo.avatarUrl || '/praneet.jpg'}
                   alt={personalInfo.name}
-                  className="h-full w-full rounded-full object-cover object-[center_15%]"
+                  className="hero-avatar-img"
+                  decoding="async"
                 />
               </div>
 
-              <p className="text-xl font-extrabold text-navy">
+              <p className="hero-card-name">
                 {personalInfo.name}
               </p>
-              <p className="mt-2.5 inline-block rounded-xl border border-blue-200 bg-gradient-to-br from-white/95 to-blue-50/95 px-4 py-1.5 text-[13px] font-semibold text-brand shadow-sm shadow-blue-600/10">
+              <p className="hero-card-tagline">
                 React · Node.js · Databases
               </p>
             </div>
           </div>
 
-          {/* Floating Technology Badge */}
+          {/* Floating Technology Badge - Centered on bottom border in mobile view */}
           <div className="hero-floating-badge">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-50 text-brand">
+            <span className="floating-badge-icon">
               <Code2 size={20} />
             </span>
-            <span>
-              <span className="block text-sm font-extrabold text-slate-900">
+            <span className="floating-badge-text">
+              <span className="badge-title">
                 Full Stack
               </span>
-              <span className="block text-xs font-semibold text-slate-500">
+              <span className="badge-subtitle">
                 Web Development
               </span>
             </span>
           </div>
         </div>
-
       </div>
     </section>
   )

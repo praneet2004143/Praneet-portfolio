@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react'
 import '../css/Profile.css'
 
-// Featured Projects Carousel Component & Modals
+// Section & Modal Components
+import Hero from '../components/Hero'
 import FeaturedProjects from '../components/FeaturedProjects'
+import Contact from '../components/Contact'
 import CertificateModal from '../components/CertificateModal'
+import ScrollToTop from '../components/ScrollToTop'
 import { TechIcon } from '../components/TechIcons'
 import SectionHeading from '../components/SectionHeading'
 
@@ -13,7 +16,6 @@ import {
   personalInfo,
   skills,
   stack,
-  education,
   educationList,
   experience,
   achievements,
@@ -25,13 +27,8 @@ import {
   Menu,
   X,
   ArrowUpRight,
-  ArrowRight,
-  ArrowDownToLine,
   Mail,
-  Github,
-  Linkedin,
   Code2,
-  Sparkles,
   User,
   BriefcaseBusiness,
   GraduationCap,
@@ -46,16 +43,10 @@ import {
   Database,
   Wrench,
   Boxes,
-  Send,
-  CheckCircle2,
-  Loader2,
-  AlertCircle,
-  MessageSquare,
   ExternalLink,
 } from 'lucide-react'
 
 // Icon mapping helpers
-const STAT_ICONS = [BriefcaseBusiness, Code2, GraduationCap, Zap]
 const SKILL_ICON_MAP = {
   MonitorSmartphone,
   Terminal,
@@ -87,43 +78,6 @@ export default function Profile() {
   const [activeNav, setActiveNav] = useState('home')
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [activeCert, setActiveCert] = useState(null)
-
-  // Typewriter animation for hero subtitle matching reference video
-  const typingRoles = personalInfo.roles || ['Full Stack Developer', 'Java Developer']
-  const [roleIndex, setRoleIndex] = useState(0)
-  const [displayText, setDisplayText] = useState(typingRoles[0])
-  const [isDeleting, setIsDeleting] = useState(false)
-
-  useEffect(() => {
-    const currentRole = typingRoles[roleIndex]
-    let timeout
-
-    if (!isDeleting && displayText === currentRole) {
-      timeout = setTimeout(() => {
-        setIsDeleting(true)
-      }, 2000)
-    } else if (isDeleting && displayText === '') {
-      setIsDeleting(false)
-      setRoleIndex((prev) => (prev + 1) % typingRoles.length)
-      timeout = setTimeout(() => { }, 350)
-    } else if (isDeleting) {
-      timeout = setTimeout(() => {
-        setDisplayText((prev) => prev.slice(0, -1))
-      }, 45)
-    } else {
-      timeout = setTimeout(() => {
-        setDisplayText((prev) => currentRole.slice(0, prev.length + 1))
-      }, 90)
-    }
-
-    return () => clearTimeout(timeout)
-  }, [displayText, isDeleting, roleIndex, typingRoles])
-
-  // Contact form state
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const [errorMessage, setErrorMessage] = useState('')
 
   // Scroll listener for activeNav scroll spy
   useEffect(() => {
@@ -187,56 +141,6 @@ export default function Profile() {
       top: 0,
       behavior: 'smooth',
     })
-  }
-
-  // Handle contact form submission
-  const handleContactChange = (e) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
-  }
-
-  const handleContactSubmit = async (e) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    setErrorMessage('')
-
-    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'YOUR_ACCESS_KEY'
-
-    try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          access_key: accessKey,
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-          from_name: 'Portfolio Contact Form',
-          subject: `New Portfolio Message from ${formData.name}`,
-        }),
-      })
-
-      const data = await response.json()
-
-      if (data.success) {
-        setIsSubmitted(true)
-        setFormData({ name: '', email: '', message: '' })
-      } else {
-        setErrorMessage(data.message || 'Something went wrong. Please try again.')
-      }
-    } catch {
-      setErrorMessage('Network error. Please check your connection or email directly.')
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
-
-  const handleContactReset = () => {
-    setIsSubmitted(false)
-    setErrorMessage('')
   }
 
   // Course completion certificate for education section
@@ -681,6 +585,7 @@ export default function Profile() {
                 <a
                   key={id}
                   href={`#${id}`}
+                  aria-current={activeNav === id ? 'page' : undefined}
                   onClick={(e) => {
                     e.preventDefault()
                     handleNavClick(id)
@@ -701,6 +606,8 @@ export default function Profile() {
               <a
                 href={personalInfo.resumeUrl}
                 download="Praneet_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-secondary drawer-action-btn"
               >
                 Download Resume
@@ -713,122 +620,7 @@ export default function Profile() {
       {/* ================= MAIN CONTENT ================= */}
       <main id="main-content" className="main-content">
         {/* ================= HERO ================= */}
-        <section id="home" className="hero-section hero-bg">
-          <div className="hero-container">
-            {/* Left Column: Introduction & Primary CTAs */}
-            <div className="hero-content">
-              <p className="hero-eyebrow">
-                Hello, I'm
-              </p>
-
-              <h1 className="hero-title">
-                Praneet <span className="hero-highlight">R</span>
-              </h1>
-
-              <h2 className="hero-subtitle">
-                <span>{displayText}</span>
-                <span className="typewriter-cursor" aria-hidden="true">|</span>
-              </h2>
-
-              <p className="hero-bio">
-                {personalInfo.bio}
-              </p>
-
-              {/* Action CTAs */}
-              <div className="hero-action-buttons">
-                <a
-                  href="#projects"
-                  className="btn-primary hero-cta-btn"
-                >
-                  <span className="hero-btn-prefix">View </span>Projects <ArrowRight size={14} className="hero-cta-icon" />
-                </a>
-                <a
-                  href={personalInfo.resumeUrl}
-                  download="Praneet_Resume.pdf"
-                  className="btn-secondary hero-cta-btn"
-                >
-                  <ArrowDownToLine size={14} className="hero-cta-icon" /> <span className="hero-btn-prefix">Download </span>Resume
-                </a>
-                <a
-                  href="#contact"
-                  className="btn-secondary hero-cta-btn"
-                >
-                  Contact<span className="hero-btn-prefix"> Me</span> <Mail size={14} className="hero-cta-icon" />
-                </a>
-              </div>
-
-              {/* Social Profiles */}
-              <div className="hero-social-links">
-                <a
-                  aria-label="GitHub Profile"
-                  className="social-btn"
-                  href={personalInfo.github}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Github size={18} />
-                </a>
-                <a
-                  aria-label="LinkedIn Profile"
-                  className="social-btn"
-                  href={personalInfo.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Linkedin size={18} />
-                </a>
-                <a
-                  aria-label="Direct Email"
-                  className="social-btn"
-                  href={`mailto:${personalInfo.email}`}
-                >
-                  <Mail size={18} />
-                </a>
-              </div>
-            </div>
-
-            {/* Right Column: Profile Portrait Visual Card */}
-            <div className="hero-visual-col">
-              <div className="hero-decorative-frame" />
-              <div className="hero-decorative-glow" />
-
-              <div className="hero-portrait-card">
-                <div className="hero-portrait-inner">
-                  {/* Profile Avatar Image */}
-                  <div className="hero-avatar-frame">
-                    <img
-                      src={personalInfo.avatarUrl || '/praneet.jpg'}
-                      alt={personalInfo.name}
-                      className="hero-avatar-img"
-                    />
-                  </div>
-
-                  <p className="hero-card-name">
-                    {personalInfo.name}
-                  </p>
-                  <p className="hero-card-tagline">
-                    React · Node.js · Databases
-                  </p>
-                </div>
-              </div>
-
-              {/* Floating Technology Badge - Centered on bottom border in mobile view */}
-              <div className="hero-floating-badge">
-                <span className="floating-badge-icon">
-                  <Code2 size={20} />
-                </span>
-                <span className="floating-badge-text">
-                  <span className="badge-title">
-                    Full Stack
-                  </span>
-                  <span className="badge-subtitle">
-                    Web Development
-                  </span>
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
+        <Hero />
 
         {/* ================= ABOUT ME ================= */}
         <section id="about" className="about-section section-wrap">
@@ -1088,7 +880,7 @@ export default function Profile() {
           {/* Achievements & Milestones Timeline */}
           <div className="achievements-wrap">
             <h3 className="achievements-header-title">
-              <img src="/trophy.png" alt="Achievements" className="achievements-header-icon" /> Achievements & Milestones
+              <img src="/trophy.png" alt="Achievements" className="achievements-header-icon" loading="lazy" decoding="async" /> Achievements & Milestones
             </h3>
             <div className="section-heading-line" aria-hidden="true" style={{ marginBottom: '20px' }} />
 
@@ -1153,191 +945,7 @@ export default function Profile() {
         </section>
 
         {/* ================= CONTACT ================= */}
-        <section id="contact" className="contact-section section-wrap">
-          <div className="contact-banner">
-            <div className="contact-layout-grid">
-              {/* Left Side: Direct Contact Details & Social Channels */}
-              <div className="contact-info-col">
-                <div className="contact-eyebrow">
-                  Get in touch
-                </div>
-
-                <h2 className="contact-main-heading">
-                  <Mail className="contact-heading-icon" size={28} />
-                  <span>Let's build something <span className="contact-highlight-text">great.</span></span>
-                </h2>
-                <div className="section-heading-line" aria-hidden="true" style={{ background: 'linear-gradient(90deg, #38bdf8 0%, #60a5fa 65%, transparent 100%)' }} />
-
-                <p className="contact-description">
-                  Have a full-time role, internship, or collaborative software project in mind? Reach out and I'll get back to you promptly.
-                </p>
-
-                <div className="contact-links-list">
-                  {/* Email Link */}
-                  <a
-                    href={`mailto:${personalInfo.email}`}
-                    className="contact-channel-link"
-                  >
-                    <span className="channel-icon-box">
-                      <Mail size={16} />
-                    </span>
-                    <span className="channel-text-wrap">
-                      <span className="channel-label">Email directly</span>
-                      <span className="channel-value">{personalInfo.email}</span>
-                    </span>
-                  </a>
-
-                  {/* LinkedIn Link */}
-                  <a
-                    href={personalInfo.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="contact-channel-link"
-                  >
-                    <span className="channel-icon-box">
-                      <Linkedin size={16} />
-                    </span>
-                    <span className="channel-text-wrap">
-                      <span className="channel-label">LinkedIn Network</span>
-                      <span className="channel-value">Connect on LinkedIn</span>
-                    </span>
-                  </a>
-
-                  {/* GitHub Link */}
-                  <a
-                    href={personalInfo.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="contact-channel-link"
-                  >
-                    <span className="channel-icon-box">
-                      <Github size={16} />
-                    </span>
-                    <span className="channel-text-wrap">
-                      <span className="channel-label">GitHub Repositories</span>
-                      <span className="channel-value">Explore my GitHub</span>
-                    </span>
-                  </a>
-                </div>
-              </div>
-
-              {/* Right Side: Message Form */}
-              <form
-                onSubmit={handleContactSubmit}
-                className="contact-form-panel"
-              >
-                <h3 className="contact-form-title">
-                  <MessageSquare className="contact-form-icon" size={20} />
-                  <span>Drop me a message</span>
-                </h3>
-                <p className="contact-form-subheading">
-                  Feel free to say hi or discuss engineering opportunities.
-                </p>
-
-                <div className="contact-fields-stack">
-                  <div className="form-group">
-                    <label htmlFor="contact-name" className="form-label">
-                      Your Name
-                    </label>
-                    <input
-                      id="contact-name"
-                      name="name"
-                      required
-                      value={formData.name}
-                      onChange={handleContactChange}
-                      className="form-input"
-                      placeholder="e.g. Alex Smith"
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label htmlFor="contact-email" className="form-label">
-                      Email Address
-                    </label>
-                    <input
-                      id="contact-email"
-                      name="email"
-                      required
-                      type="email"
-                      value={formData.email}
-                      onChange={handleContactChange}
-                      className="form-input"
-                      placeholder="alex@company.com"
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label htmlFor="contact-message" className="form-label">
-                      Message
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      name="message"
-                      required
-                      rows="4"
-                      value={formData.message}
-                      onChange={handleContactChange}
-                      className="form-input contact-textarea"
-                      placeholder="Tell me about your team or project idea..."
-                    />
-                  </div>
-
-                  <button
-                    disabled={isSubmitting}
-                    className="btn-primary contact-submit-btn"
-                    type="submit"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 size={14} className="animate-spin" /> Sending Message...
-                      </>
-                    ) : (
-                      <>
-                        Send Message <Send size={14} />
-                      </>
-                    )}
-                  </button>
-
-                  {/* Error Alert Banner */}
-                  {errorMessage && (
-                    <div
-                      role="alert"
-                      className="contact-alert-error"
-                    >
-                      <p className="alert-content">
-                        <AlertCircle size={15} className="alert-icon-error" />
-                        {errorMessage}
-                      </p>
-                    </div>
-                  )}
-
-                  {/* Submission Confirmation Banner */}
-                  {isSubmitted && (
-                    <div
-                      role="status"
-                      className="contact-alert-success"
-                    >
-                      <p className="alert-content">
-                        <CheckCircle2 size={15} className="alert-icon-success" />
-                        Thank you! Your message has been sent successfully.
-                      </p>
-                      <p className="alert-subtext">
-                        I have received your message and will get back to you promptly.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={handleContactReset}
-                        className="alert-reset-btn"
-                      >
-                        Send another message
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </form>
-            </div>
-          </div>
-        </section>
+        <Contact />
       </main>
 
       {/* ================= FOOTER ================= */}
@@ -1358,6 +966,9 @@ export default function Profile() {
           </a>
         </div>
       </footer>
+
+      {/* ================= FLOATING SCROLL TO TOP ================= */}
+      <ScrollToTop />
 
       {/* ================= CERTIFICATE DETAIL MODAL ================= */}
       {activeCert && (
