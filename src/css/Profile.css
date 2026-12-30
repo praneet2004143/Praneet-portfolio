@@ -3749,7 +3749,7 @@ body {
   pointer-events: auto;
 }
 
-.preloader-root.preloader-exiting {
+.preloader-root.preloader-curtain-exiting {
   pointer-events: none;
 }
 
@@ -3764,7 +3764,7 @@ body {
   will-change: transform;
 }
 
-.preloader-exiting .preloader-curtain-vertical {
+.preloader-curtain-exiting .preloader-curtain-vertical {
   transform: translateY(100%);
   border-top: 1px solid rgba(191, 219, 254, 0.75);
 }
@@ -3786,13 +3786,13 @@ body {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   animation: preloaderCardIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
-  transition: opacity 0.28s ease, transform 0.28s ease;
+  transition: opacity 0.22s ease, transform 0.22s ease;
   will-change: opacity, transform;
 }
 
-.preloader-exiting .preloader-card {
+.preloader-card-exiting .preloader-card {
   opacity: 0;
-  transform: scale(0.94);
+  transform: scale(0.95);
 }
 
 .preloader-emblem-wrap {
