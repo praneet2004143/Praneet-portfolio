@@ -7,7 +7,7 @@ const desktopNavItems = [
   ['Home', 'home'],
   ['About', 'about'],
   ['Education', 'education'],
-  ['Skills', 'skills'],
+  ['Skills', 'tech-stack'],
   ['Projects', 'projects'],
   ['Experience', 'experience'],
   ['Certifications', 'certifications'],
@@ -17,7 +17,6 @@ const desktopNavItems = [
 // Map sub-sections to their parent desktop nav item for accurate active highlighting
 const sectionToDesktopNav = {
   'personal-info': 'about',
-  'tech-stack': 'skills',
 }
 
 /**

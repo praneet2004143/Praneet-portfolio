@@ -15,7 +15,6 @@ import SectionHeading from '../components/SectionHeading'
 import {
   navItems,
   personalInfo,
-  skills,
   techStackCategories,
   educationList,
   experience,
@@ -27,31 +26,19 @@ import {
 import {
   ArrowUpRight,
   Mail,
-  Code2,
   User,
   BriefcaseBusiness,
   GraduationCap,
   BookOpen,
   School,
-  Zap,
   IdCard,
   MapPin,
   Award,
-  MonitorSmartphone,
-  Terminal,
-  Database,
-  Wrench,
   Boxes,
   ExternalLink,
 } from 'lucide-react'
 
 // Icon mapping helpers
-const SKILL_ICON_MAP = {
-  MonitorSmartphone,
-  Terminal,
-  Database,
-  Wrench,
-}
 const ACHIEVEMENT_ICONS = {
   BriefcaseBusiness,
   Award,
@@ -652,48 +639,6 @@ export default function Profile() {
                         <span className="education-score-label">{item.scoreLabel}</span>
                       )}
                     </div>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </section>
-
-        {/* ================= TECHNICAL SKILLS ================= */}
-        <section id="skills" className="skills-section section-wrap">
-          <SectionHeading
-            icon={Code2}
-            title="My Skills"
-          />
-
-          <div className="skills-grid">
-            {skills.map((skillGroup) => {
-              const IconComponent = SKILL_ICON_MAP[skillGroup.iconName] || Terminal
-              return (
-                <div
-                  key={skillGroup.title}
-                  className="skill-card panel card-hover"
-                >
-                  <div className="skill-card-header">
-                    <div className={`skill-icon-box ${skillGroup.colorClass || ''}`}>
-                      <IconComponent size={22} />
-                    </div>
-                    <div className="skill-title-block">
-                      <h3 className="skill-card-title">
-                        {skillGroup.title}
-                      </h3>
-                      <p className="skill-card-subtitle">
-                        {skillGroup.subtitle}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="skill-tags-row">
-                    {skillGroup.tags.map((tag) => (
-                      <span key={tag} className="tag tag-blue skill-tag-pill">
-                        {tag}
-                      </span>
-                    ))}
                   </div>
                 </div>
               )
