@@ -135,7 +135,7 @@ export default function PortfolioLoader({ onReveal }) {
   const [isFinishing, setIsFinishing] = useState(false)
   const [isFadingOut, setIsFadingOut] = useState(false)
   const [isUnmounted, setIsUnmounted] = useState(false)
-  const targetProgressRef = useRef(20)
+  const targetProgressRef = useRef(0)
   const completedRef = useRef(false)
 
   useEffect(() => {
@@ -157,21 +157,23 @@ export default function PortfolioLoader({ onReveal }) {
     let fadeTimer = null
     let unmountTimer = null
     const startTime = performance.now()
-    const maxWaitMs = 2400
+    let lastTime = startTime
+    const minDurationMs = 11500
+    const maxWaitMs = 30000
 
     const addProgress = (delta) => {
       targetProgressRef.current = Math.min(100, targetProgressRef.current + delta)
     }
 
-    // Task 1: Fonts readiness (+25%)
+    // Task 1: Fonts readiness (+20%)
     const fontsTask =
       document.fonts && document.fonts.ready
-        ? document.fonts.ready.catch(() => {}).then(() => addProgress(25))
-        : Promise.resolve().then(() => addProgress(25))
+        ? document.fonts.ready.catch(() => {}).then(() => addProgress(20))
+        : Promise.resolve().then(() => addProgress(20))
 
-    // Task 2: Preload Hero portrait (+25%) and project thumbnails (+30%)
+    // Task 2: Preload Hero portrait (+32%) and 4 project thumbnails (4 x 12% = +48%)
     const imageTasks = PRELOAD_IMAGES.map((src, idx) => {
-      const weight = idx === 0 ? 25 : 7.5
+      const weight = idx === 0 ? 32 : 12
       return new Promise((resolve) => {
         const img = new Image()
         const done = () => {
@@ -209,19 +211,30 @@ export default function PortfolioLoader({ onReveal }) {
     let current = 0
     const tick = (now) => {
       const elapsed = Math.max(0, now - startTime)
-      const target = elapsed >= maxWaitMs ? 100 : targetProgressRef.current
+      const dt = Math.max(0, Math.min((now - lastTime) / 1000, 0.1))
+      lastTime = now
 
-      // Smoothly approach real target progress at 60fps
-      const diff = target - current
-      current += Math.max(diff * 0.12, target > current ? 0.6 : 0)
-      if (target === 100 && current >= 99.4) {
+      const isTimedOut = elapsed >= maxWaitMs
+      const timeCap = Math.min(100, (elapsed / minDurationMs) * 100)
+      const effectiveTarget = isTimedOut
+        ? 100
+        : Math.min(targetProgressRef.current, timeCap)
+
+      // Smooth frame-rate-independent interpolation
+      const diff = effectiveTarget - current
+      if (diff > 0) {
+        const step = Math.max(diff * Math.min(1, dt * 4.5), dt * 6)
+        current = Math.min(effectiveTarget, current + step)
+      }
+
+      if (effectiveTarget >= 100 && current >= 99.6) {
         current = 100
       }
 
       const rounded = Math.max(0, Math.min(100, Math.round(current)))
       setDisplayProgress(rounded)
 
-      if (rounded >= 100 && target >= 100) {
+      if (rounded >= 100 && effectiveTarget >= 100) {
         triggerExit()
         return
       }
