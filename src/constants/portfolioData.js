@@ -102,7 +102,7 @@ export const projects = [
     highlights: ['Responsive UI Modules', 'Enhanced User Experience', 'Cross-Module Frontend', 'Azure DevOps Workflow']
   },
   {
-    title: 'Full Stack Password Manager',
+    title: 'Password Management System',
     category: 'React · Node.js · Supabase',
     tag: 'Security',
     description: 'A secure full-stack password management web application with user authentication, encrypted credential storage, and cloud database synchronization.',
@@ -126,7 +126,7 @@ export const projects = [
     highlights: ['Context-Aware Prompting', 'Tone Selection', 'Fast Generation', 'React UI']
   },
   {
-    title: 'Online Voting System using Blockchain',
+    title: 'Online Voting System',
     category: 'Java · Blockchain',
     tag: 'Security',
     description: 'A secure online voting concept designed to support transparent, tamper-resistant vote recording and reliable verification.',
