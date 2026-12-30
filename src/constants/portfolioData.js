@@ -36,10 +36,10 @@ export const personalInfo = {
     "Through my Full Stack Developer internship working on a real-world internal Learning Management System (LMS) and personal software projects, I have gained hands-on experience in responsive frontend interfaces, backend REST API development, authentication, and relational database management."
   ],
   stats: [
-    { value: '4+', label: 'Projects explored' },
-    { value: '15+', label: 'Technologies learned' },
-    { value: '2026', label: 'Graduation year' },
-    { value: 'Open', label: 'To opportunities' },
+    { value: '5+', label: 'Projects built' },
+    { value: '7.53', label: 'B.E. CSE CGPA' },
+    { value: '5', label: 'Verified certificates' },
+    { value: '1', label: 'Tech internship' },
   ]
 }
 
