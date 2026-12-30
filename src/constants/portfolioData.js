@@ -43,35 +43,35 @@ export const personalInfo = {
   ]
 }
 
-// Technical Competencies categorized by domain (only portfolio-supported technologies)
+// Technical Competencies categorized by domain
 export const skills = [
   {
     title: 'Frontend',
     subtitle: 'Interactive web experiences',
     iconName: 'MonitorSmartphone',
     colorClass: 'skill-icon-sky',
-    tags: ['HTML5', 'CSS3', 'JavaScript', 'React.js', 'Tailwind CSS']
+    tags: ['HTML5', 'CSS3', 'JavaScript', 'React.js']
   },
   {
     title: 'Backend',
     subtitle: 'Reliable server-side solutions',
     iconName: 'Terminal',
     colorClass: 'skill-icon-violet',
-    tags: ['Node.js', 'Express.js', 'Java', 'REST APIs', 'JWT']
+    tags: ['Node.js', 'Express.js', 'Python', 'Java']
   },
   {
     title: 'Database',
     subtitle: 'Secure data management',
     iconName: 'Database',
     colorClass: 'skill-icon-emerald',
-    tags: ['MySQL', 'Supabase', 'Relational Schemas', 'SQL Queries']
+    tags: ['MySQL', 'PostgreSQL', 'Supabase']
   },
   {
     title: 'Tools & DevOps',
     subtitle: 'Modern development toolkit',
     iconName: 'Wrench',
     colorClass: 'skill-icon-amber',
-    tags: ['Git', 'GitHub', 'VS Code', 'Azure DevOps', 'Vite']
+    tags: ['Git', 'GitHub', 'VS Code', 'Postman', 'SSMS']
   },
 ]
 

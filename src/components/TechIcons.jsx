@@ -225,6 +225,53 @@ export function ViteIcon({ className = "w-7 h-7" }) {
   )
 }
 
+export function PythonIcon({ className = "w-7 h-7" }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M11.9 2.5c-2.6 0-4.4 1.1-4.4 3.2v2.2h4.5v.8H5.8c-1.8 0-3.3 1.4-3.3 3.9 0 2.5 1.4 3.9 3.3 3.9h1.8v-2.1c0-1.9 1.6-3.5 3.6-3.5h4.3c1.6 0 2.9-1.3 2.9-2.9V5.7c0-2.1-1.8-3.2-4.5-3.2h-2zm-1.6 1.8a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8z"
+        fill="#3776AB"
+      />
+      <path
+        d="M12.1 21.5c2.6 0 4.4-1.1 4.4-3.2v-2.2H12v-.8h6.2c1.8 0 3.3-1.4 3.3-3.9 0-2.5-1.4-3.9-3.3-3.9h-1.8v2.1c0 1.9-1.6 3.5-3.6 3.5H8.5c-1.6 0-2.9 1.3-2.9 2.9v2.3c0 2.1 1.8 3.2 4.5 3.2h2zm1.6-1.8a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"
+        fill="#FFD43B"
+      />
+    </svg>
+  )
+}
+
+export function PostgreSQLIcon({ className = "w-7 h-7" }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="12" cy="7" rx="7.5" ry="3.2" fill="#E0F2FE" stroke="#336791" strokeWidth="1.9" />
+      <path d="M4.5 7v5.5c0 1.77 3.36 3.2 7.5 3.2s7.5-1.43 7.5-3.2V7" stroke="#336791" strokeWidth="1.9" />
+      <path d="M4.5 12.5V18c0 1.77 3.36 3.2 7.5 3.2s7.5-1.43 7.5-3.2v-5.5" stroke="#336791" strokeWidth="1.9" />
+      <circle cx="15.5" cy="15.5" r="1.3" fill="#336791" />
+    </svg>
+  )
+}
+
+export function PostmanIcon({ className = "w-7 h-7" }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="9.5" fill="#FF6C37" />
+      <path d="M15.8 8.2L9.4 12.1l2.4 1.3-1.4 2.4 6.4-3.9-2.4-1.3 1.4-2.4z" fill="#FFFFFF" />
+    </svg>
+  )
+}
+
+export function SSMSIcon({ className = "w-7 h-7" }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="11" cy="6.5" rx="7" ry="2.8" fill="#FEE2E2" stroke="#DC2626" strokeWidth="1.8" />
+      <path d="M4 6.5v5c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8v-5" stroke="#DC2626" strokeWidth="1.8" />
+      <path d="M4 11.5v5c0 1.55 3.13 2.8 7 2.8 1.5 0 2.9-.2 4-.5" stroke="#2563EB" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="17.5" cy="17.5" r="3.5" fill="#EFF6FF" stroke="#2563EB" strokeWidth="1.6" />
+      <path d="M17.5 15.8v3.4M15.8 17.5h3.4" stroke="#2563EB" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  )
+}
+
 // Icon dictionary mapped by technology name
 export const TECH_ICONS_MAP = {
   'HTML5': HTML5Icon,
@@ -234,16 +281,20 @@ export const TECH_ICONS_MAP = {
   'Tailwind CSS': TailwindIcon,
   'Node.js': NodeIcon,
   'Express.js': ExpressIcon,
+  'Python': PythonIcon,
   'Java': JavaIcon,
   'REST APIs': RestApiIcon,
   'JWT': JwtIcon,
   'MySQL': MySQLIcon,
+  'PostgreSQL': PostgreSQLIcon,
   'Supabase': SupabaseIcon,
   'Relational Schemas': RelationalSchemaIcon,
   'SQL Queries': SqlQueriesIcon,
   'Git': GitIcon,
   'GitHub': GitHubIcon,
   'VS Code': VSCodeIcon,
+  'Postman': PostmanIcon,
+  'SSMS': SSMSIcon,
   'Azure DevOps': AzureDevOpsIcon,
   'Vite': ViteIcon,
 }
