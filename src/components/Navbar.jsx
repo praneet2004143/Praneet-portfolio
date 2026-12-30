@@ -1,43 +1,47 @@
-import React, { useState, useEffect, useRef } from 'react'
-import { Menu, X, ArrowUpRight } from 'lucide-react'
+import React, { useState, useEffect } from 'react'
+import { Menu, X, ArrowDownToLine } from 'lucide-react'
 import { navItems, personalInfo } from '../data/portfolioData'
-import '../styles/Navbar.css'
+
+// Primary top-level links displayed in the desktop header bar
+const desktopNavItems = [
+  ['Home', 'home'],
+  ['About', 'about'],
+  ['Education', 'education'],
+  ['Skills', 'skills'],
+  ['Projects', 'projects'],
+  ['Experience', 'experience'],
+  ['Certifications', 'certifications'],
+  ['Contact', 'contact'],
+]
+
+// Map sub-sections to their parent desktop nav item for accurate active highlighting
+const sectionToDesktopNav = {
+  'personal-info': 'about',
+  'tech-stack': 'skills',
+}
 
 /**
  * Navbar Component
- * Renders the responsive desktop navigation bar and a mobile slide-out drawer,
- * including brand emblem, quick jump links, resume download, and contact CTA.
- *
- * @param {{ activeNav: string, setActiveNav: (id: string) => void }} props
+ * Clean, responsive blue-and-white navigation bar with desktop inline links,
+ * active section highlighting, accessible Resume CTA, and mobile slide-out drawer.
  */
-export default function Navbar({ activeNav, setActiveNav }) {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const navRef = useRef(null)
+export default function Navbar({ activeNav, onNavClick }) {
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
 
-  // Navigate to section and close mobile menu
-  const handleNavClick = (id) => {
-    setActiveNav(id)
-    setMenuOpen(false)
-    const element = document.getElementById(id)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
+  const activeDesktopId = sectionToDesktopNav[activeNav] || activeNav
 
-  // Close mobile drawer when pressing the Escape key
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && menuOpen) {
-        setMenuOpen(false)
+      if (e.key === 'Escape') {
+        setMobileNavOpen(false)
       }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [menuOpen])
+  }, [])
 
-  // Prevent background body scroll when mobile drawer is open
   useEffect(() => {
-    if (menuOpen) {
+    if (mobileNavOpen) {
       document.body.style.overflow = 'hidden'
     } else {
       document.body.style.removeProperty('overflow')
@@ -45,100 +49,129 @@ export default function Navbar({ activeNav, setActiveNav }) {
     return () => {
       document.body.style.removeProperty('overflow')
     }
-  }, [menuOpen])
+  }, [mobileNavOpen])
+
+  const handleLinkClick = (e, id) => {
+    e.preventDefault()
+    setMobileNavOpen(false)
+    onNavClick(id)
+  }
 
   return (
     <>
-      <header
-        ref={navRef}
-        className="navbar-header"
-      >
-        <div className="flex w-full items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-          {/* Left: Menu Hamburger & Brand Logo */}
-          <div className="flex items-center gap-3">
+      <header className="navbar-header">
+        <div className="navbar-inner">
+          {/* Left: Mobile/Tablet Hamburger Toggle & Brand Name */}
+          <div className="navbar-left">
             <button
               type="button"
-              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={menuOpen}
-              className="rounded-xl border border-blue-100/90 bg-white/85 backdrop-blur-md p-2 text-slate-700 transition hover:bg-white hover:border-blue-200 active:scale-95 cursor-pointer shadow-sm"
-              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label={mobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileNavOpen}
+              className="navbar-toggle-btn"
+              onClick={() => setMobileNavOpen((prev) => !prev)}
             >
-              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+              {mobileNavOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
 
-            <div className="flex items-center select-none cursor-default">
-              <span className="navbar-brand-name font-extrabold text-slate-900">
+            <a
+              href="#home"
+              onClick={(e) => handleLinkClick(e, 'home')}
+              className="navbar-brand"
+            >
+              <span className="navbar-brand-name">
                 {personalInfo.name}
               </span>
-            </div>
+            </a>
+          </div>
+
+          {/* Center: Desktop Navigation Links */}
+          <nav aria-label="Primary navigation" className="navbar-desktop-nav">
+            {desktopNavItems.map(([label, id]) => {
+              const isActive = activeDesktopId === id
+              return (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={(e) => handleLinkClick(e, id)}
+                  className={`navbar-link ${isActive ? 'navbar-link-active' : ''}`}
+                >
+                  {label}
+                </a>
+              )
+            })}
+          </nav>
+
+          {/* Right: Accessible Download Resume CTA */}
+          <div className="navbar-right">
+            <a
+              href={personalInfo.resumeUrl}
+              download="Praneet_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary navbar-resume-btn"
+            >
+              <ArrowDownToLine size={14} />
+              <span>Resume</span>
+            </a>
           </div>
         </div>
       </header>
 
-      {/* Slide-out Navigation Drawer & Backdrop */}
-      {menuOpen && (
-        <div className="fixed inset-0 z-50 h-screen h-[100dvh]">
-          {/* Backdrop Overlay */}
+      {/* Mobile & Tablet Slide-out Navigation Drawer */}
+      {mobileNavOpen && (
+        <div className="mobile-drawer-root">
           <div
             className="mobile-drawer-overlay"
             aria-hidden="true"
+            onClick={() => setMobileNavOpen(false)}
           />
 
-          {/* Drawer Sidebar */}
           <aside
             role="dialog"
             aria-modal="true"
             aria-label="Navigation drawer"
             className="mobile-drawer"
           >
-            {/* Drawer Header */}
-            <div className="flex items-center justify-between border-b border-slate-100 p-4 shrink-0">
-              <div className="min-w-0">
-                <span className="block text-sm font-extrabold text-slate-900 truncate">
-                  {personalInfo.name}
-                </span>
-              </div>
+            <div className="mobile-drawer-header">
+              <span className="drawer-brand-name">
+                {personalInfo.name}
+              </span>
               <button
                 type="button"
                 aria-label="Close navigation drawer"
-                onClick={() => setMenuOpen(false)}
-                className="shrink-0 rounded-xl border border-slate-200 p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
+                onClick={() => setMobileNavOpen(false)}
+                className="drawer-close-btn"
               >
                 <X size={18} />
               </button>
             </div>
 
-            {/* Navigation Links */}
-            <nav className="mobile-drawer-nav no-scrollbar space-y-1">
+            <nav aria-label="Mobile navigation" className="mobile-drawer-nav no-scrollbar">
               {navItems.map(([label, id]) => (
                 <a
                   key={id}
                   href={`#${id}`}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    handleNavClick(id)
-                  }}
-                  className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold transition-all ${activeNav === id
-                    ? 'bg-blue-50 text-brand shadow-sm'
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-brand'
-                    }`}
+                  aria-current={activeNav === id ? 'page' : undefined}
+                  onClick={(e) => handleLinkClick(e, id)}
+                  className={`drawer-nav-item ${activeNav === id ? 'drawer-nav-item-active' : ''}`}
                 >
                   <span>{label}</span>
-                  {activeNav === id && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-                  )}
+                  {activeNav === id && <span className="drawer-active-dot" />}
                 </a>
               ))}
             </nav>
 
-            {/* Drawer Footer Actions */}
-            <div className="mobile-drawer-footer shrink-0 space-y-2">
+            <div className="mobile-drawer-footer">
               <a
                 href={personalInfo.resumeUrl}
                 download="Praneet_Resume.pdf"
-                className="btn-secondary flex w-full items-center justify-center gap-2 !py-2.5 !text-xs font-bold"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary drawer-action-btn"
               >
-                Download Resume
+                <ArrowDownToLine size={14} />
+                <span>Download Resume</span>
               </a>
             </div>
           </aside>

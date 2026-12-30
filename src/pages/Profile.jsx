@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import '../css/Profile.css'
 
 // Section & Modal Components
+import Navbar from '../components/Navbar'
 import Hero from '../components/Hero'
 import FeaturedProjects from '../components/FeaturedProjects'
 import Contact from '../components/Contact'
@@ -24,8 +25,6 @@ import {
 
 // Icons
 import {
-  Menu,
-  X,
   ArrowUpRight,
   Mail,
   Code2,
@@ -76,7 +75,6 @@ const EDU_ICON_MAP = {
  */
 export default function Profile() {
   const [activeNav, setActiveNav] = useState('home')
-  const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [activeCert, setActiveCert] = useState(null)
 
   // Scroll listener for activeNav scroll spy
@@ -101,11 +99,10 @@ export default function Profile() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Keyboard navigation & accessibility (Escape to close modals/menus)
+  // Keyboard navigation & accessibility (Escape to close modal)
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setMobileNavOpen(false)
         setActiveCert(null)
       }
     }
@@ -113,9 +110,9 @@ export default function Profile() {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [])
 
-  // Body scroll locking when drawer or modal is open
+  // Body scroll locking when certificate modal is open
   useEffect(() => {
-    if (mobileNavOpen || activeCert) {
+    if (activeCert) {
       document.body.style.overflow = 'hidden'
     } else {
       document.body.style.removeProperty('overflow')
@@ -123,12 +120,11 @@ export default function Profile() {
     return () => {
       document.body.style.removeProperty('overflow')
     }
-  }, [mobileNavOpen, activeCert])
+  }, [activeCert])
 
   // Navigate smoothly to section
   const handleNavClick = (id) => {
     setActiveNav(id)
-    setMobileNavOpen(false)
     const element = document.getElementById(id)
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' })
@@ -523,99 +519,8 @@ export default function Profile() {
         Skip to content
       </a>
 
-      {/* ================= HEADER / NAVBAR ================= */}
-      <header className="navbar-header">
-        <div className="navbar-inner">
-          {/* Left: Hamburger Toggle & Brand Logo (25px non-clickable) */}
-          <div className="navbar-left">
-            <button
-              type="button"
-              aria-label={mobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={mobileNavOpen}
-              className="navbar-toggle-btn"
-              onClick={() => setMobileNavOpen(!mobileNavOpen)}
-            >
-              {mobileNavOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-
-            <div className="navbar-brand">
-              <span className="navbar-brand-name">
-                {personalInfo.name}
-              </span>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* ================= MOBILE NAVIGATION DRAWER ================= */}
-      {mobileNavOpen && (
-        <div className="mobile-drawer-root">
-          {/* Backdrop Overlay */}
-          <div
-            className="mobile-drawer-overlay"
-            aria-hidden="true"
-            onClick={() => setMobileNavOpen(false)}
-          />
-
-          {/* Drawer Sidebar */}
-          <aside
-            role="dialog"
-            aria-modal="true"
-            aria-label="Navigation drawer"
-            className="mobile-drawer"
-          >
-            {/* Drawer Header */}
-            <div className="mobile-drawer-header">
-              <span className="drawer-brand-name">
-                {personalInfo.name}
-              </span>
-              <button
-                type="button"
-                aria-label="Close navigation drawer"
-                onClick={() => setMobileNavOpen(false)}
-                className="drawer-close-btn"
-              >
-                <X size={18} />
-              </button>
-            </div>
-
-            {/* Navigation Links */}
-            <nav className="mobile-drawer-nav no-scrollbar">
-              {navItems.map(([label, id]) => (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  aria-current={activeNav === id ? 'page' : undefined}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    handleNavClick(id)
-                  }}
-                  className={`drawer-nav-item ${activeNav === id ? 'drawer-nav-item-active' : ''
-                    }`}
-                >
-                  <span>{label}</span>
-                  {activeNav === id && (
-                    <span className="drawer-active-dot" />
-                  )}
-                </a>
-              ))}
-            </nav>
-
-            {/* Drawer Footer Actions */}
-            <div className="mobile-drawer-footer">
-              <a
-                href={personalInfo.resumeUrl}
-                download="Praneet_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary drawer-action-btn"
-              >
-                Download Resume
-              </a>
-            </div>
-          </aside>
-        </div>
-      )}
+      {/* ================= HEADER / NAVBAR & MOBILE DRAWER ================= */}
+      <Navbar activeNav={activeNav} onNavClick={handleNavClick} />
 
       {/* ================= MAIN CONTENT ================= */}
       <main id="main-content" className="main-content">
