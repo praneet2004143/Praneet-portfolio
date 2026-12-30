@@ -1,0 +1,770 @@
+/* ==========================================================================
+   Creative Technology Orbit Portfolio Loading Screen
+   ========================================================================== */
+.portfolio-loader-root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px 28px;
+  background:
+    radial-gradient(circle at 50% 45%, #ffffff 0%, #f4f8ff 42%, #e4efff 100%);
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.portfolio-loader-root.loader-fading-out {
+  opacity: 0;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Ambient Background Spheres & Floating Particles
+   ========================================================================== */
+.loader-ambient-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.loader-sphere {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.85) 0%, rgba(191, 219, 254, 0.55) 55%, rgba(147, 197, 253, 0.28) 100%);
+  box-shadow: inset 0 0 40px rgba(255, 255, 255, 0.7);
+}
+
+.loader-sphere-tr {
+  top: -110px;
+  right: -90px;
+  width: 340px;
+  height: 340px;
+  opacity: 0.75;
+}
+
+.loader-sphere-bl {
+  bottom: -120px;
+  left: -100px;
+  width: 320px;
+  height: 320px;
+  opacity: 0.7;
+}
+
+.loader-bg-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.45);
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.35);
+  animation: loaderFloatParticle 5.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes loaderFloatParticle {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-10px) scale(1.25);
+    opacity: 0.85;
+  }
+}
+
+/* ==========================================================================
+   Main Orbital Stage
+   ========================================================================== */
+.loader-stage {
+  position: relative;
+  width: 560px;
+  height: 560px;
+  max-width: 92vw;
+  max-height: 78vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.loader-orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.orbit-rotator-cw {
+  transform-origin: 300px 300px;
+  animation: loaderSpinCW 26s linear infinite;
+  will-change: transform;
+}
+
+.orbit-rotator-ccw {
+  transform-origin: 300px 300px;
+  animation: loaderSpinCCW 34s linear infinite;
+  will-change: transform;
+}
+
+.orbit-track-dotted {
+  transform-origin: 300px 300px;
+  animation: loaderSpinCW 48s linear infinite;
+}
+
+@keyframes loaderSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loaderSpinCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* ==========================================================================
+   Six Orbiting Milestone Nodes
+   ========================================================================== */
+.loader-nodes-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.orbit-node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+}
+
+/* Exact coordinates on r = 242 / 600 (40.333% radius) */
+.orbit-node-top {
+  top: 9.67%;
+  left: 50%;
+}
+
+.orbit-node-top-right {
+  top: 29.83%;
+  left: 84.93%;
+}
+
+.orbit-node-bottom-right {
+  top: 70.17%;
+  left: 84.93%;
+}
+
+.orbit-node-bottom {
+  top: 90.33%;
+  left: 50%;
+}
+
+.orbit-node-bottom-left {
+  top: 70.17%;
+  left: 15.07%;
+}
+
+.orbit-node-top-left {
+  top: 29.83%;
+  left: 15.07%;
+}
+
+.orbit-node-circle {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(191, 219, 254, 0.95);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.16);
+}
+
+.orbit-node-halo {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.18) 0%, transparent 70%);
+  animation: nodePulse 2.6s ease-in-out infinite;
+}
+
+.orbit-node-core {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.orbit-tone-blue {
+  color: #3b82f6;
+}
+.orbit-tone-blue .orbit-node-core {
+  background: radial-gradient(circle at 35% 35%, #93c5fd, #2563eb);
+}
+
+.orbit-tone-indigo {
+  color: #6366f1;
+}
+.orbit-tone-indigo .orbit-node-core {
+  background: radial-gradient(circle at 35% 35%, #a5b4fc, #4f46e5);
+}
+
+.orbit-tone-cyan {
+  color: #0ea5e9;
+}
+.orbit-tone-cyan .orbit-node-core {
+  background: radial-gradient(circle at 35% 35%, #7dd3fc, #0284c7);
+}
+
+.orbit-tone-purple {
+  color: #a855f7;
+}
+.orbit-tone-purple .orbit-node-core {
+  background: radial-gradient(circle at 35% 35%, #d8b4fe, #9333ea);
+}
+
+.orbit-tone-royal {
+  color: #2563eb;
+}
+.orbit-tone-royal .orbit-node-core {
+  background: radial-gradient(circle at 35% 35%, #60a5fa, #1d4ed8);
+}
+
+@keyframes nodePulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+
+/* Label positioning relative to each node */
+.orbit-node-label-wrap {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 120px;
+  pointer-events: none;
+}
+
+.orbit-node-label {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #1e293b;
+}
+
+.orbit-node-dots {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #3b82f6;
+  margin-top: 2px;
+}
+
+.orbit-node-top .orbit-node-label-wrap {
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.orbit-node-bottom .orbit-node-label-wrap {
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.orbit-node-top-right .orbit-node-label-wrap,
+.orbit-node-bottom-right .orbit-node-label-wrap {
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  align-items: flex-start;
+  text-align: left;
+}
+
+.orbit-node-top-left .orbit-node-label-wrap,
+.orbit-node-bottom-left .orbit-node-label-wrap {
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  align-items: flex-end;
+  text-align: right;
+}
+
+/* ==========================================================================
+   Central Circular White Profile Container
+   ========================================================================== */
+.loader-center-circle {
+  position: relative;
+  z-index: 5;
+  width: 344px;
+  height: 344px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 32px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f8fbff 75%, #eff6ff 100%);
+  border: 2px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 24px 60px -12px rgba(37, 99, 235, 0.16),
+    0 0 0 1px rgba(219, 234, 254, 0.85),
+    inset 0 2px 12px rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: loaderCenterIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.loader-finishing .loader-center-circle {
+  box-shadow:
+    0 24px 60px -12px rgba(37, 99, 235, 0.24),
+    0 0 0 2px rgba(96, 165, 250, 0.65);
+}
+
+@keyframes loaderCenterIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* PR Emblem with Rotating Circular Border */
+.loader-pr-wrap {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.loader-pr-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: loaderSpinCW 1.8s linear infinite;
+  will-change: transform;
+}
+
+.loader-pr-inner {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #ffffff 0%, #eff6ff 100%);
+  border: 1px solid #dbeafe;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #2563eb;
+}
+
+.loader-profile-name {
+  margin: 0;
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.loader-profile-role {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2563eb;
+}
+
+/* Subtle Divider */
+.loader-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 150px;
+  margin: 10px 0 8px;
+}
+
+.loader-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.8), transparent);
+}
+
+.loader-divider-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #2563eb;
+}
+
+.loader-status-msg {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #475569;
+  min-height: 16px;
+}
+
+/* ==========================================================================
+   Human Runner + Progress Bar
+   ========================================================================== */
+.loader-progress-section {
+  width: 100%;
+  max-width: 244px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.loader-bar-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.loader-runner-lane {
+  position: relative;
+  width: 100%;
+  height: 30px;
+  margin-bottom: 2px;
+}
+
+.loader-runner-pos {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  will-change: left;
+}
+
+.runner-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.runner-body {
+  transform-origin: 18px 20px;
+  animation: runnerBounce 0.36s ease-in-out infinite alternate;
+}
+
+.runner-arm-front {
+  transform-origin: 18.4px 13.5px;
+  animation: runnerArmFront 0.36s ease-in-out infinite alternate;
+}
+
+.runner-arm-back {
+  transform-origin: 17.5px 13.5px;
+  animation: runnerArmBack 0.36s ease-in-out infinite alternate;
+}
+
+.runner-leg-front {
+  transform-origin: 17.8px 21px;
+  animation: runnerLegFront 0.36s ease-in-out infinite alternate;
+}
+
+.runner-leg-back {
+  transform-origin: 17.5px 21px;
+  animation: runnerLegBack 0.36s ease-in-out infinite alternate;
+}
+
+.runner-shadow {
+  transform-origin: 18px 33.5px;
+  animation: runnerShadowPulse 0.36s ease-in-out infinite alternate;
+}
+
+@keyframes runnerBounce {
+  from { transform: translateY(0.5px); }
+  to { transform: translateY(-2px); }
+}
+
+@keyframes runnerArmFront {
+  from { transform: rotate(-22deg); }
+  to { transform: rotate(22deg); }
+}
+
+@keyframes runnerArmBack {
+  from { transform: rotate(24deg); }
+  to { transform: rotate(-20deg); }
+}
+
+@keyframes runnerLegFront {
+  from { transform: rotate(-28deg); }
+  to { transform: rotate(24deg); }
+}
+
+@keyframes runnerLegBack {
+  from { transform: rotate(26deg); }
+  to { transform: rotate(-26deg); }
+}
+
+@keyframes runnerShadowPulse {
+  from { transform: scaleX(1); opacity: 0.25; }
+  to { transform: scaleX(0.78); opacity: 0.14; }
+}
+
+.loader-bar-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: #dbeafe;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.loader-bar-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2563eb 0%, #3b82f6 60%, #60a5fa 100%);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.loader-percent-label {
+  min-width: 34px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #2563eb;
+  line-height: 1;
+  margin-bottom: -2px;
+}
+
+/* ==========================================================================
+   Bottom Welcome Pill
+   ========================================================================== */
+.loader-welcome-pill {
+  position: relative;
+  z-index: 6;
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 22px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(191, 219, 254, 0.85);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.07);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #334155;
+}
+
+.loader-welcome-heart {
+  color: #2563eb;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+/* ==========================================================================
+   Responsive Adjustments (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 820px) {
+  .loader-stage {
+    width: 460px;
+    height: 460px;
+  }
+
+  .loader-center-circle {
+    width: 296px;
+    height: 296px;
+    padding: 22px 24px;
+  }
+
+  .loader-pr-wrap {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 10px;
+  }
+
+  .loader-pr-inner {
+    width: 54px;
+    height: 54px;
+    font-size: 20px;
+  }
+
+  .loader-profile-name {
+    font-size: 21px;
+  }
+
+  .loader-profile-role {
+    font-size: 12px;
+  }
+
+  .loader-progress-section {
+    max-width: 210px;
+  }
+
+  .orbit-node-circle {
+    width: 28px;
+    height: 28px;
+  }
+
+  .orbit-node-core {
+    width: 11px;
+    height: 11px;
+  }
+
+  .orbit-node-label-wrap {
+    width: 96px;
+  }
+
+  .orbit-node-label {
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 600px) {
+  .loader-stage {
+    width: 340px;
+    height: 340px;
+  }
+
+  .loader-center-circle {
+    width: 244px;
+    height: 244px;
+    padding: 16px 18px;
+  }
+
+  .loader-pr-wrap {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 8px;
+  }
+
+  .loader-pr-inner {
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .loader-profile-name {
+    font-size: 18px;
+  }
+
+  .loader-profile-role {
+    font-size: 11px;
+  }
+
+  .loader-divider {
+    width: 110px;
+    margin: 7px 0 6px;
+  }
+
+  .loader-status-msg {
+    font-size: 10.5px;
+    margin-bottom: 4px;
+  }
+
+  .loader-progress-section {
+    max-width: 184px;
+  }
+
+  .loader-runner-lane {
+    height: 24px;
+  }
+
+  .loader-runner-pos {
+    width: 24px;
+    height: 24px;
+  }
+
+  .orbit-node-circle {
+    width: 22px;
+    height: 22px;
+  }
+
+  .orbit-node-core {
+    width: 9px;
+    height: 9px;
+  }
+
+  .orbit-node-label-wrap {
+    width: 78px;
+  }
+
+  .orbit-node-label {
+    font-size: 9px;
+  }
+
+  .orbit-node-dots {
+    display: none;
+  }
+
+  .orbit-node-top-right .orbit-node-label-wrap,
+  .orbit-node-bottom-right .orbit-node-label-wrap {
+    left: calc(100% + 6px);
+  }
+
+  .orbit-node-top-left .orbit-node-label-wrap,
+  .orbit-node-bottom-left .orbit-node-label-wrap {
+    right: calc(100% + 6px);
+  }
+
+  .loader-welcome-pill {
+    margin-top: 26px;
+    padding: 7px 14px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .orbit-rotator-cw,
+  .orbit-rotator-ccw,
+  .orbit-track-dotted,
+  .orbit-node-halo,
+  .loader-pr-ring,
+  .loader-bg-particle,
+  .runner-body,
+  .runner-arm-front,
+  .runner-arm-back,
+  .runner-leg-front,
+  .runner-leg-back,
+  .runner-shadow {
+    animation: none !important;
+  }
+
+  .portfolio-loader-root {
+    transition: opacity 0.15s ease;
+  }
+}

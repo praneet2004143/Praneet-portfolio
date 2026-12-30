@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import '../css/Profile.css'
 
 // Section & Modal Components
-import Preloader from '../components/Preloader'
+import PortfolioLoader from '../components/PortfolioLoader'
 import Navbar from '../components/Navbar'
 import Hero from '../components/Hero'
 import FeaturedProjects from '../components/FeaturedProjects'
@@ -76,6 +76,10 @@ export default function Profile() {
   const [activeNav, setActiveNav] = useState('home')
   const [activeCert, setActiveCert] = useState(null)
   const [introReady, setIntroReady] = useState(false)
+
+  const handleLoaderReveal = useCallback(() => {
+    setIntroReady(true)
+  }, [])
 
   // Scroll listener for activeNav scroll spy
   useEffect(() => {
@@ -173,8 +177,8 @@ export default function Profile() {
 
   return (
     <div className="portfolio-page">
-      {/* ================= INITIAL PRELOADER ================= */}
-      <Preloader onReveal={() => setIntroReady(true)} />
+      {/* ================= INITIAL PORTFOLIO ORBIT LOADER ================= */}
+      <PortfolioLoader onReveal={handleLoaderReveal} />
 
       {/* ================= SITE-WIDE BACKGROUND DECORATIONS ================= */}
       <div className="site-bg-canvas" aria-hidden="true">
