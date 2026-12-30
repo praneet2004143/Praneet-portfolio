@@ -664,7 +664,7 @@ export default function Profile() {
                   {group.items.map((item) => (
                     <div
                       key={item.name}
-                      className="tech-stack-item panel group"
+                      className="tech-stack-item group"
                     >
                       <span className={`tech-stack-icon-box ${item.color}`}>
                         <TechIcon name={item.name} className="tech-icon-svg" />
