@@ -201,11 +201,15 @@ export default function Profile() {
   ]
 
   return (
-    <div className="portfolio-page">
+    <>
       {/* ================= INITIAL PORTFOLIO ORBIT LOADER ================= */}
       <PortfolioLoader onReveal={handleLoaderReveal} />
 
-      {/* ================= SITE-WIDE BACKGROUND DECORATIONS ================= */}
+      {/* ================= HEADER / NAVBAR & MOBILE DRAWER ================= */}
+      <Navbar activeNav={activeNav} onNavClick={handleNavClick} />
+
+      <div className="portfolio-page">
+        {/* ================= SITE-WIDE BACKGROUND DECORATIONS ================= */}
       <div className="site-bg-canvas" aria-hidden="true">
         {/* Top-Left Flowing Abstract Wave */}
         <svg
@@ -551,9 +555,6 @@ export default function Profile() {
         Skip to content
       </a>
 
-      {/* ================= HEADER / NAVBAR & MOBILE DRAWER ================= */}
-      <Navbar activeNav={activeNav} onNavClick={handleNavClick} />
-
       {/* ================= MAIN CONTENT ================= */}
       <main id="main-content" className="main-content">
         {/* ================= HERO ================= */}
@@ -893,6 +894,7 @@ export default function Profile() {
           onClose={() => setActiveCert(null)}
         />
       )}
-    </div>
+      </div>
+    </>
   )
 }
