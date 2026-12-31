@@ -2,15 +2,6 @@ import React, { useState, useEffect, useRef } from 'react'
 import { personalInfo } from '../data/portfolioData'
 import '../css/PortfolioLoader.css'
 
-const ORBIT_MILESTONES = [
-  { label: 'Crafting Solutions', position: 'top', tone: 'blue' },
-  { label: 'Writing Clean Code', position: 'top-right', tone: 'indigo' },
-  { label: 'Learning Everyday', position: 'bottom-right', tone: 'cyan' },
-  { label: 'Turning Ideas Into Reality', position: 'bottom', tone: 'blue' },
-  { label: 'Solving Problems', position: 'bottom-left', tone: 'purple' },
-  { label: 'Building Experiences', position: 'top-left', tone: 'royal' },
-]
-
 const BACKGROUND_PARTICLES = [
   { top: '12%', left: '20%', size: 6, delay: '0s', duration: '5.5s' },
   { top: '24%', left: '12%', size: 4, delay: '0.8s', duration: '6.2s' },
@@ -30,24 +21,6 @@ const PRELOAD_IMAGES = [
   '/projects/online-voting-system.jpg',
   '/projects/smart-ai-email-reply-generator.jpg',
 ]
-
-/**
- * Reusable OrbitNode Component
- * Renders a glowing milestone node with concentric halo rings and label.
- */
-function OrbitNode({ label, position, tone }) {
-  return (
-    <div className={`orbit-node orbit-node-${position}`}>
-      <div className={`orbit-node-circle orbit-tone-${tone}`} aria-hidden="true">
-        <span className="orbit-node-halo" />
-        <span className="orbit-node-core" />
-      </div>
-      <div className="orbit-node-label-wrap">
-        <span className="orbit-node-label">{label}</span>
-      </div>
-    </div>
-  )
-}
 
 /**
  * Animated SVG Human Runner
@@ -282,72 +255,8 @@ export default function PortfolioLoader({ onReveal }) {
         ))}
       </div>
 
-      {/* Main Orbital Stage */}
+      {/* Main Center Stage */}
       <div className="loader-stage">
-        {/* Concentric Orbital SVG Paths & Travelling Particles */}
-        <svg className="loader-orbit-svg" viewBox="0 0 600 600" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="orbitArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#2563EB" stopOpacity="0.85" />
-              <stop offset="50%" stopColor="#60A5FA" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#93C5FD" stopOpacity="0.1" />
-            </linearGradient>
-          </defs>
-
-          {/* Outer Dotted Track */}
-          <circle
-            className="orbit-track-dotted"
-            cx="300"
-            cy="300"
-            r="242"
-            stroke="rgba(59, 130, 246, 0.28)"
-            strokeWidth="1.5"
-            strokeDasharray="3 7"
-          />
-
-          {/* Outer Rotating Glowing Arcs */}
-          <g className="orbit-rotator-cw">
-            <circle
-              cx="300"
-              cy="300"
-              r="242"
-              stroke="url(#orbitArcGrad)"
-              strokeWidth="2.2"
-              strokeDasharray="190 220 140 210"
-              strokeLinecap="round"
-            />
-            <circle cx="300" cy="58" r="4" fill="#3B82F6" />
-            <circle cx="510" cy="421" r="4" fill="#60A5FA" />
-            <circle cx="90" cy="421" r="3.5" fill="#3B82F6" />
-          </g>
-
-          {/* Inner Counter-Rotating Dotted Ring */}
-          <g className="orbit-rotator-ccw">
-            <circle
-              cx="300"
-              cy="300"
-              r="204"
-              stroke="rgba(96, 165, 250, 0.24)"
-              strokeWidth="1.2"
-              strokeDasharray="2 8"
-            />
-            <circle cx="504" cy="300" r="3.2" fill="#2563EB" opacity="0.8" />
-            <circle cx="96" cy="300" r="3.2" fill="#60A5FA" opacity="0.8" />
-          </g>
-        </svg>
-
-        {/* Six Orbiting Milestone Nodes */}
-        <div className="loader-nodes-layer">
-          {ORBIT_MILESTONES.map((node) => (
-            <OrbitNode
-              key={node.label}
-              label={node.label}
-              position={node.position}
-              tone={node.tone}
-            />
-          ))}
-        </div>
-
         {/* Central Circular White Profile Container */}
         <div className="loader-center-circle">
           {/* Animated PR Initials Ring */}
