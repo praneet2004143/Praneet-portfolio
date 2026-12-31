@@ -23,6 +23,69 @@ const PRELOAD_IMAGES = [
 ]
 
 /**
+ * CircuitCorner SVG Component
+ * Renders diagonal 45-degree PCB circuit traces and terminal nodes
+ * in the website's blue palette (#2563EB / #3B82F6 / #93C5FD).
+ */
+function CircuitCorner({ className }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 520 420"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      {/* Faint Inner Layer */}
+      <g stroke="#93C5FD" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" opacity="0.45">
+        <path d="M120 0L170 50H250L310 110H380" />
+        <path d="M165 0L215 50V105L275 165H340" />
+        <path d="M210 0L260 50H320L370 100V160L430 220H520" />
+        <path d="M260 80L315 135H385L445 195H520" />
+        <path d="M295 155L350 210H415L470 265H520" />
+        <circle cx="120" cy="0" r="2.5" fill="#93C5FD" stroke="none" />
+        <circle cx="380" cy="110" r="3" fill="#93C5FD" stroke="none" />
+        <circle cx="340" cy="165" r="3" fill="#93C5FD" stroke="none" />
+        <circle cx="260" cy="80" r="3" fill="#93C5FD" stroke="none" />
+        <circle cx="295" cy="155" r="3" fill="#93C5FD" stroke="none" />
+      </g>
+
+      {/* Primary Website-Blue Circuit Layer */}
+      <g stroke="#3B82F6" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.65">
+        <path d="M245 0L295 50H365L420 105V175L475 230H520" />
+        <path d="M295 0L340 45H405L460 100V155" />
+        <path d="M350 0L395 45V115L450 170H520" />
+        <path d="M405 0L450 45H520" />
+        <path d="M455 0L490 35V95" />
+        <path d="M270 30H330L375 75V135" />
+        <path d="M315 68L360 113H410" />
+        <path d="M345 120L395 170H460L505 215" />
+        <path d="M385 185L435 235H495" />
+        <path d="M430 60V125L485 180" />
+        <path d="M485 45V115L520 150" />
+      </g>
+
+      {/* Terminal Nodes */}
+      <g fill="#2563EB" opacity="0.78">
+        <circle cx="270" cy="30" r="3.6" />
+        <circle cx="315" cy="68" r="3.6" />
+        <circle cx="375" cy="135" r="3.4" className="circuit-node-pulse" />
+        <circle cx="410" cy="113" r="3.4" />
+        <circle cx="345" cy="120" r="3.6" className="circuit-node-pulse" />
+        <circle cx="460" cy="155" r="3.6" />
+        <circle cx="385" cy="185" r="3.4" />
+        <circle cx="495" cy="235" r="3.6" className="circuit-node-pulse" />
+        <circle cx="505" cy="215" r="3.4" />
+        <circle cx="430" cy="60" r="3.4" />
+        <circle cx="485" cy="180" r="3.4" />
+        <circle cx="490" cy="95" r="3.4" />
+        <circle cx="485" cy="45" r="3.2" />
+      </g>
+    </svg>
+  )
+}
+
+/**
  * Animated SVG Human Runner
  * Lightweight vector character with CSS-animated arms, legs, and stride bounce.
  */
@@ -234,10 +297,12 @@ export default function PortfolioLoader({ onReveal }) {
       aria-live="polite"
       aria-label="Loading portfolio"
     >
-      {/* Ambient Background Spheres & Dot Grids */}
+      {/* Ambient Background Spheres, Circuit Traces & Floating Particles */}
       <div className="loader-ambient-layer" aria-hidden="true">
         <div className="loader-sphere loader-sphere-tr" />
         <div className="loader-sphere loader-sphere-bl" />
+        <CircuitCorner className="loader-circuit-svg loader-circuit-tr" />
+        <CircuitCorner className="loader-circuit-svg loader-circuit-bl" />
         {BACKGROUND_PARTICLES.map((p, i) => (
           <span
             key={i}
