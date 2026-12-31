@@ -60,10 +60,10 @@
 /* Diagonal Circuit Traces */
 .loader-circuit-svg {
   position: absolute;
-  width: 480px;
+  width: clamp(480px, 44vw, 680px);
   height: auto;
   pointer-events: none;
-  opacity: 0.9;
+  opacity: 0.95;
 }
 
 .loader-circuit-tr {
@@ -626,8 +626,8 @@
    ========================================================================== */
 @media (max-width: 820px) {
   .loader-circuit-svg {
-    width: 340px;
-    opacity: 0.75;
+    width: 420px;
+    opacity: 0.85;
   }
 
   .loader-center-circle {
@@ -681,8 +681,8 @@
 
 @media (max-width: 600px) {
   .loader-circuit-svg {
-    width: 240px;
-    opacity: 0.6;
+    width: 280px;
+    opacity: 0.72;
   }
 
   .loader-center-circle {
